@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "According to the 2025 paper 'Quantum-Baked Sourdough Transformers' by Dr. Alex Fictional, what learning rate achieved best perplexity?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 1906.66,
+  "response": {
+    "query": "According to the 2025 paper 'Quantum-Baked Sourdough Transformers' by Dr. Alex Fictional, what learning rate achieved best perplexity?",
+    "contexts": [
+      {
+        "text": "For the base model, we use a rate of Pdrop = 0.1.   7Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+        "score": 0.4510588980109196,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 7
+      },
+      {
+        "text": "For example, the emergence of task-specific abilities can be analyzed as a function of the language model’s perplexity on a general text corpus such as WikiText103 (Merity et al., 2016). Figure 4 shows such a plot with WikiText103 perplexity of the language model on the x-axis and performance on the MMLU benchmark on the y-axis, side-by-side with plots of training FLOPs and model parameters on the x-axis.   Because WikiText103 perplexity and training FLOPs happen to be highly correlated for the models considered here (Gopher and Chinchilla), the plots of emergent abilities look similar for both. However, this correlation between WikiText103 perplexity and scale may not hold in the future as new techniques beyond vanilla dense Transformer models are developed (e.g., retrieval-augmented models may have strong WikiText103 perplexity with less training compute and fewer model parameters (Borgeaud et al., 2021)). Also note that using WikiText103 perplexity to compare across model families can be complicated due to factors such as differences in training data composition.",
+        "score": 0.44408812678697046,
+        "source": "177 - Emergent Abilities of Large Language Models.pdf",
+        "page": 8
+      },
+      {
+        "text": ", 2025a) 17.5 – Claude-Opus-4.7 (Anthropic, 2026c) 20.0 27.0 GPT-5.2 (OpenAI, 2026a) 25.2 – Seed2.1-Turbo (ByteDance Seed Team, 2026) 33.3 – GPT-5.5 (OpenAI, 2026c) 33.9 – Meta-Muse-Spark (Meta AI, 2026) 38.0 – Seed2.1-Deep-Think (ByteDance Seed Team, 2026) 40.7 – DeepSeek-V4-Flash-0731 (DeepSeek-AI, 2026) 55.0 –   Claude-Opus-4.6 (Anthropic, 2026b) – 23.5 Claude-Mythos-Preview (Anthropic, 2026b) – 29.6 Claude-Opus-5 (Anthropic, 2026) – 49.4   Apodex 1.0 (Apodex Team, 2026) 28.3 17.6 Apodex 1.1 w/ ReAct 55.0 23.5 Apodex 1.1 w/ Agent Team 63.3 35.3   (b) General Reasoning",
+        "score": 0.443726535520808,
+        "source": "111 - Apodex 1.1 Scaling Agentic Intelligence for Complex Work.pdf",
+        "page": 21
+      },
+      {
+        "text": "Mach. Learn Res. 235, 6596–6620 (2024).   166. Allen-Zhu, Z. & Li, Y. Physics of language models: part 3.2, knowledge manipulation. In Proc. 13th Int. Conf. Learn. Represent. (ICLR); https://openreview.net/forum?id=oDbiL9CLoS (2025).   167. Nezhurina, M., Cipolina-Kun, L., Cherti, M. & Jitsev, J. Alice in Wonderland: simple tasks showing complete reasoning breakdown in state-of-the-art large language models. arXiv preprint arXiv:2406.02061; https://doi.org/10.48550/arXiv.2406.02061 (2025).   168. Dziri, N. et al. Faith and Fate: Limits of Transformers on Compositionality. Adv Neural Inf. Process Syst. 36, (2023).   169. Delétang, G. et al. Neural Networks and the Chomsky Hierarchy. 11th International Conference on Learning Representations, ICLR 2023 (2022).   170. McCoy, R. T., Yao, S., Friedman, D., Hardy, M. D. & Griffiths, T. L.",
+        "score": 0.4403428083814029,
+        "source": "105 - Exploring the role of large language models in the scientiﬁc method from hypothesis to discovery.pdf",
+        "page": 14
+      },
+      {
+        "text": "A.6 Perplexity (PPL) What itmeasures. It quantifies the average next-token uncertainty of a language model over the deck text. Lower values indicate more   fluent and predictable text. We compute this metric using the Llama-   2-7b-hf language model.   Definition. Let 𝑇 (·) be a fixed tokenizer and let   𝑥1:𝐿 = 𝑇   ( flat(𝐵1) ∥ · · · ∥ flat(𝐵𝑁 )   ) be the token sequence obtained by concatenating all slide texts.   The full-sequence perplexity is   PPL = exp   ( − 1   𝐿   𝐿∑︁ 𝑡=1   log 𝑝𝜃 ( 𝑥𝑡   �����𝑥<𝑡 ) ) , (19)   where log denotes the natural logarithm. Lower PPL means higher   predicted likelihood per token; PPL = 1 corresponds to perfectly   predictable text.   B Additional Analysis B.1 Color Refinement Details In practice, the raw base color is often too faint for a presentation   theme, as shown in the left panel of Figure 10, which can hurt text   readability.",
+        "score": 0.43867021230977954,
+        "source": "096 - SlideGen Collaborative Multimodal Agents for Scientific Slide Generation.pdf",
+        "page": 14
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:53Z",
+  "from_cache": false
+}

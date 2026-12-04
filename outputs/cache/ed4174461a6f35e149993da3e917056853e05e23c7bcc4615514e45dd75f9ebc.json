@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "How does 'Towards a Science of Scaling Agent Systems' define agentic tasks in contrast to traditional static benchmarks?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 782.79,
+  "response": {
+    "query": "How does 'Towards a Science of Scaling Agent Systems' define agentic tasks in contrast to traditional static benchmarks?",
+    "contexts": [
+      {
+        "text": "This finding suggests that the suitability of multi-agent approaches is fundamentally constrained by domain-intrinsic properties rather than architectural sophistication alone.   D. Datasets   We evaluate our agent systems across six agentic benchmarks requiring multi-step reasoning and tool interaction. Each dataset emphasizes different aspects of agentic behavior: information retrieval, domain expertise, planning, task decomposition, software engineering, and terminal-based task execution.   Finance Agent. We use the Finance Agent benchmark [33], comprising 50 finance questions requiring domain expertise and multi-step analysis. Tasks include earnings analysis, financial metric calculations, and market trend interpretation. Each instance includes expert-provided rubrics for structured evaluation. Questions typically require 15-30 minutes of expert time, indicating substantial complexity.   BrowseComp Plus. BrowseComp Plus [32] contains 100 web browsing tasks requiring multi-website information synthesis. Tasks include comparative analysis, fact verification, and multi-source research across the web. Each instance requires agents to navigate multiple websites, extract relevant details, and synthesize findings. The dataset uses LLM-based evaluation comparing agent responses against ground truth answers with confidence scoring.   WorkBench. WorkBench [34] evaluates business task automation through function calling se- quences. The dataset covers five domains: analytics, calendar management, email operations, project   39Towards a Science of Scaling Agent Systems   management, and customer relationship management. Success requires executing correct tool se- quences to accomplish realistic business workflows.",
+        "score": 0.5921868695609173,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 39
+      },
+      {
+        "text": "Partial Observability: Critical state information is hidden and must be acquired through active querying or tool use.   ? Adaptive Strategy Formation: The policy must update internal beliefs based on new evidence obtained through interaction.   8Towards a Science of Scaling Agent Systems   Table 1 | Six agentic benchmarks used for evaluation. Benchmark Task Evaluation Design   BrowseComp-Plus (2025) Web Browsing / Information Retrieval Multi-website Information Location Finance-Agent (2025) Finance Entry-level Analyst Task Performance Plancraft (2024) Agent Planning Minecraft Environment Planning WorkBench (2024) Planning / Tool Selection Common business activities SWE-bench Verified (2024) Software Engineering GitHub Issue Resolution Terminal-Bench (2025) CLI Task Execution System Admin / Security / ML Tasks   Benchmarks lacking these conditions (e.g., GSM8K, MMLU) evaluate static reasoning rather than agentic capabilities. (We note that ?agentic? is defined relative to current model capabilities: GSM8K could be posed as agentic by providing calculator tools, though current LLMs do not require such scaffolding; conversely, tasks that are agentic today, such as SWE-Bench, may become solvable via single-shot inference as models improve. Our evaluation focuses on tasks that currently require multi-step interaction for non-trivial performance.)   Why Environment Feedback Matters.",
+        "score": 0.5851969233625135,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 8
+      },
+      {
+        "text": "Agentic Tasks and Benchmarks We define agentic tasks following Zhu et al. [19] as requiring: (1) sustained multi-step environment interactions, (2) iterative information gathering under partial observability, and (3) adaptive strategy refinement from feedback, differentiating tasks like web browsing [4, 46], financial trading [33], software engineering [47], and planning [21] from static benchmarks. Non-agentic tasks evaluate single-shot inference without environmental interaction: GSM8K [48] (direct chain-of-thought math), MMLU [49] (parametric knowledge), HumanEval [26] (specification-complete coding), and SQuAD [50] (single-pass comprehension). On non-agentic benchmarks, multi-agent systems show monotonic improvement through ensemble effects (89% on HumanEval with five agents), as voting corrects errors without sequential compounding [23]. This distinction matters: in agentic settings, coordination overhead scales with interaction depth, agents operate on divergent world states (34% overlap after 10 interactions), and errors cascade rather than cancel [23]. Zhu et al. [19] introduce the Agentic Benchmark Checklist addressing flaws causing 100% relative misestimation. Evolution spans Liu et al. [22]?",
+        "score": 0.5763056347448913,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 5
+      },
+      {
+        "text": "Experiments & Results   To establish quantitative scaling principles for agentic systems, we investigate three research questions: RQ1. What factors determine agent system?s performance (e.g., model capability, coordination architecture, task properties, their interactions)? We systematically vary each factor across 260 configurations to quantify their individual and joint contributions. RQ2. Under what conditions does inter-agent coordination improve or degrade agent system?s performance? We examine how task structure (e.g., decomposability, tool complexity, sequential   9Towards a Science of Scaling Agent Systems   Table 2 | Architectural comparison of agent methods with objective complexity metrics. Computational complexity measured in terms of LLM calls, coordination overhead, and parallelization potential.   Characteristic SAS MAS (Independent)   MAS (Decentralized)   MAS (Centralized)   MAS (Hybrid)   Interaction Type Agent   AgentAgent Agent   Aggregation   AgentAgent Agent   Majority Voting Sub-AgentSub-Agent Sub-Agent   Orchestrator   Sub-AgentSub-Agent Sub-Agent   Orchestrator   LLM Calls ?(?) ?(??) + ?(1) ?(???) + ?(1) ?(???) + ?(?) ?(???) +?(?) +?(?) Sequential Depth ? ? ? ? ?   Comm. Overhead 0 1 ? · ? ? · ? ? · ? + ? · ? Parallelization Factor 1 ? ? ? ?   Memory Complexity ?(?) ?",
+        "score": 0.5710397565101761,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 9
+      },
+      {
+        "text": "18]. Despite rapid adoption, there remains no principled quantitative framework for predicting when adding agents improves performance and when it instead introduces coordination costs that degrade it. This gap leaves practitioners relying on heuristics, hindering both the emergence of a science of agent systems and, critically for real-world deployment, the ability to determine when multi-agent coordination provides genuine value over simpler single-agent alternatives. To determine when multi-agent coordination provides benefit, we first establish which task   categories require agentic capabilities. A necessary prerequisite is distinguishing between agentic and non-agentic evaluation paradigms. Expanding from the Agentic Benchmark Checklist (ABC) introduced in [19], we characterize agentic tasks as those requiring: (i) sustained multi-step interactions with an external environment, (ii) iterative information gathering under partial observability, and (iii) adaptive strategy refinement based on environmental feedback. These characteristics differentiate tasks like web browsing [4], financial trading [9], software   engineering [20], and interactive planning [21] from traditional static benchmarks, tasks solvable through single-shot reasoning without environmental feedback, which lack external environments, are fully observed, or require identical solution strategies [22, 23]. This distinction matters because, while recent agentic benchmarks have emerged (e.g., SWE-Bench [20], ?2-Bench [24], Terminal- Bench [25]), multi-agent system evaluations have been conducted predominantly on non-agentic tasks, potentially providing misleading guidance about when collaboration provides value.",
+        "score": 0.5679147304122124,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 2
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:05Z",
+  "from_cache": false
+}

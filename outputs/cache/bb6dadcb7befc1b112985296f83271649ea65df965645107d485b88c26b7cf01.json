@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "According to the quantitative evidence presented in the Agent Harness for Large Language Model Agents survey, what were the specific performance gains achieved by harness-level changes alone (without model modification) on TerminalBench and mathematical reasoning?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 734.17,
+  "response": {
+    "query": "According to the quantitative evidence presented in the Agent Harness for Large Language Model Agents survey, what were the specific performance gains achieved by harness-level changes alone (without model modification) on TerminalBench and mathematical reasoning?",
+    "contexts": [
+      {
+        "text": "The benchmark contains 106 sandboxed offline tasks constructed from practical agent-use patterns and manually reviewed for realism, solvability, oracle-checkability, and integrity. Each run records final artifacts, execution traces, usage statistics, and validator outputs, enabling analysis beyond final completion. Across 5,194 execution trajectories, we observe substan- tial variation in completion, process quality, efficiency, and failure behavior across model–harness pairings. These results suggest that agent capability should be reported at the model–harness configuration level rather than attributed to the base model alone. Our analysis further identifies recurring execution-alignment failures, where plausible reasoning becomes decoupled from tool feedback, workspace state, evidence, or verifiable output contracts. Harness-Bench provides a reproducible foundation for diagnosing and improving reliable, efficient, and auditable agent execution stacks. 2   1 Introduction   Large language models are increasingly deployed as agents that act in external environments, using tools, modifying workspaces, and producing artifacts that satisfy concrete user requirements [Yao et al., 2022, Schick et al., 2023]. In such executable workflows, practical performance depends not only on the underlying model, but also on the system layer that turns model capability into executable action. We refer to this layer as a harness: the mechanism that organizes context, tools, state, permissions, constraints, and recovery to mediate between model outputs and external actions.",
+        "score": 0.5983274507652249,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 1
+      },
+      {
+        "text": "When these representations are weak or implicit, plausible reasoning can drift away from the conditions under which the task is judged. When execution state is legible, failures at the boundary between intention and completion can be detected before they become final oracle failures.   Harness-Bench therefore evaluates not only model reasoning, but also the system that carries reasoning into verified action. The relevant distinction is not simply the number of available tools or the permissiveness of the runtime. It is whether the harness preserves the correspondence between what the agent reasons about, what the workspace records, and what the evaluator ultimately checks.   6 Discussion   Harnesses as part of measured capability. Our results suggest that agent performance should be interpreted as a property of a model embedded in an execution system, not as a property of the base model alone. This is consistent with executable benchmarks such as SWE-bench [Jimenez et al., 2024] and Terminal-Bench [Merrill et al., 2026], where scores depend on environments, tool interfaces, tests, traces, and verifiers. In this setting, a score measures not only what the model can infer, but also what the harness enables it to observe, modify, recover from, and verify. The same traces and verifier signals also make harnesses important feedback interfaces for debugging, training, and improving agent systems.   Do stronger models make harnesses less important? Stronger models may reduce the need for prompt-level scaffolding and simple procedural guidance.",
+        "score": 0.5921713603328513,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 9
+      },
+      {
+        "text": "On retrieval-augmented math reasoning, a single discovered harness improves accuracy on 200 IMO-level problems by 4.7 points on average across five held-out models. On agentic coding, discovered harnesses surpass the best hand-engineered baselines on TerminalBench-2. Together, these results show that richer access to prior experience can enable automated harness engineering.   1 Introduction   Changing the harness around a fixed large language model (LLM) can produce a 6× performance gap on the same benchmark [47]. The harness—the code that determines what to store, retrieve, and show to the model—often matters as much as the model itself. This sensitivity has led to growing interest in harness engineering, the practice of refining the code around an LLM to improve the overall system’s performance [36; 21; 10; 9].",
+        "score": 0.5871464288014066,
+        "source": "044 - Meta-Harness End-to-End Optimization of Model Harnesses.pdf",
+        "page": 1
+      },
+      {
+        "text": "Harness-Bench: Measuring Harness Effects across Models in Realistic Agent Workflows   Yilun Yao1∗, Xinyu Tan1∗, Chao-Hsuan Liu1∗, Yaoming Li1, Zhengyang Wang1, Wenhan Yu1, Zhewen Tan1, Yuxuan Tian1, Guangxiang Zhao2, Lin Sun2, Xiangzheng Zhang2, Tong Yang1   1Peking University 2Qiyuan Tech   Abstract   LLM agents are increasingly deployed as executable systems that use tools, mod- ify workspaces, and produce concrete artifacts. In such workflows, performance depends not only on the base model, but also on the harness: the system layer that manages context, tools, state, constraints, permissions, tracing, and recovery. How- ever, existing benchmarks typically abstract away execution, compare complete agent systems, or hold the harness fixed, making execution-layer variation difficult to study. We introduce Harness-Bench, a diagnostic benchmark for evaluating configuration-level harness effects in realistic agent workflows. Harness-Bench evaluates representative harness configurations across multiple model backends un- der shared task environments, budgets, and evaluation protocols, while preserving each harness’s native execution behavior. The benchmark contains 106 sandboxed offline tasks constructed from practical agent-use patterns and manually reviewed for realism, solvability, oracle-checkability, and integrity.",
+        "score": 0.5836853537741068,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 1
+      },
+      {
+        "text": "In contrast, Meta-Harness operates entirely in code space on top of the same BM25-based lexical retrieval stack as the sparse baseline, rather than introducing an additional dense encoder. The discovered retrieval harness outperforms the no-retrieval baseline across all five held-out models, with an average gain of 4.7 points. It also matches or exceeds the strongest fixed baselines on average, outperforming BM25 retrieval by 1.3 points overall, while avoiding the regressions observed with dense retrieval and random few-shot prompting across several models.   Meta-Harness Improves Reasoning on IMO-Level Math Problems   In retrieval-augmented math reasoning, a single discovered retrieval harness transfers across five held-out models, improving accuracy by 4.7 points on average over no retrieval and yielding the strongest overall average among the compared methods.   84.3 Evaluating Agentic Coding Harnesses on TerminalBench-2   TerminalBench-2 [33] evaluates LLM agents on 89 challenging tasks that require long- horizon, fully autonomous execution under complex dependencies, and substantial domain knowledge. Prior work has shown that the choice agent harness has a large effect on performance on this benchmark. We initialize search from two strong open baselines, Terminus 2 [33] and Terminus-KIRA [25]. For this experiment, we perform search and final evaluation on the same 89-task benchmark.",
+        "score": 0.5811724109573543,
+        "source": "044 - Meta-Harness End-to-End Optimization of Model Harnesses.pdf",
+        "page": 8
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:10Z",
+  "from_cache": false
+}

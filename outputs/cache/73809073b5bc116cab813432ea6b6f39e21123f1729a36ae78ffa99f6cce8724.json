@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "Which exact benchmark score did GPT-9 achieve on SWE-bench Verified in 2029?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 812.54,
+  "response": {
+    "query": "Which exact benchmark score did GPT-9 achieve on SWE-bench Verified in 2029?",
+    "contexts": [
+      {
+        "text": "] NA 185 (37.00%) Amazon Q Developer [Amazon 2024] NA 128 (25.60%)   Composio SWEkit [Composio 2024] Claude 3.5 Sonnet 203 (40.60%) AutoCodeRover-v2 [AutoCodeRover 2024] GPT-4o 192 (38.40%) SWE-agent [Yang et al. 2024a] Claude 3.5 Sonnet 168 (33.60%)   GPT-4o 116 (23.20%) GPT-4 112 (22.40%)   Alibaba Lingma Agent [Lingma 2024] Lingma SWE-GPT 72b 144 (28.80%) AppMap Navie [AppMap 2024] GPT-4o 131 (26.20%)   Agentless GPT-4o 194 (38.80%) Agentless Claude 3.5 Sonnet (20241022) 254 (50.80%)   Similar to SWE-bench Lite-? and inspired by similar concerns in Section 6.1, OpenAI has produced a newly filtered dataset of SWE-bench Verified [Chowdhury et al. 2024] validated by human developers to ensure each issue has sufficient amounts of information to be solved. Table 6 shows   Proc. ACM Softw.",
+        "score": 0.5696512130660966,
+        "source": "045 - Agentless.pdf",
+        "page": 19
+      },
+      {
+        "text": "(38.80%) Agentless Claude 3.5 Sonnet (20241022) 254 (50.80%)   Similar to SWE-bench Lite-? and inspired by similar concerns in Section 6.1, OpenAI has produced a newly filtered dataset of SWE-bench Verified [Chowdhury et al. 2024] validated by human developers to ensure each issue has sufficient amounts of information to be solved. Table 6 shows   Proc. ACM Softw. Eng., Vol. 2, No. FSE, Article FSE037. Publication date: July 2025.FSE037:20 Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang   the performance of Agentless comparedwith prior agent-based approaches on SWE-benchVerified. We directly select the top performing techniques on the official SWE-bench leaderboard [Jimenez et al. 2024b] as of October 2024. Similar to the results on SWE-bench Lite, Agentless maintains its strong performance and is able to solve 194 out of 500 problems (38.80%). Moreover, we note that Agentless performs the best among all techniques that use GPT-4o. Additionally, Agentless achieves more than 50% solve rate on SWE-bench Verified when using the new Claude 3.5 Sonnet model.   7 Threats to Validity   Internal.",
+        "score": 0.549779397999146,
+        "source": "045 - Agentless.pdf",
+        "page": 19
+      },
+      {
+        "text": "3 Opus 13 (4.33%) $0.25 - 7.0% 24.0% 40.3% GPT-4 8 (2.67%) $0.13 - 3.7% 16.3% 34.0% Claude-2 9 (3.00%) - - 7.0% 19.7% 34.7% GPT-3.5 1 (0.33%) - - 0.3% 3.7% 13.0%   Agentless GPT-4o 96 (32.00%) $0.70 78,165 20.7% 50.3% 69.7%   Proc. ACM Softw. Eng., Vol. 2, No. FSE, Article FSE037. Publication date: July 2025.FSE037:12 Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang   5.1 Performance on SWE-bench Lite   Table 1 shows the main evaluation result of Agentless and prior agent-based approaches on SWE-bench Lite. We observe that Agentless is able to solve 96 out of 300 problems (32.00%).",
+        "score": 0.5357804915436104,
+        "source": "045 - Agentless.pdf",
+        "page": 11
+      },
+      {
+        "text": "55.4%)   SWE-bench Veri- fied   Grok 4 SWE-agent ? xAI scaffold T, C, O +14?16pp   (58.6% ? 72?75%) TerminalBench 2.0 Fixed model Prompt + middleware + verif. C, S, V +13.7pp   (52.8% ? 66.5%) TerminalBench-2 Fixed model Automated harness opt. All 76.4% TerminalBench 2 GPT-5.4 (high) AHE harness evolution C, T, S, O +7.3pp   (69.7% ? 77.0%) Coding benchmarks Fixed model Context format + tool defs T, C ?10× Agent tasks (Vercel) Fixed model 15 tools ? 2 tools T 80%?100% SWE-bench Pro Various +WarpGrep search subagent T +2.1?2.2pp   Layers: E = Execution, T = Tool, C = Context, S = Scheduling, O = Observability, V = Verification. Sources: SWE-bench Pro data from Morph [25]. SWE-bench Verified scaffold reports from Vals AI and Anthropic [37, 32]. Terminal-Bench harness results from Trivedy, Meta-Harness, and AHE [36, 15, 17].",
+        "score": 0.5355411077332232,
+        "source": "145 - Stop Comparing LLM Agents Without Disclosing the Harness.pdf",
+        "page": 6
+      },
+      {
+        "text": "[AppMap 2024] GPT-4o 65 (21.67%) 24 56 (22.49%) 23* AutoCodeRover [Zhang et al. 2024c] GPT-4 57 (19.00%) 27 45 (18.07%) 27*   RAG [Yang et al. 2024a] Claude 3 Opus 13 (4.33%) 30 10 (4.02%) 30 GPT-4 8 (2.67%) 32 5 (2.01%) 32 Claude-2 9 (3.00%) 31 6 (2.41%) 31 GPT-3.5 1 (0.33%) 33 0 (0.00%) 33   Agentless GPT-4o 96 (32.00%) 9 84 (33.73%) 9   problematic problems has already been confirmed by a later work done by OpenAI, where they have released a similar filtered benchmark of SWE-bench Verified [Chowdhury et al. 2024]. Table 5 shows the results on the SWE-bench Lite-? benchmark and the corresponding ranking   of each approach. We also included the results on the original 300 problems in SWE-bench Lite for comparison.",
+        "score": 0.5312390471156453,
+        "source": "045 - Agentless.pdf",
+        "page": 18
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:56Z",
+  "from_cache": false
+}

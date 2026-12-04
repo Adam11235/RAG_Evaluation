@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is NabaOS and what is its primary mechanism for detecting hallucinations in AI agents?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1396.96,
+  "response": {
+    "id": "chatcmpl-da861a44-2c61-4b6a-8682-6ecc6a52837d",
+    "object": "chat.completion",
+    "created": 1796392821,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "NabaOS is a lightweight epistemic verification framework for AI agent outputs that detects hallucinations through HMAC-signed tool execution receipts and pramān. a-based claim classification. Its primary mechanism for detecting hallucinations is by generating HMAC-signed tool execution receipts that the LLM cannot forge, and then cross-referencing LLM claims against these receipts to detect hallucinations in real time."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1694,
+      "completion_tokens": 79,
+      "total_tokens": 1773
+    },
+    "contexts": [
+      {
+        "text": "NabaOS is complementary—it could in principle be composed with ZK proofs to achieve both computational and semantic verification.   2.2 Hallucination Detection   Hallucination detection in LLMs has been extensively studied (Ji et al., 2023). VerifierQ (Qi et al., 2025) trains Q-learning-based verifiers that learn to assess factual correctness through reward sig- nals. SVIP (Sun et al., 2025) trains a learned inspector model to detect tampering and hallucination in LLM outputs. Self-consistency checking (Wang et al., 2023) samples multiple responses from the LLM and flags claims that are not stable across samples, achieving moderate detection rates but doubling or tripling inference cost. Chain-of-verification (Dhuliawala et al., 2023) prompts the   3model to generate its own verification questions and answer them, relying on the model’s abil- ity to detect its own errors. Retrieval-augmented generation (RAG) (Lewis et al., 2020) grounds generation in retrieved documents, reducing but not eliminating hallucination.   These methods operate at the linguistic or statistical level: they analyze the text of the response. NabaOS operates at the execution level: it analyzes the tool execution trace.",
+        "score": 0.5849625249805279,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 3
+      },
+      {
+        "text": "We verify that the injected hallucinations are preserved through translation by back-translating and confirming se- mantic equivalence.   4.5 Ground Truth Annotation   Each scenario is annotated with: (a) which claims are factual, inferred, or opinion; (b) which tool receipts support which claims; (c) the expected verification result per claim; and (d) the expected overall trust level. Annotations were produced by three annotators with inter-annotator agreement of κ = 0.87 (Cohen’s kappa, pairwise averaged).   5 Experiments   5.1 Baselines   We compare NabaOS against five baselines spanning the spectrum of hallucination detection ap- proaches:   1. No Verification. All agent responses are delivered to the user as-is, with no detection or flagging. This baseline establishes the lower bound.   2. Self-Consistency. The LLM is queried twice with the same input. Claims that differ between the two responses are flagged as potentially hallucinated (Wang et al., 2023). This doubles inference cost and adds 3–5 seconds of latency.   3. RAG-Grounding. Each claim in the response is checked against the original tool output text using semantic similarity. Claims with similarity below a tuned threshold are flagged (Lewis et al., 2020).   4. Output Regex.",
+        "score": 0.5661485266829785,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 9
+      },
+      {
+        "text": "A malicious tool operator could serve incorrect data that would pass receipt verification. Users and deployers must understand that NabaOS provides one layer of defense, not a comprehensive guarantee of truthfulness.   Trust-level indicators could potentially be weaponized in adversarial settings: an attacker who controls the tool backend could serve manipulated data that generates valid receipts, producing responses that appear “Fully Verified” but contain attacker-chosen misinformation. We recom- mend deploying NabaOS as one component of a defense-in-depth strategy that also includes tool authentication, input validation, and behavioral monitoring.   Finally, we note that the self-tagging mechanism creates an asymmetry: models that are more instruction-following (and thus more compliant with the verification prompt) receive more granular verification, while less compliant models are treated more conservatively. This may inadvertently advantage commercial models over open-weight alternatives, an inequity that future work should address through verification methods that do not depend on model cooperation.   8 Conclusion   We have presented NabaOS, a lightweight epistemic verification framework for AI agent outputs that detects hallucinations through HMAC-signed tool execution receipts and pramān. a-based claim   14classification. Where zero-knowledge proofs verify that a computation was performed correctly, NabaOS verifies that the claims in an agent’s response are grounded in tool execution evidence— catching 91% of hallucinations with less than 15ms of overhead per response, across four languages.",
+        "score": 0.5468384915365797,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 14
+      },
+      {
+        "text": "Hallucination Type NabaOS Self-Cons. SVIP Regex   Fabricated Tool Call 94.2% 38% 65% 20% Count Mismatch 87.6% 52% 71% 45% Fact Mismatch 89.1% 41% 68% 30% Inference-as-Fact 82.3% 55% 72% 15% False Absence 91.3% 35% 60% 25% Source Fabrication 78.4% 48% 58% 12%   NabaOS is strongest on fabricated tool calls (94.2%) and false absence claims (91.3%), both of which are deterministically verifiable through receipt lookup: a fabricated tool call references a receipt ID that does not exist, and a false absence claim contradicts a receipt with result count   > 0. Detection of count mismatches (87.6%) and fact mismatches (89.1%) is also high, relying on the result count and facts fields of the receipt respectively.   Inference-as-fact detection (82.3%) is lower because it depends partly on the LLM’s self-tagging: if the model labels an inference as tool output rather than inference, the verification engine must rely on heuristic comparison between the claim and the receipt facts, which is less reliable.",
+        "score": 0.543267033826737,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "Tool Receipts, Not Zero-Knowledge Proofs:   Practical Hallucination Detection for AI Agents   Abhinaba Basu mail@abhinaba.com   Abstract   AI agents that execute tasks via tool calls frequently hallucinate results—fabricating tool ex- ecutions, misstating output counts, or presenting inferences as verified facts. Recent approaches to verifiable AI inference rely on zero-knowledge proofs (Wang et al., 2026; Sun et al., 2024), which provide cryptographic guarantees but impose minutes of proving time per query, making them impractical for interactive personal agents. We propose NabaOS, a lightweight verifica- tion framework inspired by Indian epistemology (Nyāya Śāstra), which classifies every claim in an LLM response by its epistemic source (pramān. a): direct tool output (pratyaks.a), inference (anumāna), external testimony (śabda), absence (abhāva), or ungrounded opinion. Our runtime generates HMAC-signed tool execution receipts that the LLM cannot forge, then cross-references LLM claims against these receipts to detect hallucinations in real time.   We evaluate on NyayaVerifyBench, a new benchmark of 1,800 agent response scenarios across four languages with injected hallucinations of six types.",
+        "score": 0.5264591834800697,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:21Z",
+  "from_cache": false
+}

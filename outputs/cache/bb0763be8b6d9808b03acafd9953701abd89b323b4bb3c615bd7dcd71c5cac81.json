@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is the specific purpose of the Dynamic Persona Routing (DPR) method proposed in the paper 'A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities'?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1251.96,
+  "response": {
+    "id": "chatcmpl-c36e6e41-8aab-4676-bdb8-ea7f3e2f29f5",
+    "object": "chat.completion",
+    "created": 1796392798,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The specific purpose of the Dynamic Persona Routing (DPR) method proposed in the paper is to adaptively apply optimal persona configurations to specific input queries, leveraging the task-dependent nature of persona effects. This lightweight, retrieval-based strategy aims to outperform static persona baselines without additional training, establishing persona steering as a low-cost calibration mechanism."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1612,
+      "completion_tokens": 70,
+      "total_tokens": 1682
+    },
+    "contexts": [
+      {
+        "text": "• RQ2 (Domain Specificity): Do persona effects exhibit se- lective influence on specific cognitive domains (reasoning, instruction-following, knowledge retrieval), consistent with the CB5T framework that predicts trait-process specificity?   • RQ3 (Trait-Process Mapping): Which Big Five dimen- sions most strongly influence cognitive performance, and do they map onto distinct computational mechanisms as predicted by human personality-cognition research (An- glim et al., 2022; DeYoung, 2015)?   • RQ4 (Directional Consistency): Do LLM persona effects align directionally with established human personality- cognition relationships, suggesting shared functional prin- ciples despite architectural differences?   Our investigation yields a critical insight: persona steering does not provide universal capability lift; rather, its efficacy is strictly conditioned on the task scenario, echoing Atten- tional Control Theory (ACT) (Eysenck et al., 2007) regarding trait-dependent cognitive resource allocation. Capitalizing on this persona-task interaction, we propose Dynamic Persona Routing (DPR), a retrieval-based strategy that adaptively ap- plies optimal persona configurations (Salemi et al., 2024). DPR outperforms the best static persona baseline without ad- ditional training, establishing persona steering as a low-cost calibration mechanism.",
+        "score": 0.667899393679206,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "This substantial alignment suggests that personality con- structs in LLMs capture functional regularities parallel to human trait-cognition relationships. The convergence is par- ticularly striking given that NPTI-induced traits emerge from activation manipulation rather than the developmental and bi- ological processes underlying human personality.   Leveraging Persona-Task Regularities The preceding analyses reveal that persona effects are strongly task-dependent rather than uniformly beneficial or detrimen- tal. To exploit these structural regularities without additional training, we propose Dynamic Persona Routing (DPR), a lightweight retrieval-based strategy that adapts persona con- figurations to specific input queries.   Reference Construction For each benchmark dataset D, we partition the data into a reference set R and a test set T with a 9:1 ratio using LLaMA-3-8B-Instruct. The refer- ence set serves as a “routing memory,” storing the historical performance of all persona conditions on known instances.   Similarity-Based Retrieval For a given test instance 𝑥 ∈ T , we identify the most semantically similar historical instance (anchor) 𝑥∗ from R.",
+        "score": 0.65973421826316,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 6
+      },
+      {
+        "text": "Effect magnitude varies systematically by trait dimension, with Openness and Extraversion exerting the most robust influence. Furthermore, LLM effects show 73.68% directional consistency with human personality-cognition relationships. Capitalizing on these regularities, we propose Dynamic Persona Routing (DPR), a lightweight query-adaptive strategy that outperforms the best static persona without additional training. Code and data are available at: https://github.com/cjia7/DPR.   Keywords: Large Language Models; Personality and Cogni- tion; Big Five Traits; Behavioral Modulation   Introduction Personalized large language models (LLMs) have become foundational in applications demanding human-like engage- ment (Tseng et al., 2024; Zhang et al., 2025). Persona config- urations tailor a model’s tone and interaction style (Chen et al., 2024), aligning behaviors with user expectations. Research in computational personality has demonstrated that LLMs ex- hibit measurable behavioral patterns consistent with the Big Five framework (Digman, 1990; Durmus et al., 2023; Gold- berg, 1990). However, whether such configurations systemat- ically affect cognitive capabilities remains open. This study addresses: Does persona induction merely alter surface-level presentation (Deshpande et al., 2023; Sorokovikova et al., 2024), or does it produce measurable shifts in cognitive task performance?",
+        "score": 0.6306055306290977,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "DPR outperforms the best static persona baseline without ad- ditional training, establishing persona steering as a low-cost calibration mechanism.   Our contributions are:   • A rigorous analysis pipeline for persona steering grounded in cognitive science theory, enabling systematic quantifica- tion of how personality traits influence model capabilities across architectures.   • Empirical evidence for trait-process specificity: Openness and Extraversion exhibit the strongest effects, with 73.68% directional consistency with human personality-cognition research.   • A training-free dynamic persona routing method demon- strating persona control as a “low-cost calibration” tool.   ar X   iv :2   60 4.   11 04   8v 2   [ cs   .C L   ] 1   2 M   ay 2   02 6         https://github.com/cjia7/DPR        https://arxiv.org/abs/2604.11048v2Figure 1: The systematic analysis pipeline for quantifying persona steering effects.   Related Work Personality and Cognition in Psychology The relationship between personality and cognition is well-established.",
+        "score": 0.6176176052729588,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "Evaluation We define a “hit” if the recommended set con- tains at least one persona capable of solving 𝑥, comparing against Accbest (best single fixed persona applied globally).   Results As shown in Table 3, dynamic persona selection outperforms the optimal static baseline on most benchmarks. The retrieval-based approach yields the most significant gains on MuSR (+24.57%) and GPQA (+10.31%), demonstrating that semantically similar questions do share persona sen- sitivities. Moderate improvements appear on MMLU-Pro   Table 3: Dynamic Persona Routing vs. Best Static Baseline   Dataset Total Sampled Correct Accuracy (%) Best Baseline (%)   GPQA 448 44 23 52.27 41.96 BBH 6511 651 404 62.06 63.40 MuSR 756 75 59 78.67 54.10 MMLU-Pro 12032 1203 519 43.14 36.67 IFEVal 541 54 34 62.96 62.48 GSM8K 1319 131 88 67.17 72.18   (+6.47%) and IFEVal (+0.48%).",
+        "score": 0.5503035847731643,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 6
+      }
+    ],
+    "sources": [
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T13:59:58Z",
+  "from_cache": false
+}

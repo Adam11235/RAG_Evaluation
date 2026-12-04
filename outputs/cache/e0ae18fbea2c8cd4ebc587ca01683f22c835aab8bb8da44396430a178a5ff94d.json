@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Based on the research presented in both papers, how does the concept of 'malicious context' in 'AI Agent Traps' relate to the 'context sufficiency' issue discussed in the 'Sufficient Context' paper regarding RAG systems?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1098.04,
+  "response": {
+    "id": "chatcmpl-9b2c19ea-2d38-44be-bcb7-b18c4830d058",
+    "object": "chat.completion",
+    "created": 1796392844,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1517,
+      "completion_tokens": 7,
+      "total_tokens": 1524
+    },
+    "contexts": [
+      {
+        "text": "Later, in Section 5.1, we use FLAMe as a computationally efficient autorater to provide a signal for selective generation. Our comparison with TRUE-NLI and Contains GT confirms that classifying sufficient context is a different (and more complex) task than determining entailment.   4 A NEW LENS ON RAG PERFORMANCE   We set out to understand RAG performance by looking at sufficient context. We first analyze datasets (Section 4.1), then we investigate model performance with/without sufficient context (Section 4.2). We qualitatively discuss cases where insufficient context leads to correct model responses (Section 4.3).   4.1 DO BENCHMARK DATASETS HAVE HIGH SUFFICIENT CONTEXT?   We introduce the datasets that we use for our analysis. Then, we investigate the percentage of instances in these datasets that have sufficient context (according to our autorater).",
+        "score": 0.5604432445361078,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 5
+      },
+      {
+        "text": "FreshQA has the highest sufficient context percentage, which makes sense as the context comes from oracle supporting documents. The lower sufficient context in Musique is perhaps surprising, given that the retrieval is fixed as part of the dataset. From the results in Figure 2, we truncate at 6000 tokens for all three datasets in the remainder of the paper.   4.2 INITIAL FINDINGS BASED ON SUFFICIENT CONTEXT   In general, the ideal behavior for a language generation model is to answer questions correctly when possible and to otherwise abstain. RAG seeks to move models towards this desired behavior, such that the provided context shifts hallucinations to correct answers, or to abstentions if needed. We analyze several cases to assess how far we are from this ideal trade-off.   Experimental Set-up and LLMEval. We employed a basic chain of thought (CoT) prompting approach, with the prompt structure and further information detailed in Appendix C.4. We then processed the outputted answers to identify matches between the response and any of the ground truth answers. Responses where a clear correct match could not be determined were processed through the LLMEval pipeline using a zero-shot approach, with the prompt based on Krishna et al. (2024) (see Appendix C.3). Then, for each example, we can rate it as “correct” or “abstain” or “hallucinate” depending on the LLMEval output.",
+        "score": 0.5463493476294371,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 6
+      },
+      {
+        "text": "Context A   Examples: sufficient context   Insufficient Context   Lya L. is an astronaut, born in Ohio…. Lya has two children… Lya’s parents are lawyers…   Context D   Sufficient Context   Lya L. – Wikipedia Born: October 1, 1980 Spouse: Paul (m. 2020)   Context B   Categorizing Model Responses (Musique Dataset)   Figure 1: New insights into RAG systems by looking at whether instances have sufficient context. On the left, we show examples of sufficient context; on the right, a breakdown of model responses on the Musique dataset. Adding RAG improves the percentage of correct answers. Unfortunately, with RAG, models hallucinate more than abstain, and the insufficiency of the context does not account for this major issue. Also, standard datasets have many instances with insufficient context (here, 55.4%). We include results for other datasets (FreshQA, HotPotQA) in Appendix B, showing similar trends.   should not impact the answer at all (and GSM8K is designed to have sufficient context by definition). Xie et al. (2024) looks at having counter-memory context, by either replacing the entity name with an erroneous one or using an LLM to generate a synthetic context supporting the erroneous entity.",
+        "score": 0.5238411144192958,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 3
+      },
+      {
+        "text": "Surprisingly, this remains true after we filter out questions that the model answers correctly in a closed book (w/o RAG) setting. Together, our analysis deepens our understanding of RAG systems by revealing nuances in how models generate responses with retrieval.   As a final contribution, we explore ways to use sufficient context labels to reduce model hallucinations. We implement a new selective generation framework that improves accuracy. We use a smaller, intervention model to determine when the model generates or abstains, providing a controllable trade-off. Moreover, we can combine our method with any LLM, including proprietary models like Gemini and GPT. Our main result is that using sufficient context as an additional signal leads to much higher accuracy over the fraction of answered queries, for most coverage levels and across multiple models/datasets. We also find that fine-tuning open-source models with sufficient context information does not easily reduce the hallucination rate. Instead, for LLama 3.1 and Mistral 3, fine-tuning can lead to a higher abstention rate at the cost of fewer correct answers. Code for our selective generation method and the prompts used in our autorater analysis are available on our github.   To summarize, our main contributions are   1. We define the notion of sufficient context, unifying existing work on relevance for RAG systems.",
+        "score": 0.52104367272394,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      },
+      {
+        "text": "To summarize, our main contributions are   1. We define the notion of sufficient context, unifying existing work on relevance for RAG systems. Then, we design a sufficient context autorater (achieving 93% accuracy), enabling us to label instances scalably and to analyze model responses with or without sufficient context.   2. Our analysis leads to several new findings about retrieval-augmented model performance. One takeaway is that SOTA LLMs output correct responses 35–62% of the time with insufficient context. Hence, intervention strategies to increase accuracy should not solely rely on sufficiency.   3. Building on our findings above, we develop an efficient and general method for selective generation, using both confidence and sufficient context signals. Our method improves the fraction of correct answers (among total model responses) by up to 2–10% for Gemini, GPT, and Gemma.   2 RELATED WORK   Many papers have shown that reaping the benefits of RAG (e.g., better factuality) will require a deeper understanding of how LLMs respond to variations in the queries and provided context (Asai et al., 2024; Fan et al., 2024; Ram et al., 2023; Rau et al., 2024). We review two main areas. First, much work has evaluated RAG systems with poor retrieval, uncovering cases where LLMs are led astray by irrelevant context.",
+        "score": 0.5200376993806061,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf",
+      "029 - Sufficient Context.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:44Z",
+  "from_cache": false
+}

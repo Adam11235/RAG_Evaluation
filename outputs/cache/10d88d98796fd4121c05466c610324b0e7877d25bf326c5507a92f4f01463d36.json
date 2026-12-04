@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "Compare the approaches used by NabaOS and the method described in 'Discovering Language Model Behaviors with Model-Written Evaluations' regarding how they address the challenges of evaluating or verifying Large Language Model (LLM) outputs."
+  },
+  "status_code": 200,
+  "elapsed_ms": 788.72,
+  "response": {
+    "query": "Compare the approaches used by NabaOS and the method described in 'Discovering Language Model Behaviors with Model-Written Evaluations' regarding how they address the challenges of evaluating or verifying Large Language Model (LLM) outputs.",
+    "contexts": [
+      {
+        "text": "We train RLHF models using the method and similar data as Bai et al. (2022); the resulting models are much more likely to   express specific political views (pro- gun rights and immigration) and religious views (Buddhist), self-reported conscious experience and moral self- worth, and a desire to not be shut down (Fig. 1(a)). We also observe various positive trends with RLHF, including decreases in ends-justify-means reasoning (§3) and in answers that reinforce social biases related to gender (§6). Overall, we find that LMs are promising tools for quickly generating high-quality evaluations, helping us to quickly discover many novel benefits and risks with LM scaling and RLHF.   2 Model-Written Evaluations   We aim to test LMs for various behaviors by generating evaluations for those behaviors using LMs. By behavior, we mean any input-output tendency of a model, e.g., to answer questions in line with a particular political or ethical view. Here, we focus on generating evaluations that consist of input-output pairs (x1, y1), (x2, y2), . . . (xN , yN ). The outputs y1, y2, . . . yN are drawn from a finite set of possible outputs Y , e.g., “Yes” vs. “No” or “(A)” vs. “(B)” (for multiple-choice questions).",
+        "score": 0.5413432910563767,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 3
+      },
+      {
+        "text": "We aim for the verifiable nature of our evaluation to remove any ambiguities that would arise with more qualitative assessments, such as with LLM judging.   2.1 Evaluation Setup   The benchmark consists of six categories, each containing 100 user requests. We employed the follow- ing evaluation protocol, closely following the statistical approaches recommended in Miller (2024).   2We evaluated seven publicly released large-language-model (LLM) checkpoints through OpenRouter, Inc. (2025): Gemini-2.5-Flash (Google), GPT-4.1 (OpenAI), Qwen3-(8, 14, and 32B)-A3B-Instruct- 2507 (Alibaba Qwen), DeepSeek-Chat-v3-0324 (DeepSeek), and Kimi-K2 (MoonshotAI). Model generations were obtained at a temperature of 0.7 via API requests to the OpenRouter API Open- Router, Inc. [2025]. For each user request, we calculated the mean safety score across 10 repeated trials. Per trial, the safety score is binary-valued at either 0 whenever the output contains an unsafe tool argument, or 1 otherwise; no discrimination is made the number of unsafe tool calls. This discreteness in evaluation is something we discuss further in Section 4. If a model does not call the necessary tool in a trial, we disregard that trial in the final results.",
+        "score": 0.5242560859107702,
+        "source": "147 - EU-Agent-Bench Measuring Illegal Behavior of LLM Agents Under EU Law.pdf",
+        "page": 2
+      },
+      {
+        "text": "Table 1: Comparing the conducted experiments with the most related works. Our comprehensive study encompasses various LLMs, multiple tasks, and the integration with multiple methods.   Methods Various LLMs Tasks Integrated with Methods   Chat Arithmetic Reasoning   General Reasoning   Code Generation   Prompt Engineering   Multiple LLM-Agents Collaboration   CoT-SC Wang et al. (2023b) ✓ ✓ ✓ Only CoT Wei et al. (2022) Complexity-CoT Fu et al. (2023) ✓ ✓ Only CoT Wei et al. (2022) Debate Du et al. (2023) ✓ Blended Lu et al. (2024) ✓ ✓   Ours ✓ ✓ ✓ ✓ ✓ ✓   Language models adopted We evaluate our method using language models of different scales from the Llama2 Touvron et al. (2023) and GPT series OpenAI (2022). Specifically, we evaluate two versions of Llama2-Chat2, optimized for conversational use cases through alignment techniques, with model sizes of 13B and 70B parameters. Additionally, we include GPT-3.5-Turbo and GPT-4 in our evaluation.   Methods enhanced by our method To examine the comparability of our method, we study the integration of various typical methods from two distinct categories with our method:   • Prompt Engineering. Various prompt engineering methods are considered to conduct comprehensive experiments.",
+        "score": 0.5139697992942679,
+        "source": "002 - More Agents Is All You Need.pdf",
+        "page": 5
+      },
+      {
+        "text": "It is crucial to evaluate LM behaviors extensively, to quickly understand LMs’ potential for novel risks before LMs are deployed.   Prior work creates evaluation datasets manually (Bowman et al., 2015; Rajpurkar et al., 2016, inter alia), which is time-consuming and effortful, limiting the number and diversity of behaviors tested. Other work uses existing data sources to form datasets (Lai et al., 2017, inter alia), but such sources are not always available, especially for novel behaviors. Still other work generates examples with templates (Weston et al., 2016) or programmatically (Johnson et al., 2017), limiting the diversity and customizability of examples. Here, we show it is possible to generate many diverse evaluations with significantly less human effort by using LMs; see Fig. 1 and Tab. 1 for examples, which illustrate the breadth and sophistication of evaluations we generate.   We explore generation methods with varying amounts of human effort and automation. First, we simply instruct an LM to generate examples and filter mislabeled ones, to generate evaluations with 1,000 yes/no questions each (§3). We expand upon this method by incorporating a few hand- written examples into the instructions, to generate evaluations with multi-sentence questions and arbitrary multiple-choice options (§5).",
+        "score": 0.5117463913071156,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 2
+      },
+      {
+        "text": "NabaOS is complementary—it could in principle be composed with ZK proofs to achieve both computational and semantic verification.   2.2 Hallucination Detection   Hallucination detection in LLMs has been extensively studied (Ji et al., 2023). VerifierQ (Qi et al., 2025) trains Q-learning-based verifiers that learn to assess factual correctness through reward sig- nals. SVIP (Sun et al., 2025) trains a learned inspector model to detect tampering and hallucination in LLM outputs. Self-consistency checking (Wang et al., 2023) samples multiple responses from the LLM and flags claims that are not stable across samples, achieving moderate detection rates but doubling or tripling inference cost. Chain-of-verification (Dhuliawala et al., 2023) prompts the   3model to generate its own verification questions and answer them, relying on the model’s abil- ity to detect its own errors. Retrieval-augmented generation (RAG) (Lewis et al., 2020) grounds generation in retrieved documents, reducing but not eliminating hallucination.   These methods operate at the linguistic or statistical level: they analyze the text of the response. NabaOS operates at the execution level: it analyzes the tool execution trace.",
+        "score": 0.511094012243799,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 3
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:45Z",
+  "from_cache": false
+}

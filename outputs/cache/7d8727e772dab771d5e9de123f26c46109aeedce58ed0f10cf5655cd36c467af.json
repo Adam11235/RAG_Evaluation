@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "What is the primary purpose of the thin DAG kernel used in the PARNESS framework?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 786.39,
+  "response": {
+    "query": "What is the primary purpose of the thin DAG kernel used in the PARNESS framework?",
+    "contexts": [
+      {
+        "text": "PARNESS attacks all five (and the two corollaries) by inverting the relationship between the framework and the agents. The framework is a thin DAG runtime: ∼600 lines of GraphRunner that does topological scheduling, input/output mapping, and process-pool execution. Every domain decision — whether an idea continues to the next round, whether to fan out to parallel reviewers, when to terminate iterative refinement — is encoded by a module returning four reserved fields (§6.2). On top of this kernel we ship 130+ registered modules organised into 50 YAML pipelines covering the full life-cycle: research/crawler, full-PDF parser, code-link extractor, ideation (six cognitive roles + twelve specialty agents), experiment runner/verifier CLI, writing/review, and a Knowledge-Graph subsystem (17 adapters, 4 pipelines, 52 passing tests) that indexes papers, ideas, experiments and code repositories as typed graph nodes. The framework deliberately exposes its modules as drop-in slots that any GUI/TUI coding agent (Claude Code, Cursor, Copilot, OpenCode, Kilo Code) can rewrite, replace, or compose into a custom pipeline.   Contributions. We make four contributions, mapped one-to-one with the limitations above and elaborated as the four pillars of §5:   3parness: A Paper Harness for Automated Research A Preprint   1.",
+        "score": 0.584422907313434,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 3
+      },
+      {
+        "text": "PARNESS asks: how do we build the research process upstream of those inputs — including the inputs themselves — as a composable, accumulating, multi-discipline kernel? The answer is a four-field contract, a YAML DAG, and a typed knowledge substrate. We expect future systems to combine the two: PaperOrchestra as a single PARNESS module called when the upstream pipeline has populated (I, E, T,G, F ).   18parness: A Paper Harness for Automated Research A Preprint   10 Conclusion   We presented PARNESS, an open-source declarative DAG framework for autonomous research that occupies a previously-uncovered point in the design space: full life-cycle coverage plus pipeline-as-data plus agent-driven routing plus cross-run knowledge persistence plus multi-discipline workflow shape. The framework is a thin kernel; all interesting decisions live in modules, and modules communicate with the runner through a four-field contract. We released the reference implementation (130+ modules, 50 pipelines, broad development-test coverage, full KG harness) and showed that it runs end-to-end on real document collections within a single-node hour-scale budget. The natural next step is a quantitative head-to-head benchmark against PaperOrchestra (writing only), AI-Scientist v2 and InternAgent (full pipeline), with and without the cross-run KG populated (§9). The arXiv v1 of this paper is intended as a stable reference for that comparison.",
+        "score": 0.5505728466559997,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 18
+      },
+      {
+        "text": "Every module declares its INPUT_SPEC and OUTPUT_SPEC as Python type stubs that the   validator (§6.10) can introspect; the schemas are emitted as JSON for IDE autocomplete.   The result is that the same workflow we use during development — “ask Claude Code to add a new kg_random_walk_v2 module that samples by node degree” — works for any user with any of the listed coding agents. We do not ship a custom plug-in; the IDE is whatever coding agent the user already trusts.   6 System Architecture   6.1 Layered overview   PARNESS is organised into four layers (Figure 9). L0, the DAG kernel, is the foundation everything else stands on: GraphRunner (topological scheduling, ∼600 LoC), the four-field BaseModule contract (§6.2), and the ModuleReg- istry. L1, persistence, provides durable state that survives a single node’s lifetime: five SQLite stores plus a Neo4j knowledge graph with a native vector index, and shared monitoring / exception / run-context utilities.",
+        "score": 0.5464769093433287,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 12
+      },
+      {
+        "text": "Source code and pipeline configurations: https://github.com/gtrhythm/PARNESS.   ar X   iv :2   60 5.   05 25   8v 1   [ cs   .S E   ] 6   M ay   2 02   6         https://github.com/gtrhythm/PARNESS        https://arxiv.org/abs/2605.05258v1parness: A Paper Harness for Automated Research A Preprint   Figure 1: PARNESS as a paper harness. A single thin DAG kernel (centre) drives many different research scenarios as parallel lanes: wet-lab biology, social-science surveys, ML systems benchmarks, and theoretical/simulation studies. Each lane is a chain of pluggable agent modules that the user can swap, extend, or re-wire through ordinary YAML and through any GUI/TUI coding agent. A typed knowledge graph below the kernel feeds every lane. The contribution of this work is the kernel inside the machine: a thin runtime plus a four-field contract that lets disciplines, scenarios and discussion modes be expressed as data rather than orchestrator code, and a knowledge layer that lets every run accumulate into a long-lived corpus.   1 Introduction   The past two years have produced a wave of autonomous research systems that aspire to take a research question — or even a research area — and return reviewed scientific output without human intervention.",
+        "score": 0.5164897472702312,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 1
+      },
+      {
+        "text": "Yet too much accumulated context overflows the model. Whether one calls the LLM once per pipeline or many times per stage, the engineering challenge is the same: how to surface the most useful slice of accumulated knowledge into a finite context window at every step. This is the central open problem the rest of PARNESS is structured to attack. To these five we attach two further structural observations that fall out of (L1)–(L5) but are worth naming separately. (L1+) Agent– framework conflation: domain logic (“did this idea pass the bar?”, “stop iterating when novelty plateaus”) lives inside the orchestrator code, so the framework knows about scoring, novelty, and termination semantics it has no business knowing. (L1++) Coverage gaps: most systems address a slice of the life-cycle (only ideation; only optimisation; only retrieval; only the writing of a draft). PaperOrchestra explicitly assumes a complete (idea, experimental log, template, guidelines) tuple as input, deferring everything upstream of writing to “the host agent”. AI-Scientist covers more stages but on hard-coded ML templates.   This work. PARNESS attacks all five (and the two corollaries) by inverting the relationship between the framework and the agents. The framework is a thin DAG runtime: ∼600 lines of GraphRunner that does topological scheduling, input/output mapping, and process-pool execution.",
+        "score": 0.5039564896231267,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 3
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:33Z",
+  "from_cache": false
+}

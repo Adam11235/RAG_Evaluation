@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "What is the formal definition of an agent harness according to the Agent Harness for Large Language Model Agents survey?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 764.37,
+  "response": {
+    "query": "What is the formal definition of an agent harness according to the Agent Harness for Large Language Model Agents survey?",
+    "contexts": [
+      {
+        "text": "The term has circulated in practitioner communities for several years without converging on a stable meaning—not because the underlying phenomenon is contested, but because it sits at the intersection of several established concepts (framework, environment, scaffold, platform) that each capture part of it. One practitioner account reaches for the automotive metaphor: the harness is the chassis; the model is the engine.3   Another describes it as “the operating system for agents.”4 Anthropic uses scaffold internally, defining it as “the system that makes the model operate as an agent—handling inputs, coordinating tool calls, and returning results.”5 Each of these characterizations is useful; none is precise.   3 [Practitioner Report] Gupta, A. (2026). 2025 was agents. 2026 is agent harnesses. Medium. (Non-peer-reviewed.) 4 [Practitioner Report] Schmid, P. (2026). The importance of agent harness in 2026. (Non-peer- reviewed.) 5 [Practitioner Report] Anthropic. (2026). Building effective agents. Anthropic Engineering Blog. (Non-peer-reviewed official documentation.)   The imprecision matters because it determines what we can meaningfully compare. If “agent harness” means anything that wraps a model, then LangChain’s prompt templates and DeerFlow’s multi-agent orchestration engine are the same kind of thing, which they clearly are not.",
+        "score": 0.7279848491541261,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 12
+      },
+      {
+        "text": "The term has circulated in practitioner communities for several years without converging on a stable meaning—not because the underlying phenomenon is contested, but because it sits at the intersection of several established concepts (framework, environment, scaffold, platform) that each capture part of it. One practitioner account reaches for the automotive metaphor: the harness is the chassis; the model is the engine.3   Another describes it as “the operating system for agents.”4 Anthropic uses scaffold internally, defining it as “the system that makes the model operate as an agent—handling inputs, coordinating tool calls, and returning results.”5 Each of these characterizations is useful; none is precise.   3 [Practitioner Report] Gupta, A. (2026). 2025 was agents. 2026 is agent harnesses. Medium. (Non-peer-reviewed.) 4 [Practitioner Report] Schmid, P. (2026). The importance of agent harness in 2026. (Non-peer- reviewed.) 5 [Practitioner Report] Anthropic. (2026). Building effective agents. Anthropic Engineering Blog. (Non-peer-reviewed official documentation.)   The imprecision matters because it determines what we can meaningfully compare. If “agent harness” means anything that wraps a model, then LangChain’s prompt templates and DeerFlow’s multi-agent orchestration engine are the same kind of thing, which they clearly are not.",
+        "score": 0.7279848491541261,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 12
+      },
+      {
+        "text": "Agent Harness An agent harness is the execution layer that wraps an LLM and connects it to its environment [Lopopolo, 2026, Lee, 2026]. It exposes tools, manages files and workspace state, executes scripts, returns observations, and, in Skill-augmented agents, discovers and loads relevant Skills during inference.   Thus, a Skill is neither model weights nor an executable tool by itself; it becomes actionable through a compatible harness that injects its instructions and exposes its resources.   2Table 1: Comparison of runtime augmentation paradigms. Skills combine modular packaging, procedural guidance, executable resources, and portability.",
+        "score": 0.7217963182580431,
+        "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+        "page": 2
+      },
+      {
+        "text": "Definition 2.1 (Agent Harness). An agent harness is a software system H = (E, T, C, S, L, V)   that implements six runtime governance functions:   • E — Execution loop: Manages the observe-think-act cycle, including turn sequencing, termination conditions, and error recovery   • T — Tool registry: Maintains a typed, validated catalog of available tool interfaces; routes and monitors tool invocations   • C — Context manager: Governs what information enters the model’s context window across turns, including compaction, retrieval, and prioritization strategies   • S — State store: Persists task-relevant state across turns and, optionally, across sessions; provides recovery from partial failures   • L — Lifecycle hooks: Pre- and post-invocation interception points for authentication, logging, policy enforcement, and instrumentation   • V — Evaluation interface: Instruments the execution to capture action trajectories, inter- mediate states, and success signals for offline analysis, through standardized hooks that distinguish the V-component from general logging   Preprints.org (www.preprints.org) | NOT PEER-REVIEWED | Posted: 7 April 2026 doi:10.20944/preprints202604.0428.v1   © 2026 by the author(s). Distributed under a Creative Commons CC BY license.",
+        "score": 0.7173725560362326,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 13
+      },
+      {
+        "text": "Definition 2.1 (Agent Harness). An agent harness is a software system H = (E, T, C, S, L, V)   that implements six runtime governance functions:   • E — Execution loop: Manages the observe-think-act cycle, including turn sequencing, termination conditions, and error recovery   • T — Tool registry: Maintains a typed, validated catalog of available tool interfaces; routes and monitors tool invocations   • C — Context manager: Governs what information enters the model’s context window across turns, including compaction, retrieval, and prioritization strategies   • S — State store: Persists task-relevant state across turns and, optionally, across sessions; provides recovery from partial failures   • L — Lifecycle hooks: Pre- and post-invocation interception points for authentication, logging, policy enforcement, and instrumentation   • V — Evaluation interface: Instruments the execution to capture action trajectories, inter- mediate states, and success signals for offline analysis, through standardized hooks that distinguish the V-component from general logging   Preprints.org (www.preprints.org) | NOT PEER-REVIEWED | Posted: 7 April 2026 doi:10.20944/preprints202604.0428.v1   © 2026 by the author(s). Distributed under a Creative Commons CC BY license.",
+        "score": 0.7173725560362326,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 13
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:08Z",
+  "from_cache": false
+}

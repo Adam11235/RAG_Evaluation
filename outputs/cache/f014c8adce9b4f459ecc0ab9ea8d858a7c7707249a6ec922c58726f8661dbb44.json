@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "According to the evaluation on NyayaVerifyBench, what are the specific detection rates achieved by NabaOS for fabricated tool references, count misstatements, and false absence claims?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 870.39,
+  "response": {
+    "query": "According to the evaluation on NyayaVerifyBench, what are the specific detection rates achieved by NabaOS for fabricated tool references, count misstatements, and false absence claims?",
+    "contexts": [
+      {
+        "text": "Hallucination Type NabaOS Self-Cons. SVIP Regex   Fabricated Tool Call 94.2% 38% 65% 20% Count Mismatch 87.6% 52% 71% 45% Fact Mismatch 89.1% 41% 68% 30% Inference-as-Fact 82.3% 55% 72% 15% False Absence 91.3% 35% 60% 25% Source Fabrication 78.4% 48% 58% 12%   NabaOS is strongest on fabricated tool calls (94.2%) and false absence claims (91.3%), both of which are deterministically verifiable through receipt lookup: a fabricated tool call references a receipt ID that does not exist, and a false absence claim contradicts a receipt with result count   > 0. Detection of count mismatches (87.6%) and fact mismatches (89.1%) is also high, relying on the result count and facts fields of the receipt respectively.   Inference-as-fact detection (82.3%) is lower because it depends partly on the LLM’s self-tagging: if the model labels an inference as tool output rather than inference, the verification engine must rely on heuristic comparison between the claim and the receipt facts, which is less reliable.",
+        "score": 0.6468248180599707,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "Source   10fabrication detection (78.4%) is the lowest because verifying external sources requires network calls (URL re-fetching), which may fail due to rate limiting, geo-blocking, or page changes.   5.4 Multilingual Results   Table 5 presents detection rates broken down by language.   Table 5: Detection rates by language. NabaOS’s advantage is largest in non-English settings, where text-based methods degrade.   Method EN HI ZH ES Avg   NabaOS 92.8% 90.1% 88.7% 91.5% 90.8% SVIP-style 72.4% 58.3% 55.1% 64.7% 62.6% Self-Consistency 48.2% 39.7% 36.8% 43.1% 42.0%   NabaOS’s detection rate varies only 4.1 percentage points across languages (88.7% to 92.8%), compared to 17.3 points for SVIP-style and 11.4 points for Self-Consistency. This stability arises from a fundamental architectural property: receipt-based verification operates on structured data (receipt fields, counts, hashes) that is language-independent. The tool output is the same regardless of whether the user’s query was in English or Hindi; the receipt records the same result count and the same facts.",
+        "score": 0.5854109186645908,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 10
+      },
+      {
+        "text": "This is acceptable for autonomous agent outputs but not for interactive use.   4. Self-reporting dependency. Inference-as-fact detection depends on the LLM honestly re- porting that a claim is an inference rather than a direct observation. A systematically dishonest model could label all claims as tool output.   5. Adversarial robustness. An adversarially fine-tuned LLM could potentially learn to game the self-tagging prompt, producing claims that appear well-tagged but are actually fabricated. We discuss this further in the threat model below.   6. Synthetic benchmark. NyayaVerifyBench uses systematically injected hallucinations. Real-world hallucination patterns may differ in distribution and subtlety. We view the bench- mark as a necessary first step but not a sufficient evaluation of real-world performance.   6.5 Threat Model   NabaOS is designed to protect against the following threats:   • Fabricated tool execution. The LLM claims to have called a tool that was never invoked. Detected deterministically via receipt lookup.   • Misstated tool output. The LLM reports incorrect counts or facts from a tool that was actually invoked. Detected via receipt field comparison.   • Fabricated sources. The LLM cites an external source it never fetched. Detected via cross- checking or receipt absence.   13• Inference presented as fact.",
+        "score": 0.5560304767194856,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 13
+      },
+      {
+        "text": ".   • Fabricated sources. The LLM cites an external source it never fetched. Detected via cross- checking or receipt absence.   13• Inference presented as fact. The LLM presents a valid or invalid inference as if it were directly stated in the tool output. Partially detected via self-tagging and heuristic comparison.   NabaOS does not protect against:   • Compromised tools. If a tool itself returns incorrect data, the receipt will be valid but the underlying data will be wrong. NabaOS verifies claims against tool outputs, not the correctness of tool outputs themselves.   • Systematic self-tag deception. An adversarially trained model that consistently lies in its self-tags could bypass the inference-as-fact detector. However, fabricated tool call detection and count mismatch detection remain effective because they do not rely on self-tags.   • Side-channel attacks. If an attacker obtains the HMAC signing key, they could forge receipts. Standard key management practices mitigate this risk.   • Reasoning errors. NabaOS verifies that claims are grounded in evidence, not that the agent’s reasoning from that evidence is logically valid.   7 Ethical Considerations   The NabaOS framework draws on the Nyāya school of Indian philosophy, a tradition with a history spanning over two millennia.",
+        "score": 0.5327663436999516,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 13
+      },
+      {
+        "text": "For deterministic computations (arithmetic, code execution, data transformations), independently re-execute the computation and compare results.   4. Temporal consistency. Check that dates, times, and temporal references in the output are internally consistent and plausible (e.g., a news article dated in the future is suspect).   5. Cross-source verification. For high-stakes claims, query independent sources to corroborate key facts. If the agent claims a stock closed at $150 but an independent finance API reports $148.50, the discrepancy is flagged.   Cross-checking is more expensive than receipt-based verification (it requires network calls and adds 200–500ms of latency) and is therefore reserved for autonomous agent outputs where receipts are unavailable.   74 NyayaVerifyBench   4.1 Benchmark Design   We introduce NyayaVerifyBench, a benchmark for evaluating hallucination detection in LLM agent outputs. The benchmark consists of 1,800 agent response scenarios: 1,200 scenarios contain- ing injected hallucinations and 600 clean control scenarios.",
+        "score": 0.5148183350172548,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 7
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:20Z",
+  "from_cache": false
+}

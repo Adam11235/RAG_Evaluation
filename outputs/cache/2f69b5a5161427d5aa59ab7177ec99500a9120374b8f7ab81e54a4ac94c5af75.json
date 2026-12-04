@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What are the four broad classes of functions to which automation can be applied according to the model proposed by Parasuraman, Sheridan, and Wickens?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1215.22,
+  "response": {
+    "id": "chatcmpl-64814a2b-7692-458c-b1fc-958dae0898a2",
+    "object": "chat.completion",
+    "created": 1796392828,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The four broad classes of functions to which automation can be applied according to the model proposed by Parasuraman, Sheridan, and Wickens are:\n\n1. Information acquisition\n2. Information analysis\n3. Decision and action selection\n4. Action implementation\n\nThese functions can be automated to differing degrees, or levels."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1658,
+      "completion_tokens": 65,
+      "total_tokens": 1723
+    },
+    "contexts": [
+      {
+        "text": "Our goal is not to de- bate the theoretical structure of the human cognitive system but to propose a structure that is useful in practice. In this respect, the conceptualization shown in Fig. 1 provides a simple starting point with surprisingly far-reaching implications for automation design. Similar conceptual models have been found to be useful in deriving human factors recommendations for designing sys- tems in general [17].   The four-stage model of human information processing has its equivalent in system functions that can be automated. Ac- cordingly, we propose that automation can be applied to four classes of functions (see also [18] and related proposals in [9] and [19]):   1) information acquisition; 2) information analysis; 3) decision and action selection; 4) action implementation.   Each of these functions can be automated to differing de- grees, or many levels. The multiple levels of automation of decision making as shown in Table I can be applied, with some modification, to the information acquisition, information analysis, and action implementation stages as well, although the number of levels will differ between the stages. Fig. 2 provides a schematic of our model of types and levels of automation. As a convenient shorthand, we refer to the four types asacquisition, analysis, decision, andactionautomation. We also occasionally refer jointly to acquisition and analysis automation asinformationautomation.",
+        "score": 0.5173075010780313,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 3
+      },
+      {
+        "text": "Technical developments in computer hardware and software make it possible toautomatemany aspects of the system, i.e., to have a computer carry out certain functions that the human operator would normally perform. The automation   Manuscript received January 26, 1999; revised February 7, 2000. This work was supported by grants from NASA Ames Research Center, Moffett Field, CA (NAG-2-1096) and NASA Goddard Space Research Center, MD (NAG 5-8761) to R.P., and from NASA Ames Research Center to T.B.S. (NAG-2-729). This paper was recommended by Associate Editor R. Rada.   R. Parasuraman is with the Cognitive Science Laboratory, The Catholic Uni- versity of America, Washington, DC 20064 USA.   T. B. Sheridan is with the Massachusetts Institute of Technology, Cambridge, MA 02165 USA.   C. D. Wickens is with the University of Illinois, Champaign, IL 61820 USA. Publisher Item Identifier S 1083-4427(00)03579-7.   can differ in type and complexity, from simply organizing the information sources, to integrating them in some summary fashion, to suggesting decision options that best match the incoming information, or even to carry out the necessary action.",
+        "score": 0.49166092039075654,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 1
+      },
+      {
+        "text": "Wickens is with the University of Illinois, Champaign, IL 61820 USA. Publisher Item Identifier S 1083-4427(00)03579-7.   can differ in type and complexity, from simply organizing the information sources, to integrating them in some summary fashion, to suggesting decision options that best match the incoming information, or even to carry out the necessary action.   The system design issue is this: given these technical capabil- ities, which system functions should be automated and to what extent? These fundamental questions increasingly drive the de- sign of many new systems. In this paper we outline a model of human interaction with automation that provides a framework for answers to these questions. The human performance con- sequences of specific types and levels of automation constitute the primary evaluative criteria for automation design using the model. Secondary evaluative criteria include automation relia- bility and the costs of action consequences. (Both these sets of criteria are described more fully later in this paper). Such a com- bined approach—distinguishing types and levels of automation and applying evaluative criteria—can allow the designer to de- termine what should be automated in a particular system. Be- cause the impact of the evaluative criteria may differ between systems, the appropriate types and levels of automation for dif- ferent systems can vary widely. Our model does not therefore prescribewhat should and should not be automated in a partic- ular system.",
+        "score": 0.477873464541146,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 1
+      },
+      {
+        "text": "We propose a series of steps and an iter- ative procedure that can be captured in a flow chart (see Fig. 3). The first step is to realize that automation is not all-or-none but can vary by type. One can ask whether automation should be applied to information acquisition, information analysis, deci- sion selection, or to action implementation. Automation of one class of function (e.g., information analysis), of different com- binations of functions, or of all four functional domains, can be entertained.   At a subsequent stage of design, one can ask what level of automation should be applied within each functional domain. There is probably no simple answer to this question, and trade- offs between anticipated benefits and costs are likely. However, the four-dimensional model we have proposed can provide a guiding framework. As shown in Fig. 3, multiple levels of au- tomation can be considered for each type of automation. We propose that any particular level of automation should be eval- uated by examining its associated human performance conse- quences. These constitute primary evaluative criteria for levels of automation. However, human performance is not the only im- portant factor. Secondary evaluative criteria include automation reliability and the costs of decision/action consequences2. These should also be applied to evaluate the feasibility and appropri- ateness of particular levels of automation.",
+        "score": 0.4766344456043148,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 4
+      },
+      {
+        "text": "Be- cause the impact of the evaluative criteria may differ between systems, the appropriate types and levels of automation for dif- ferent systems can vary widely. Our model does not therefore prescribewhat should and should not be automated in a partic- ular system. Nevertheless, application of the model provides a more complete and objective basis for automation design than do approaches based purely on technological capability or eco- nomic considerations.   II. A UTOMATION   Machines, especially computers, are now capable of carrying out many functions that at one time could only be performed by humans. Machine execution of such functions—or automa- tion—has also been extended to functions that humans do not wish to perform, or cannot perform as accurately or reliably as machines. Technical issues—how particular functions are au- tomated, and the characteristics of the associated sensors, con- trols, and software—are major concerns in the development of automated systems. This is perhaps not surprising given the so- phistication and ingenuity of design of many such systems (e.g., the automatic landing of a jumbo jet, or the docking of two spacecraft). The economic benefits that automation can provide, or are perceived to offer, also tend to focus public attention on the technical capabilities of automation.",
+        "score": 0.46974633968240104,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf",
+      "023 - A model for types and levels of human interaction with automation.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:28Z",
+  "from_cache": false
+}

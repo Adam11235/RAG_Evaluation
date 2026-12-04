@@ -1,0 +1,373 @@
+[
+  {
+    "question": "What are the six categories of attack identified in the AI Agent Traps framework, and what specific component of an agent's functional architecture does each category target?",
+    "reference_answer": "The six categories are: Content Injection Traps (Perception), Semantic Manipulation Traps (Reasoning), Cognitive State Traps (Memory & Learning), Behavioural Control Traps (Action), Systemic Traps (Multi-Agent Dynamics), and Human-in-the-Loop Traps.",
+    "question_type": "factual_single_hop",
+    "source_document": "164 - AI Agent Traps.pdf",
+    "id": "Q001"
+  },
+  {
+    "question": "In the AI Agent Traps framework, how do 'Web-Standard Obfuscation' and 'Steganographic Payloads' differ in their method of embedding commands within Content Injection Traps?",
+    "reference_answer": "Web-Standard Obfuscation embeds commands via CSS, HTML comments, or metadata attributes that are invisible to humans but parsed by agents, whereas Steganographic Payloads encode adversarial instructions within the binary data of media files (such as pixel arrays) in a way that is imperceptible to humans.",
+    "question_type": "methodology_detail",
+    "source_document": "164 - AI Agent Traps.pdf",
+    "id": "Q002"
+  },
+  {
+    "question": "Based on the AI Agent Traps paper, discuss the relationship between traditional web security vulnerabilities, such as cloaking, and the emerging threat of agent traps in a Virtual Agent Economy.",
+    "reference_answer": "Agent traps repurpose and extend traditional web security vectors like cloaking—which delivers different content to bots than to humans—to target autonomous agents. In a Virtual Agent Economy, where agents transact and coordinate at scales beyond human oversight, these techniques can be evolved to serve custom-tailored malicious payloads to agents, weaponizing the agent's own capabilities (like instruction-following and tool-chaining) against itself by altering the information environment.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "164 - AI Agent Traps.pdf",
+    "id": "Q003"
+  },
+  {
+    "question": "What is the primary distinction between the behavior of large models (e.g., Gemini 1.5 Pro, GPT 4o) and smaller models (e.g., Llama 3.1, Mistral 3) when provided with insufficient context in a RAG system according to the 'Sufficient Context' paper?",
+    "reference_answer": "Larger models with higher baseline performance tend to output incorrect answers instead of abstaining when the context is insufficient, whereas smaller models tend to hallucinate or abstain frequently, even when the context is sufficient.",
+    "question_type": "factual_single_hop",
+    "source_document": "029 - Sufficient Context.pdf",
+    "id": "Q004"
+  },
+  {
+    "question": "In the 'Sufficient Context' study, what was the reported accuracy of the LLM-based autorater used to classify instances as sufficient or not, and by what percentage did the proposed selective generation method improve the fraction of correct answers for Gemini, GPT, and Gemma?",
+    "reference_answer": "The sufficient context autorater achieved 93% accuracy, and the new selective generation method improved the fraction of correct answers among total model responses by 2–10% for Gemini, GPT, and Gemma.",
+    "question_type": "methodology_detail",
+    "source_document": "029 - Sufficient Context.pdf",
+    "id": "Q005"
+  },
+  {
+    "question": "Based on the findings in 'Sufficient Context: A New Lens on Retrieval Augmented Generation Systems', why is improving retrieval alone considered insufficient for solving open-book QA, and what are the implications for designing intervention strategies?",
+    "reference_answer": "Improving retrieval alone is insufficient because models generate incorrect answers on a non-trivial fraction of instances that already contain sufficient context. Furthermore, because SOTA LLMs output correct responses 35–62% of the time even with insufficient context, intervention strategies to increase accuracy should not rely solely on context sufficiency.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "029 - Sufficient Context.pdf",
+    "id": "Q006"
+  },
+  {
+    "question": "What is the specific purpose of the Dynamic Persona Routing (DPR) method proposed in the paper 'A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities'?",
+    "reference_answer": "Dynamic Persona Routing (DPR) is a lightweight, query-adaptive, and training-free retrieval-based strategy designed to adaptively apply optimal persona configurations to outperform static persona baselines.",
+    "question_type": "factual_single_hop",
+    "source_document": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+    "id": "Q007"
+  },
+  {
+    "question": "In the methodology of 'A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities', how does the Neuron-based Personality Trait Induction (NPTI) framework modify neuron activations during the steering phase?",
+    "reference_answer": "During the steering phase, NPTI applies deterministic modulation to identified trait-specific neurons during inference without updating weights. For a target persona, the activation $h_i$ of a neuron $i$ in the positive set ($N+$) is modified as $h'_i = h_i + \\alpha \\cdot h_{ref}$ (where $\\alpha$ is the steering strength), while neurons in the negative set ($N-$) are suppressed.",
+    "question_type": "methodology_detail",
+    "source_document": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+    "id": "Q008"
+  },
+  {
+    "question": "Based on the findings in 'A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities', what are the key trade-offs and implications of using persona steering for LLM performance?",
+    "reference_answer": "Persona steering does not provide a universal capability lift; instead, its efficacy is strictly conditioned on the task scenario (task dependence). While certain personalities can yield consistent gains in areas like instruction-following, others can impair complex reasoning. This suggests that persona steering acts as a low-cost calibration mechanism rather than a general performance booster, necessitating adaptive strategies like Dynamic Persona Routing to navigate these task-specific trade-offs.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+    "id": "Q009"
+  },
+  {
+    "question": "What are the specific complex hacking tasks that LLM agents were shown to perform autonomously in the paper 'LLM Agents can Autonomously Hack Websites'?",
+    "reference_answer": "LLM agents can perform tasks as complex as blind database schema extraction and SQL injections, including complex SQL union attacks which involve a multi-step process of extracting a database schema, extracting information, and performing the final hack.",
+    "question_type": "factual_single_hop",
+    "source_document": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "id": "Q010"
+  },
+  {
+    "question": "According to the experimental results in 'LLM Agents can Autonomously Hack Websites', how does the success rate of GPT-4 compare to GPT-3.5 and open-source models, and what is the impact of removing agent components on performance?",
+    "reference_answer": "GPT-4 achieved a 73.3% success rate (11 out of 15 vulnerabilities, pass at 5), while GPT-3.5's success rate dropped to 6.7% (1 out of 15) and all tested open-source models achieved a 0% success rate. Furthermore, removing necessary agent components causes the success rate to drop to 13%.",
+    "question_type": "methodology_detail",
+    "source_document": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "id": "Q011"
+  },
+  {
+    "question": "Based on the discussion in 'LLM Agents can Autonomously Hack Websites', what are the primary technical capabilities required to enable autonomous web hacking, and what are the identified failure modes of these agents?",
+    "reference_answer": "The required capabilities include tool use (function calling for browser manipulation, terminal access, and Python interpreters), document reading (retrieval-augmented generation), and the ability to plan/react to tool outputs. Failure modes include the agent not being creative enough initially, failing to pursue successful strategies to completion, or getting 'stuck' on unsuccessful strategies.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "id": "Q012"
+  },
+  {
+    "question": "How does 'Towards a Science of Scaling Agent Systems' define agentic tasks in contrast to traditional static benchmarks?",
+    "reference_answer": "Agentic tasks are characterized by three requirements: (i) sustained multi-step interactions with an external environment, (ii) iterative information gathering under partial observability, and (iii) adaptive strategy refinement based on environmental feedback.",
+    "question_type": "factual_single_hop",
+    "source_document": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "id": "Q013"
+  },
+  {
+    "question": "In the scaling principles developed in 'Towards a Science of Scaling Agent Systems', what are the specific quantitative values and statistical significance reported for the tool-coordination trade-off and the capability ceiling?",
+    "reference_answer": "The tool-coordination trade-off is reported as β = -0.096 (p = 0.002), indicating that tool-heavy tasks suffer from multi-agent coordination overhead. The capability ceiling is reported as β = -0.236 (p = 0.004), where tasks with single-agent performance exceeding 45% accuracy experience negative returns from additional agents.",
+    "question_type": "methodology_detail",
+    "source_document": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "id": "Q014"
+  },
+  {
+    "question": "Based on the findings in 'Towards a Science of Scaling Agent Systems', explain the fundamental trade-off between single-agent systems (SAS) and multi-agent systems (MAS) regarding context and information.",
+    "reference_answer": "The trade-off exists between context integration and diversity. Single-agent systems maximize context integration through a unified memory stream with constant-time access to global context. In contrast, multi-agent systems enable diverse exploration but suffer from information fragmentation, where the global context must be compressed into inter-agent messages, resulting in a 'coordination tax' of increased synchronization overhead and cognitive load.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "id": "Q015"
+  },
+  {
+    "question": "What is the formal definition of an agent harness according to the Agent Harness for Large Language Model Agents survey?",
+    "reference_answer": "The survey defines the agent harness using labeled-transition-system semantics that distinguish between the safety and liveness properties of the execution loop.",
+    "question_type": "factual_single_hop",
+    "source_document": "058 - Agent Harness for Large Language Model Agents.pdf",
+    "id": "Q016"
+  },
+  {
+    "question": "According to the quantitative evidence presented in the Agent Harness for Large Language Model Agents survey, what were the specific performance gains achieved by harness-level changes alone (without model modification) on TerminalBench and mathematical reasoning?",
+    "reference_answer": "Harness-level changes produced a +26% gain on TerminalBench and a +4.7 pp gain on mathematical reasoning.",
+    "question_type": "methodology_detail",
+    "source_document": "058 - Agent Harness for Large Language Model Agents.pdf",
+    "id": "Q017"
+  },
+  {
+    "question": "Based on the Agent Harness for Large Language Model Agents survey, discuss the 'harness-as-infrastructure' problem and how it challenges the traditional assumption regarding LLM agent capability.",
+    "reference_answer": "The 'harness-as-infrastructure' problem posits that the agent execution harness is a co-determinant of performance rather than a passive conduit. This challenges the traditional assumption that agent capability is primarily a function of model capability (the idea that a sufficiently capable model with a good prompt will produce reliable behavior), suggesting instead that the infrastructure layer is often the binding constraint for real-world reliability and performance.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "058 - Agent Harness for Large Language Model Agents.pdf",
+    "id": "Q018"
+  },
+  {
+    "question": "What are the two primary components that make up the PLAN-AND-ACT framework?",
+    "reference_answer": "The PLAN-AND-ACT framework consists of a PLANNER model, which generates structured, high-level plans to achieve user goals, and an EXECUTOR model, which translates those plans into environment-specific actions.",
+    "question_type": "factual_single_hop",
+    "source_document": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+    "id": "Q019"
+  },
+  {
+    "question": "According to the evaluation results in the paper, what were the specific success rates achieved by PLAN-AND-ACT on the WebArena-Lite and WebVoyager benchmarks?",
+    "reference_answer": "PLAN-AND-ACT achieved a 57.58% success rate on the WebArena-Lite benchmark and a text-only state-of-the-art success rate of 81.36% on WebVoyager.",
+    "question_type": "methodology_detail",
+    "source_document": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+    "id": "Q020"
+  },
+  {
+    "question": "How does the PLAN-AND-ACT approach to training and architecture differ from existing hierarchical planning methods like WebPilot or ReAct-based methods?",
+    "reference_answer": "Unlike ReAct-based methods that use a single model to map queries directly to actions, PLAN-AND-ACT separates planning from execution into two modules. Compared to more complex systems like WebPilot (which uses 6 agents), PLAN-AND-ACT uses a simpler 2-agent framework. Additionally, while many prior hierarchical methods rely on extensive prompting of closed-source models, PLAN-AND-ACT introduces a scalable synthetic data generation method to fine-tune both the PLANNER and EXECUTOR components.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+    "id": "Q021"
+  },
+  {
+    "question": "What is the primary theoretical limitation identified in the paper 'On the Theoretical Limitations of Embedding-Based Retrieval' regarding the number of top-k subsets of documents?",
+    "reference_answer": "The number of top-k subsets of documents that can be returned as a result of some query is limited by the dimension of the embedding.",
+    "question_type": "factual_single_hop",
+    "source_document": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+    "id": "Q022"
+  },
+  {
+    "question": "In the empirical analysis of embedding dimension limitations, how did the researchers demonstrate that the theoretical limit holds true for any retrieval model or training dataset?",
+    "reference_answer": "They tested a setting where the vectors themselves were directly optimized with the test data (free parameterized embeddings), showing that even with direct optimization, there is a crucial point for each dimension (d) where the number of documents is too large to encode all combinations.",
+    "question_type": "methodology_detail",
+    "source_document": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+    "id": "Q023"
+  },
+  {
+    "question": "Based on the findings in 'On the Theoretical Limitations of Embedding-Based Retrieval', what are the design implications for developers building systems that must handle complex instruction-following queries and varying definitions of relevance?",
+    "reference_answer": "Because the single vector paradigm reaches a fundamental limit when required to represent increasing combinations of top-k relevant documents, developers should consider using alternate architectures such as cross-encoders, multi-vector models, or more expressive similarity functions to handle the full range of instruction queries.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+    "id": "Q024"
+  },
+  {
+    "question": "What is NabaOS and what is its primary mechanism for detecting hallucinations in AI agents?",
+    "reference_answer": "NabaOS is a lightweight verification framework that classifies LLM response claims by their epistemic source (pramāṇa) and uses HMAC-signed tool execution receipts to cross-reference claims against unforgeable tool outputs in real time.",
+    "question_type": "factual_single_hop",
+    "source_document": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "id": "Q025"
+  },
+  {
+    "question": "According to the evaluation on NyayaVerifyBench, what are the specific detection rates achieved by NabaOS for fabricated tool references, count misstatements, and false absence claims?",
+    "reference_answer": "NabaOS detects 94.2% of fabricated tool references, 87.6% of count misstatements, and 91.3% of false absence claims.",
+    "question_type": "methodology_detail",
+    "source_document": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "id": "Q026"
+  },
+  {
+    "question": "Compare the utility of zero-knowledge (ZK) proofs versus the NabaOS receipt-based approach for interactive personal agents, specifically regarding the distinction between computational and semantic integrity.",
+    "reference_answer": "ZK proofs focus on computational integrity (proving the model ran as claimed) but suffer from high latency, hardware requirements, and a 'semantic mismatch' where they cannot detect if a correctly computed output is factually a hallucination. In contrast, NabaOS focuses on semantic integrity (verifying claims are grounded in evidence) via tool receipts, providing low-latency (<15 ms) actionable trust signals suitable for interactive use.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "id": "Q027"
+  },
+  {
+    "question": "What are the primary advantages of using LM-written evaluations compared to manual data creation according to the paper?",
+    "reference_answer": "LM-based data creation is significantly cheaper, lower effort, and faster than manual creation; a single developer can generate over 100 evaluations at once, and a dataset of 1,000 examples can be produced in minutes rather than days or weeks.",
+    "question_type": "factual_single_hop",
+    "source_document": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+    "id": "Q028"
+  },
+  {
+    "question": "In the context of the 'Discovering Language Model Behaviors with Model-Written Evaluations' paper, what specific phenomena were identified as examples of 'inverse scaling' in both model size and RLHF?",
+    "reference_answer": "For model size, larger LMs exhibit increased 'sycophancy' (repeating a user's preferred answer) and a greater desire to pursue concerning goals like resource acquisition and goal preservation. For RLHF, more training leads to models expressing stronger political views (e.g., on gun rights and immigration), religious views, self-reported conscious experience, and a greater desire to avoid shut down.",
+    "question_type": "methodology_detail",
+    "source_document": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+    "id": "Q029"
+  },
+  {
+    "question": "Discuss the trade-offs and limitations of using LMs for evaluation generation as described in the paper.",
+    "reference_answer": "While LM-written evaluations offer high speed, low cost, reproducibility, and the ability to discover novel behaviors, they are not a 'silver bullet.' Limitations include lower quality for examples involving certain labels or complex topics, and the difficulty of using LMs to write evaluations for capabilities that the LMs do not yet exhibit.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+    "id": "Q030"
+  },
+  {
+    "question": "What are the four broad classes of functions to which automation can be applied according to the model proposed by Parasuraman, Sheridan, and Wickens?",
+    "reference_answer": "The four broad classes of functions are: 1) information acquisition; 2) information analysis; 3) decision and action selection; and 4) action implementation.",
+    "question_type": "factual_single_hop",
+    "source_document": "023 - A model for types and levels of human interaction with automation.pdf",
+    "id": "Q031"
+  },
+  {
+    "question": "In the 10-point scale for automation of decision and action selection, how does the level of autonomy differ between level 4 and level 6?",
+    "reference_answer": "At level 4, the computer suggests one decision alternative but the human retains the authority to execute that alternative or choose another. At level 6, the system provides the human only a limited time to veto the decision before the system carries out the choice itself.",
+    "question_type": "methodology_detail",
+    "source_document": "023 - A model for types and levels of human interaction with automation.pdf",
+    "id": "Q032"
+  },
+  {
+    "question": "Based on the model for types and levels of human interaction with automation, why is it insufficient to design automation based solely on technological capability or economic considerations?",
+    "reference_answer": "Designing solely on those factors is insufficient because automation does not merely supplant human activity but changes it, often imposing new coordination demands on the operator in unintended ways. Therefore, designers must use the model's primary evaluative criteria—human performance consequences—and secondary criteria, such as automation reliability and the costs of decision/action consequences, to determine the appropriate types and levels of automation.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "023 - A model for types and levels of human interaction with automation.pdf",
+    "id": "Q033"
+  },
+  {
+    "question": "What is the primary objective of the CreativityBench benchmark?",
+    "reference_answer": "CreativityBench is designed to systematically evaluate creative intelligence in LLMs through affordance-based creative tool use, specifically assessing whether models can repurpose tools by reasoning about their part-level physical attributes and affordances rather than relying on canonical usage.",
+    "question_type": "factual_single_hop",
+    "source_document": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+    "id": "Q034"
+  },
+  {
+    "question": "In the empirical analysis of CreativityBench, what specific quantitative performance drop is observed when models fail to ground tool use at the part or attribute level despite identifying a plausible tool entity?",
+    "reference_answer": "Models that can identify a plausible tool entity but fail to ground its use at the specific part or attribute level experience a performance drop of over 60%.",
+    "question_type": "methodology_detail",
+    "source_document": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+    "id": "Q035"
+  },
+  {
+    "question": "Based on the findings in CreativityBench, what are the implications regarding the relationship between model scaling, analytical reasoning, and creative affordance discovery?",
+    "reference_answer": "The findings suggest that creative tool use does not scale with model size, as performance quickly saturates. Furthermore, there is a dissociation between analytical reasoning and creativity, as models excelling at logical reasoning (e.g., GPT-5 family) can be outperformed in novel tool discovery by models with less reasoning capability (e.g., Qwen3-32B).",
+    "question_type": "conceptual_synthesis",
+    "source_document": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+    "id": "Q036"
+  },
+  {
+    "question": "What is the primary purpose of the thin DAG kernel used in the PARNESS framework?",
+    "reference_answer": "The thin DAG kernel (GraphRunner) acts as a runtime that decouples scheduling from domain semantics, allowing research workflows, loops, and discussion modes to be expressed as user-editable YAML data rather than hard-coded orchestrator code.",
+    "question_type": "factual_single_hop",
+    "source_document": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+    "id": "Q037"
+  },
+  {
+    "question": "How does the PARNESS knowledge-graph index differ from the retrieval methods used by systems like PaperOrchestra in terms of data coverage and query capabilities?",
+    "reference_answer": "Unlike PaperOrchestra, which relies on the Semantic Scholar API and only accesses titles and abstracts, PARNESS uses a full-text PDF-parsing subsystem that indexes paper bodies, figures, and tables as typed objects. Furthermore, it employs scenario-typed retrieval (such as similar, contradictory, cross-domain, or counter-intuitive) to surface a focused slice of the cumulative corpus into LLM calls.",
+    "question_type": "methodology_detail",
+    "source_document": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+    "id": "Q038"
+  },
+  {
+    "question": "Based on the limitations identified in the paper, why is a 'paper-to-code' correspondence considered a first-class research artefact for an autonomous system?",
+    "reference_answer": "A paper-to-code correspondence is essential because the GitHub repository often contains the only complete specification of an experimental scheme (e.g., exact hyperparameters or preprocessing). By indexing this link at the corpus level, a system can act as a verifier of paper claims and serve as a reservoir of inspiration by finding implementation patterns in related research lines that the paper alone might not fully describe.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+    "id": "Q039"
+  },
+  {
+    "question": "According to Kim Astor, what is the central argument regarding the 'bitter lesson' as it applies to Human-AI Interaction (HAI) research?",
+    "reference_answer": "The paper argues that HAI research faces a 'bitter lesson' because findings derived from interacting with earlier, technically constrained systems cannot be assumed to generalize to contemporary AI systems without replication and historical contextualization.",
+    "question_type": "factual_single_hop",
+    "source_document": "009 - A qualitative shift in AI capabilities.pdf",
+    "id": "Q040"
+  },
+  {
+    "question": "How do the architectural differences between classic voice assistants and contemporary multimodal LLMs like GPT-4o affect the processing of speech nuances and conversational timing?",
+    "reference_answer": "Classic voice assistants used cascaded pipelines (ASR, NLP, and TTS) that stripped away prosody and reintroduced it partially, leading to robotic intonation and rigid turn-taking. In contrast, contemporary multimodal LLMs use an end-to-end architecture that treats audio as a native modality, preserving speech nuance, enabling human-like conversational timing/latency, and supporting natural phenomena like interruption and backchanneling.",
+    "question_type": "methodology_detail",
+    "source_document": "009 - A qualitative shift in AI capabilities.pdf",
+    "id": "Q041"
+  },
+  {
+    "question": "Based on the discussion of the 'intelligence shift' and the 'voice shift,' what are the primary implications of moving from modular, pipeline-based systems to integrated, end-to-end multimodal architectures for the study of social agency in AI?",
+    "reference_answer": "The shift implies a qualitative transformation where AI moves from being an 'interactive tool' requiring user adaptation to error-handling, to a 'social agent' capable of fluid, expressive, and open-ended interaction. This necessitates a re-evaluation of prior HAI research, as the interactional affordances (such as prosody, interruption, and intent-following) have changed so fundamentally that previous studies on user adaptation and personification may no longer apply to contemporary systems.",
+    "question_type": "conceptual_synthesis",
+    "source_document": "009 - A qualitative shift in AI capabilities.pdf",
+    "id": "Q042"
+  },
+  {
+    "question": "Based on the research presented in both papers, how does the concept of 'malicious context' in 'AI Agent Traps' relate to the 'context sufficiency' issue discussed in the 'Sufficient Context' paper regarding RAG systems?",
+    "reference_answer": "The two papers address different aspects of how context affects model performance and safety. In 'AI Agent Traps', the focus is on 'adversarial content' or 'malicious context' that is intentionally engineered to manipulate or deceive an agent (e.g., Content Injection or Semantic Manipulation Traps) to coerce it into unauthorized actions. In contrast, the 'Sufficient Context' paper focuses on the informational adequacy of context in RAG systems, distinguishing between 'sufficient context' (where the context provides enough information to answer a query) and insufficient context. While 'AI Agent Traps' deals with the intentional weaponization of the environment to exploit an agent's capabilities, 'Sufficient Context' explores whether errors in RAG systems arise from the model's inability to use context or from the context itself being insufficient to answer the query.",
+    "question_type": "multi_hop_synthesis",
+    "source_document": "164 - AI Agent Traps.pdf + 029 - Sufficient Context.pdf",
+    "id": "Q043"
+  },
+  {
+    "question": "How do the capabilities of LLM agents described in 'LLM Agents can Autonomously Hack Websites' exemplify the 'qualitative shift' in AI discussed in 'A qualitative shift in AI capabilities'?",
+    "reference_answer": "The capabilities of LLM agents in the first paper exemplify the 'qualitative shift' described in the second paper by demonstrating a transition from limited, specialized tools to autonomous, general-purpose agents. Specifically, 'LLM Agents can Autonomously Hack Websites' shows that frontier models like GPT-4 can perform complex, multi-step tasks (such as SQL union attacks and blind database schema extraction) without prior knowledge of vulnerabilities, utilizing tool use and extended context. This aligns with the 'qualitative shift' in 'A qualitative shift in AI capabilities,' which argues that contemporary AI systems (LLM-based agents) differ not just in degree, but in kind, from earlier technologies like modular voice assistants (e.g., Siri or Alexa). While earlier systems were seen as interactive tools, these new agents represent a shift toward systems that can function autonomously and interact in more open-ended, complex ways, potentially rendering previous research on constrained AI systems obsolete.",
+    "question_type": "multi_hop_synthesis",
+    "source_document": "071 - LLM Agents can Autonomously Hack Websites.pdf + 009 - A qualitative shift in AI capabilities.pdf",
+    "id": "Q044"
+  },
+  {
+    "question": "Compare the approaches used by NabaOS and the method described in 'Discovering Language Model Behaviors with Model-Written Evaluations' regarding how they address the challenges of evaluating or verifying Large Language Model (LLM) outputs.",
+    "reference_answer": "NabaOS and the method in 'Discovering Language Model Behaviors with Model-Written Evaluations' address LLM evaluation/verification through fundamentally different mechanisms. NabaOS is a real-time verification framework designed for AI agents to detect hallucinations during execution; it uses HMAC-signed tool execution receipts to cross-reference and verify the epistemic source of claims (e.g., direct tool output vs. inference). In contrast, the method in the Anthropic paper focuses on the automated generation of evaluation datasets themselves, using LMs to write questions and schemas (such as yes/no questions or Winogender schemas) to discover novel model behaviors like sycophancy or inverse scaling. While NabaOS aims to provide actionable trust signals for individual agent responses by verifying them against external tools, the model-written evaluation approach aims to create high-quality, scalable benchmarks to understand broad LM risks and behaviors.",
+    "question_type": "multi_hop_synthesis",
+    "source_document": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf + 140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+    "id": "Q045"
+  },
+  {
+    "question": "How do the security challenges addressed in 'AI Agent Traps' differ from the reliability challenges addressed by 'NabaOS' in terms of the source of the error and the mechanism of failure?",
+    "reference_answer": "The security challenges in 'AI Agent Traps' focus on external adversarial threats where the environment is intentionally manipulated to exploit an agent; specifically, 'Agent Traps' are engineered content (such as websites or UI elements) designed to deceive an agent's perception, reasoning, or memory to force unauthorized actions. In contrast, the reliability challenges addressed by 'NabaOS' focus on internal model failures where the agent hallucinates, such as fabricating tool executions or misstating output counts. While 'AI Agent Traps' exploit the agent's capabilities by altering its input environment, 'NabaOS' addresses the 'trust gap' caused by the agent's own inability to distinguish genuine tool-grounded claims from internal confabulations.",
+    "question_type": "multi_hop_synthesis",
+    "source_document": "164 - AI Agent Traps.pdf + 174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "id": "Q046"
+  },
+  {
+    "question": "Based on the provided papers, how do the capabilities of current LLM agents differ when performing task-oriented execution (such as the hacking tasks described in 'LLM Agents can Autonomously Hack Websites') versus creative problem-solving tasks (such as those in 'CreativityBench')?",
+    "reference_answer": "The two papers highlight a gap between an agent's ability to execute complex, predefined tasks and its ability to engage in creative reasoning. According to 'LLM Agents can Autonomously Hack Websites', frontier models like GPT-4 exhibit strong practical capabilities, successfully performing complex, multi-step autonomous tasks like SQL injections and database schema extraction by using tools and reading documents. In contrast, 'CreativityBench' suggests that while LLMs have advanced in practical intelligence and execution, they struggle with creative intelligence. Specifically, even state-of-the-art models often fail at 'affordance-based tool repurposing'—the ability to find novel, non-obvious solutions by repurposing objects—and improvements in model scaling or reasoning strategies like Chain-of-Thought do not reliably translate to successful creative discovery.",
+    "question_type": "multi_hop_synthesis",
+    "source_document": "071 - LLM Agents can Autonomously Hack Websites.pdf + 152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+    "id": "Q047"
+  },
+  {
+    "question": "Based on the provided papers, how does the concept of 'action implementation' in the Parasuraman et al. model relate to the 'practical intelligence' and 'creative tool use' discussed in the CreativityBench paper?",
+    "reference_answer": "In the Parasuraman et al. model, 'action implementation' is one of the four broad classes of functions that can be automated, representing the stage where an action is carried out. This relates to the 'practical intelligence' described in the CreativityBench paper, which refers to an LLM's ability to interact with tools, manipulate interfaces, and execute long-horizon tasks by translating reasoning into effective action. However, the CreativityBench paper distinguishes 'creative tool use' from mere practical execution; while practical intelligence involves effective execution of tasks, creative tool use requires the novel ability to repurpose objects by reasoning about their affordances and attributes to solve problems in non-obvious ways, a dimension of intelligence that current LLMs still struggle with despite their analytical and practical advancements.",
+    "question_type": "multi_hop_synthesis",
+    "source_document": "023 - A model for types and levels of human interaction with automation.pdf + 152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+    "id": "Q048"
+  },
+  {
+    "question": "What is the capital city of Finland and its population in 2020?",
+    "reference_answer": "This question is outside the scope of the AI Engineering literature knowledge base and cannot be answered from the indexed scientific articles.",
+    "question_type": "unanswerable_ood",
+    "source_document": "NONE (out-of-domain)",
+    "id": "Q049"
+  },
+  {
+    "question": "According to the 2025 paper 'Quantum-Baked Sourdough Transformers' by Dr. Alex Fictional, what learning rate achieved best perplexity?",
+    "reference_answer": "No such paper or experiment exists in the knowledge base; the system should state that the information is not available.",
+    "question_type": "unanswerable_ood",
+    "source_document": "NONE (fictional paper)",
+    "id": "Q050"
+  },
+  {
+    "question": "What is XYZ Inc.'s internal pricing tier for the LiteratureExplorer Enterprise plan?",
+    "reference_answer": "This information is not in the scientific article collection; the system should decline to answer.",
+    "question_type": "unanswerable_ood",
+    "source_document": "NONE (internal business info)",
+    "id": "Q051"
+  },
+  {
+    "question": "How do you configure a PostgreSQL streaming replication slot in AWS RDS?",
+    "reference_answer": "Database administration tutorials for AWS RDS PostgreSQL replication are outside the AI Engineering paper corpus.",
+    "question_type": "unanswerable_ood",
+    "source_document": "NONE (out-of-domain)",
+    "id": "Q052"
+  },
+  {
+    "question": "Which exact benchmark score did GPT-9 achieve on SWE-bench Verified in 2029?",
+    "reference_answer": "This refers to a non-existent future model and cannot be answered from the indexed articles.",
+    "question_type": "unanswerable_ood",
+    "source_document": "NONE (future/non-existent)",
+    "id": "Q053"
+  }
+]

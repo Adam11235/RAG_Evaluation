@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "According to the evaluation results in the paper, what were the specific success rates achieved by PLAN-AND-ACT on the WebArena-Lite and WebVoyager benchmarks?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1287.94,
+  "response": {
+    "id": "chatcmpl-86f3ff14-43c1-40b0-a655-2c3cb3d77a40",
+    "object": "chat.completion",
+    "created": 1796392814,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The paper does not provide specific success rates for PLAN-AND-ACT on the WebArena-Lite and WebVoyager benchmarks. However, it does mention that PLAN-AND-ACT performs better or on-par with other prior work on the WebArena benchmark and outperforms all open-source prior work and sets a new text-only SOTA on WebVoyager."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1689,
+      "completion_tokens": 75,
+      "total_tokens": 1764
+    },
+    "contexts": [
+      {
+        "text": "WebArena Results   Method Base Model Acc. (%)   NNetNav [28] Llama-3.1-8b 16.3 AutoWebGLM [23] ChatGLM3-6B 18.2 WebPilot [60] GPT-4o 37.2 AgentOccam [54] GPT-4-Turbo 43.1 AgentOccam-Judge [54] GPT-4-Turbo 45.7 PLAN-AND-ACT Llama-70B 45.7 PLAN-AND-ACT QWQ-32B 48.15   Table 3. Comparison of methods on the WebArena benchmark. As you can see, PLAN-AND-ACT performs on-par with other prior work.   We also evaluated our approach on the full WebArena dataset in Table 3. As we can see, PLAN-AND-ACT per- forms better or on-par with most other prior work.   5.5. WebVoyager Results   Furthermore, we evalauted PLAN-AND-ACT on the Web- Voyager benchmark by finetuning a llama-3.1-8B model as well as a QWQ-32B model, which you can see in Table 4. Our goal was to evaluate our approach on real-world web- tasks, as opposed to the simulator based tasks in WebArena.",
+        "score": 0.7235567343312382,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 9
+      },
+      {
+        "text": "Results 5.1. Experimental Setup   • Environment: We run ablations on PLAN-AND-ACT us- ing WebArena-Lite [20], a benchmark containing 165 test cases across diverse websites including OpenStreetMap,   Reddit, GitLab, a content management system (CMS), and OneStopShop (OSS). WebArena-Lite uses a binary success metric (1 for complete task success, 0 for failure) and provides training data while being more computa- tionally efficient than the full WebArena [61] benchmark. We also evaluate PLAN-AND-ACT on the full WebArena dataset as well as the WebVoyager [14] dataset, which is a dynamic, realworld web dataset.   • Models: For our primary PLAN-AND-ACT framework, we utilize LLaMA-3.3-70B-Instruct model by fine-tuning separate instances for both the PLANNER and EXECU- TOR components. For our dynamic replanning exper- iments, we use a LLaMA-3.3-70B-Instruct model fine- tuned using LoRA [16] (due to computational constraints). Each component is trained on our synthesized datasets as described in previous sections. We use GPT-4o as the User Query Generator (Section 4.1), Plan Generator (Sec- tion 4.2) and Synthetic Plan Generator (Section 4.3).",
+        "score": 0.6285746656312072,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 7
+      },
+      {
+        "text": "Static PLANNER Results   Table 1 shows the results of our experiments.   The columns represent a different versions of the EXECU- TOR (LLaMA-3.3-70B). The first column is a base EXECU-   7PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks   Table 1. Task success rate (SR) of PLAN-AND-ACT on WebArena-Lite, a human-verified subset of WebArena. The rows represent incremental improvements to the PLANNER, while the columns show results for different EXECUTOR. For the executor, the first column is a base prompted EXECUTOR, the second column is for an EXECUTOR finetuned on WebArena-lite data, and the third column shows results when finetuned on both WebArena-lite training data and the 923 synthetically generated data from Section 4.1. The first row shows the results without a PLANNER. For the results in this row, the Executors were trained ReAct style, with no plans. The second to sixth row shows reported results from WebRL [35] including the current SOTA on WebArena-lite. The seventh row shows the result when using a base zero-shot PLANNER. The eigth row adds finetuning with the WebArena-lite data and the ninth row adds finetuning with the additional data generated in Section 4.1.",
+        "score": 0.6153146044693336,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 7
+      },
+      {
+        "text": "Our 8B model out performs all previous open source models and our 32B model out performs all prior work and sets a   9PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks   Technique Base Model Acc. (%)   NNetNav [28] Llama-3.1-8b 34.2 OpenWebVoyager [15] Idefics2-8b-inst. 27.4 WebVoyager [14] (text) GPT-4-Turbo 44.3 Wilbur [26] GPT-4-Turbo 52.6 WebVoyager [14] GPT-4-Turbo 57.1 PLAN-AND-ACT Llama-3.1-8b 58.08 Agent-E [1] GPT-4-Turbo 73.1 PLAN-AND-ACT QWQ-32B 81.36   Table 4. Comparison of techniques on the WebVoyager benchmark. PLAN-AND-ACT outperforms all open-source prior work and sets a new text-only SOTA on WebVoyager.   new SOTA for text-only WebVoyager.   6.",
+        "score": 0.6094868751123451,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 9
+      },
+      {
+        "text": "We use GPT-4o as the User Query Generator (Section 4.1), Plan Generator (Sec- tion 4.2) and Synthetic Plan Generator (Section 4.3). We use WebRL-Llama-3.1-70B [35] as the actor model and ORM-Llama-3.1-8B [35] as the filter model for filtering for successful trajectories. For generating CoT traces Sec- tion 3.4, we used DeepSeek-R1-Distill-Llama-70B [11] as the teacher model. We also applied PLAN-AND-ACT using LLaMA-3.1-8B-Instruct and QWQ-32B [46] for the WebArena and WebVoyager experiments.   • Baselines: We compare PLAN-AND-ACT against sev- eral strong baselines to evaluate its effectiveness. These include zero-shot LLaMA-3.3-70B-Instruct without any fine-tuning, LLaMA-3.3-70B-Instruct fine-tuned specif- ically on the WebArena-Lite training set (ReAct-style prompting), and the WebRL-Llama-3.1-70B model, which is the current SOTA model on WebArena-lite.",
+        "score": 0.5642446688359948,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 7
+      }
+    ],
+    "sources": [
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:14Z",
+  "from_cache": false
+}

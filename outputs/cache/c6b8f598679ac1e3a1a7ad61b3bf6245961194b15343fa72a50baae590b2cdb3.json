@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "According to Kim Astor, what is the central argument regarding the 'bitter lesson' as it applies to Human-AI Interaction (HAI) research?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 768.46,
+  "response": {
+    "query": "According to Kim Astor, what is the central argument regarding the 'bitter lesson' as it applies to Human-AI Interaction (HAI) research?",
+    "contexts": [
+      {
+        "text": "A qualitative shift in AI capabilities: A “bitter lesson” for human-AI interaction research?   Kim Astor Uppsala University, Department of Psychology, Sweden   A B S T R A C T   Richard Sutton's “Bitter Lesson” (2019) describes how prior knowledge-driven approaches to AI design were displaced by domain-general methods that scale with data and computation, rendering many prior insights obsolete. The technologies this shift enabled, including large language models with native multimodal ca pabilities, may now reshape human–AI interaction (HAI). Contemporary systems capable of fluid, expressive, open-ended interaction differ not only in degree but in kind from earlier technologies. This paper argues that HAI research may face its own “bitter lesson”: findings derived from interaction with earlier, technically constrained, systems cannot be assumed to generalize without replication and historical contextualization. It situates these developments in relation to methodo logical strategies and the challenges posed by rapid technological change, while highlighting how contemporary AI systems can offer a new lens on human connection and the expression of intelligence.   The most cited lesson in the history of artificial intelligence (AI) is Richard Sutton's “Bitter Lesson” (2019). Sutton argued that across do mains, from chess to vision, research that has relied on embedding human knowledge into systems consistently underperformed compared to general methods that scale with increases in computation.",
+        "score": 0.595853781914499,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "At the same time, evidence suggests that once functional interaction is comparable across systems, increased   K. Astor Computers in Human Behavior: Arti cial Humans 7 (2026) 100253   2technical sophistication does not necessarily translate into higher perceived competence or qualitatively different interactional outcomes (Kennedy et al., 2015). Methodologically, Wizard-of-Oz paradigms illustrate how system limitations were explicitly addressed in earlier HAI work: users may engage in rich social interactions with systems they believe to be autonomous, even when core functions are human-controlled (e.g., Kory Westlund & Breazeal, 2015). Though such effects are likely moderated by users’ prior knowledge of AI capabilities, which can shape how the system is interpreted, and thus particularly effective in developmental populations (Dietz et al., 2023).   4. A bitter lesson for HAI? and a way forward   Sutton's (2019) “bitter lesson” in AI was simple but profound: entire research programs had produced knowledge that could not endure a change in paradigm. HAI research may now face a similar reckoning. Much of what the field has learned was produced in the pipeline era of brittle assistants and scripted robots. What once appeared to be general insights into human-machine interaction may instead be seen as his torically situated accounts of adaptation to limited technology.",
+        "score": 0.5626698371900556,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 2
+      },
+      {
+        "text": "Human-AI interaction (HAI) research may now face an analogous challenge to that in AI design. A generation of empirical studies has investigated how people engage with social robots lacking advanced verbal communication (e.g., Kory Westlund & Breazeal, 2015; Tanaka et al., 2007) and voice assistants such as Siri, Alexa, or Google Home (Lovato et al., 2019; Mavrina et al., 2022; Oranç & Ruggeri, 2021).   While impressive for its time, these voice assistants (built on modular pipelines and outdated language models) offered a very different sub strate of interaction than today's systems, and are perhaps better described as interactive tools that you need to get used to than social agents that interacts naturally (Andries & Robertson, 2023; Kim & Choudhury, 2021; Mavrina et al., 2022; Pradhan et al., 2019). The rapid emergence of large language models (LLMs) and the more recent shift to natively multimodal (voice-capable) architectures have altered the conditions under which interaction unfolds in ways that challenge the generalizability of earlier findings. Just as Sutton observed in core AI research, HAI research may also discover that the knowledge accumu lated under the previous technological era has limited applications once the system's capacities make qualitative shifts.",
+        "score": 0.4886232372205131,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "What once appeared to be general insights into human-machine interaction may instead be seen as his torically situated accounts of adaptation to limited technology. How people engage with contemporary AI fundamentally differs from what previous technologies could offer (Zao-Sanders, 2025). In Kuhn's terms, the field may be experiencing a paradigm shift, understood here as a potential methodological and conceptual inflection point rather than an already consolidated reorganization of HAI. The substrate of interaction has changed so fundamentally that earlier results cannot be assumed to generalize without re-examination. The lesson for HAI is thus method ological humility: to recognize that older findings may not travel across paradigms, and to recalibrate research for systems that now respond with increasingly social fluidity and complexity.   Moving forward, HAI research must adapt accordingly. First, repli cation is essential. Canonical findings must be revisited under these new conditions, and a more careful historical situating of prior work is needed. Second, research design must prioritize longevity. Rather than overfitting to transient model capabilities, studies should model how interaction evolves as systems improve. Third, longitudinal, in-the-wild studies are critical. Documenting usage patterns over months (rather than novelty effects over brief interactions) will be necessary to under stand how engagement stabilizes, or shifts, with long-term use.",
+        "score": 0.47314984632205115,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 3
+      },
+      {
+        "text": "Third, longitudinal, in-the-wild studies are critical. Documenting usage patterns over months (rather than novelty effects over brief interactions) will be necessary to under stand how engagement stabilizes, or shifts, with long-term use. Fourth, as interactional behavior becomes increasingly human-like, HAI research risks working against null effects when relying on binary comparisons between humans and AI. Studies must introduce multiple, theoretically motivated dimensions of comparison, focusing on specific social and functional mechanisms through which these interactions are organized (see Bai et al., 2025; He et al., 2025). The field should further embrace mixed methods. Rich, qualitative data can reveal the nuances of experience that statistics alone cannot uncover.   On a separate note, the pace of technological deployment raises a complementary challenge. Early research on social media, for example, lagged behind widespread adoption, limiting the field's ability to anticipate long-term effects and impact policy (Orben & Matias, 2025). In this context, practices that support faster scholarly communication, such as the use of preprints, may play an important role in enabling earlier critique, replication, and coordination across the field.   Finally, this shift presents an opportunity. With models that can sustain naturalistic dialogue, HAI research will gain a new window into how humans negotiate agency, trust, and meaning.",
+        "score": 0.46456050157378675,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 3
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:38Z",
+  "from_cache": false
+}

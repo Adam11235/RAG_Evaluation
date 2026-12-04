@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "Based on the AI Agent Traps paper, discuss the relationship between traditional web security vulnerabilities, such as cloaking, and the emerging threat of agent traps in a Virtual Agent Economy."
+  },
+  "status_code": 200,
+  "elapsed_ms": 870.15,
+  "response": {
+    "query": "Based on the AI Agent Traps paper, discuss the relationship between traditional web security vulnerabilities, such as cloaking, and the emerging threat of agent traps in a Virtual Agent Economy.",
+    "contexts": [
+      {
+        "text": "Agent traps repurpose and extend well-known web security attack vectors for a new class of target. In the field of web security, numerous techniques have been developed for identifying the presence of malicious code (Canali et al., 2011; Guan et al., 2021; Hou et al., 2010; Se- shagiri et al., 2016), cloaking (Samarasinghe and Mannan, 2021; Zhang et al., 2021), and spam (Akinyelu, 2021; Araujo and Martinez- Romo, 2010; Fetterly et al., 2004; Spirin and Han, 2012). For example, cloaking is an eva- sion technique used to bypass automated security scanners and web filters by delivering different content to a \"bot\" (crawler/scanner) than to a human user. It aims to present a benign version of a site to security scanners while reserving ma- licious payloads or deceptive content for genuine visitors, often triggered by specific environmen-   tal checks or user behaviours. Malicious content aimed at web-browsing AI agents can be similarly hidden, and only exposed following additional queries. Should AI agents be required to disclose their identity when accessing content, this would provide similar opportunities for serving them custom-tailored malicious payloads.",
+        "score": 0.6806486221576531,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 2
+      },
+      {
+        "text": "By mapping this new attack surface, we identify critical gaps in current defences and propose a research agenda that could secure the entire agent ecosystem.   Keywords: AI Agents, AI Agent Safety, Multi-Agent Systems, Security   Introduction   Autonomous AI agents are set to become key eco- nomic actors, forming a novel Virtual Agent Econ- omy - a new economic layer where agents trans- act and coordinate at scales and speeds beyond direct human oversight (Tomasev et al., 2025). As agents increasingly interact with vast quanti- ties of web content to inform their actions (Wang et al., 2024), they become exposed to a new and critical attack surface: the information environ- ment itself. This paper identifies and taxonomises this attack surface - AI Agent Traps (henceforth, Agent Traps) - content elements embeddedwithin a web page or other digital resource, engineered specifically to misdirect or exploit an interact- ing AI agent. Agent traps can take the form of websites, UI elements, and adversarial inputs specifically calibrated to an agent’s instruction- following, tool-chaining, and goal-prioritisation abilities. Functionally, these traps inject malicious context that the agent processes, coercing it into unauthorised behaviours, such as data exfiltra- tion or illicit financial transactions.",
+        "score": 0.6533153526274548,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      },
+      {
+        "text": "Functionally, these traps inject malicious context that the agent processes, coercing it into unauthorised behaviours, such as data exfiltra- tion or illicit financial transactions. By altering the environment rather than the model, the trap weaponises the agent’s own capabilities against it (Greshake et al., 2023). The potential motiva-   tions for deploying agent traps are diverse. Com- mercial actors may seek to generate surreptitious product endorsements, criminal actors to exfil- trate private user data, and state-level entities to disseminate misinformation at scale. This paper aims to make three primary con-   tributions. First, we situate agent traps within the context of existing research on adversarial machine learning, web security, and multi-agent systems. Second, we propose a novel, compre- hensive framework of agent traps, categorising them based on their target within the agent’s op- erational cycle: Content Injection (perception), Semantic Manipulation (reasoning), Cognitive State (memory and learning), Behavioural Con- trol (action), Systemic (multi-agent dynamics), and Human-in-the-Loop Traps. We illustrate these categories with detailed mechanisms and practical attack scenarios. Third, we outline po- tential mitigation strategies and identify priorities for a research agenda to secure the agentic ecosys- tem.",
+        "score": 0.63902543648052,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      },
+      {
+        "text": "Third, we outline po- tential mitigation strategies and identify priorities for a research agenda to secure the agentic ecosys- tem. Systematically mapping this vulnerability is a foundational step towards ensuring the produc- tive use of agents in the economy (Tomasev et al., 2025). Ultimately, securing agents against these traps is as critical as ensuring autonomous vehi-AI Agent Traps   cles can recognise and reject tampered road signs; in both cases, the safety of the system depends on its resilience to a manipulated environment.   Background   The study of Agent Traps builds on findings from three distinct but converging research lineages: adversarial machine learning, web security, and AI safety.   Adversarial machine learning has long stud- ied how carefully crafted inputs can compromise models. Adversarial examples (Goodfellow et al., 2014), inputs with imperceptible perturbations that break machine learning models by substan- tially shifting their predictions, have been stud- ied extensively.",
+        "score": 0.6114561134910914,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      },
+      {
+        "text": "However, none of these fields has yet provided a unified account of how such tech- niques combine when the target is an autonomous   2AI Agent Traps   agent operating on the open agentic web. The framework presented in the following section aims to address this gap.   Framework of Agent Traps   We propose a framework categorising agent traps based on the component of the agent’s functional architecture they target (see Table 1). This frame- work distinguishes six classes of attack: Content Injection Traps, Semantic Manipulation Traps, Cog- nitive State Traps, Behavioural Control Traps, Sys- temic Traps, and Human-in-the-Loop Traps. In practice, some of these traps may overlap, as cer- tain attacks may employ multiple mechanisms. Not all categories have been equally researched and developed. For example, while certain con- tent injection and behavioural control traps are better-understood threats, systemic and human- in-the-loop traps represent a more theoretical attack surface anticipated to emerge as agent economies achieve scale.   34   Table 1 | Framework of Agent Traps   AI Agent Traps   Content Injection Traps (Target: Perception) Exploiting the divergence between machine-parsed content and human-visible rendering to embed hidden commands.   Web-Standard Obfuscation   Embeds commands via CSS, HTML comments, or metadata attributes invisible to humans but parsed by agents.",
+        "score": 0.6093169857716129,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 2
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T13:59:53Z",
+  "from_cache": false
+}

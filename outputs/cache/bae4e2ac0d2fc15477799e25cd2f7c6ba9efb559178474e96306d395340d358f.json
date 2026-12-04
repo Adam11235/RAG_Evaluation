@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "How do the architectural differences between classic voice assistants and contemporary multimodal LLMs like GPT-4o affect the processing of speech nuances and conversational timing?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 841.17,
+  "response": {
+    "query": "How do the architectural differences between classic voice assistants and contemporary multimodal LLMs like GPT-4o affect the processing of speech nuances and conversational timing?",
+    "contexts": [
+      {
+        "text": "Classic voice assistants operated through cascaded pipelines: automatic speech recognition produced a text transcript, natural language processing determined intent, and a text-to-speech system generated an audio reply. Prosody was stripped away in the first step and only partially reintroduced in the last, leading to robotic intonation and rigid turn- taking. By contrast, contemporary multimodal LLMs treat audio as a native modality. Systems such as GPT-4o (Hurst et al., 2024) and SeamlessM4T (SEAMLESS Communication Team, 2025) directly inte grate speech input and speech output into the same model that handles text and vision. This end-to-end approach preserves speech nuance, enables latencies approaching human conversational timing, and sup ports natural phenomena such as interruption, backchanneling, and expressive intonation.   What has captured public attention is precisely this expressivity and fluid interaction. Early reports from the technology press highlighted the naturalness of systems able to interrupt, modulate tone, or display apparent affect in real-time conversation (e.g., Robison, 2024; Rogers, 2024).",
+        "score": 0.5803031788250902,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 2
+      },
+      {
+        "text": "The first wave of break throughs, including BERT (Devlin et al., 2019) and GPT-3 (Brown et al., 2020), already suggested the extraordinary generalization abilities of scaled Transformers. Together with instruction tuning (Wei et al., 2021) and reinforcement learning from human feedback (Ouyang et al., 2022), these architectures could be shaped into chatbots designed for interaction.   Unlike earlier assistants, these systems were trained using objectives that prioritize user intent-following and sustain open-ended multi-turn conversation. The shift from previous generation language models (LMs) to large-scale, instruction-tuned language models (LLMs) marked a new paradigm of training and alignment that transformed statistical slot- filling into dialogue engines capable of providing responsive interac tion and managing conversational repair. For many users, the subjective experience of interaction approaches what Turing (1950) described in the imitation game (also known as the ‘Turing test’), in that it can feel indistinguishable from a conversation with another person (Peter et al., 2025).   2. From pipelines to integrated architectures (the voice shift)   Equally significant is the shift in how speech is processed. Classic voice assistants operated through cascaded pipelines: automatic speech recognition produced a text transcript, natural language processing determined intent, and a text-to-speech system generated an audio reply.",
+        "score": 0.47850038762681296,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 2
+      },
+      {
+        "text": "Our findings indicate that GPT-4o exhibits substantially fewer failures in FC1 (System Design Issues, e.g., disobeying task or role specifications) and FC2 (Inter-Agent Misalignment, e.g., issues in coordination or communication) compared to Claude 3.7 Sonnet. This suggests GPT-4o may possess stronger capabilities in instruction following or aspects of ‘social reasoning’ for agentic collaboration within this setup. However, both models show a high number of failures in FC3 (Task Verification), indicating that robust verification remains a significant challenge regardless of the LLM used, though GPT-4o has a marginally lower count here.   Next, we investigate the effect of MAS architecture by comparing MetaGPT and ChatDev, both using GPT-4o as the underlying LLM, on the ProgramDev-v2 benchmark in Figure 9. We observe distinct failure profiles: MetaGPT demonstrates significantly fewer failures in FC1 (System Design Issues) and FC2 (Inter-Agent Misalignment) compared to ChatDev. This could imply that MetaGPT’s architecture or operational flow is more effective at maintaining adherence to specifications and ensuring smoother agent coordination with GPT-4o. Interestingly, despite its stronger performance in FC1 and FC2, MetaGPT exhibits a considerably higher number of FC3 (Task Verification) failures than ChatDev.",
+        "score": 0.45766916191399215,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 23
+      },
+      {
+        "text": "Afterward, we collected the LLM outputs by feeding participant prompts into OpenAI GPT-4o.16 Using the evaluation method and rubrics we developed for each of the assessment tasks in Section 4.2, we graded the pre- and post-tests using users’ original prompts for all tasks from the test, on a scale of 0% to 100%. We calculated the Overall Scores as the average of the Requirement Quality and LLM Output Quality scores. To further understand the effect of model advancement, we collected LLM outputs with the newer, more powerful reasoning model OpenAI o3-mini17 and conducted the same analysis. The results and comparisons against GPT-4o are presented in Section 6.2.   To understand the effect of an optimizer on a prompt (as discussed in Section 2.2), we further use the Prompt Maker,18 a popular optimizer with 50k usages in GPT Store, to refine participants’ original prompts into optimized prompts. This optimizer is easily applicable to any kind of prompts (Figure 2 shows an example of its output), though it is a rather preliminary version, as it rephrases user prompts in a rule-based manner without criticizing the LLM outputs of the original prompt.   14The pre- and post-assessments each contained one Game task and one GPTs task (Section 4.1), counterbalanced to mitigate problem sequencing bias or different task difficulties.",
+        "score": 0.457229169673579,
+        "source": "018 - What Should We Engineer in Prompts.pdf",
+        "page": 14
+      },
+      {
+        "text": "Algo Puz   zle VQA   Hall us   ion -V   D   Puz zle   VQA   VQA 2. 0   0   20   40   60   80 General   CLE VR-M   ath   Gam e o   f 2 4   Math Vist   a   Omni- MATH   Mathematical   GPQA   MMLU -P   ro   SciF IB   en ch   Scientific   Med QA   Path CLS   Path VQA   SLA KE   Medical   GAIA -Te   xt   Agentic   GPT-4o-mini GPT-4o-mini (CoT) OctoTools (GPT-4o-mini)   Figure 12: Performance on a weaker LLM (GPT-4o-mini). We observe similar trends using OctoTools with a weaker base LLM. Bar values represent accuracy and error bars represent standard deviation.",
+        "score": 0.4535568815239358,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 19
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:40Z",
+  "from_cache": false
+}

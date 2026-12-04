@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "What is the primary objective of the CreativityBench benchmark?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 839.82,
+  "response": {
+    "query": "What is the primary objective of the CreativityBench benchmark?",
+    "contexts": [
+      {
+        "text": "Under review.   A Significance, Scope, and Clarifications   A.1 Why CreativityBench Matters   A Missing Dimension in Current Evaluation. Recent progress in LLMs has been measured primarily through analytical reasoning, tool execution, and long-horizon planning. Our work focuses on a different and still under-measured capability: creative tool use grounded in physical affordances. The central question is not whether a model can produce a plausible plan in words, but whether it can identify which object and which physical property make a non-obvious solution actually usable. We view this as an important and practical dimension of intelligence, especially for agents that must operate under constraints, limited resources, or unforeseen situations.   From Object Selection to Mechanism-Level Reasoning. A key contribution of CreativityBench is that it moves evaluation beyond coarse object-level plausibility. Existing settings often reward selecting a generally relevant object. In contrast, our benchmark requires models to localize the relevant part, connect it to attributes, and recover the affordance mechanism that enables success. This finer level of grounding is exactly where current models show their largest performance drop, which suggests that the benchmark is exposing a real and previously under-tested weakness rather than merely repackaging existing commonsense tasks.   A Structured Resource for Studying Grounded Creativity. The benchmark is supported by a structured affordance knowledge base linking entities, parts, attributes, and affordances. This organization is important for two reasons.",
+        "score": 0.6332116897140375,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 26
+      },
+      {
+        "text": "Under review.   Benchmark Creative Tool Use   Affordance Grounding   Attribute Grounding   Part-Level Reasoning   Fine-Grained Creativity Levels   Distractors Included Annotation   PROST(Aroca-Ouellette et al., 2021) ✗ ✓ ✓ ✗ ✗ ✓ A+M NEWTON(Wang et al., 2023) ✗ ✗ ✓ ✗ ✗ ✓ A+M Creation-MMBench(Tian et al., 2024) ✗ ✗ ✗ ✗ ✗ ✗ A+M VillagerBench(Dong et al., 2024) ✗ ✓ ✗ ✗ ✗ ✗ A VisEscape(Lim et al., 2025) ✗ ✓ ✗ ✗ ✗ ✓ A PIQA(Bisk et al., 2020) ✓ ✓ ✓ ✗ ✗ ✓ M MacGyver(Tian et al., 2024) ✓ ✓ ✓ ✗ ✗ ✓ A+M EscapeBench(Qian et al., 2024) ✓ ✓ ✗ ✗ ✓ ✓ M   CreativityBench (Ours) ✓ ✓ ✓ ✓ ✓ ✓ A   Table 1: For each existing benchmark, the table indicates whether the corresponding dimension is fully addressed (✓), partially addressed (✓), or not addressed (✗). A indicates automatic annotation and M refers to manual annotation.",
+        "score": 0.6005006959519107,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 4
+      },
+      {
+        "text": "Differences across model families can be sensitive to prompting and implementation choices, as is true of most benchmark comparisons. Our central conclusions, however, do not rely on a brittle ordering between two closely matched systems. Instead, the paper highlights several structural patterns that remain consistent across models: a substantial drop from entity-level to part-level accuracy, weaker physical grounding than action plausibility, pronounced sensitivity to affordance commonality, and limited improvement from standard inference-time interventions. These recurring trends are more informative than any single leaderboard position. Accordingly, the benchmark’s main contribution is not simply to show that one model outperforms another, but to uncover a shared failure mode that appears across both proprietary and open-source model families.   Final Take Away. CreativityBench is intentionally scoped, structurally grounded, and diagnosti- cally designed. It does not aim to solve every ambiguity in evaluating creativity, nor does it claim that creative intelligence can be reduced to one benchmark. Our contribution is more precise: we isolate an important form of creative tool use, formalizes it through affordance-based structure, and shows that current models remain substantially weaker at this capability than their general reasoning progress might suggest. In our view, this combination of conceptual focus, structured construction, and consistent empirical findings is exactly what makes the benchmark useful.   B Preliminary Experiments Details   B.1 Core Prompt Details   Directive Prompt for Creative Tool-Use   You are an expert at creative physical tool-use reasoning.",
+        "score": 0.5916853427034978,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 27
+      },
+      {
+        "text": "This makes the task more like symbolic affordance inspection than everyday embodied improvisation. Importantly, this does not weaken the benchmark’s diagnostic value. Instead, it shows that the benchmark isolates a specific reasoning challenge: identifying grounded affordances from structured descriptions, a task that remains cognitively demanding for humans in the absence of perceptual shortcuts. That makes the setting a meaningful stress test rather than an easy commonsense exercise.   Domain Coverage and the Value of a Focused Household Setting. We view our benchmark’s focused scope is a strength at the current stage. Household environments provide rich, diverse, and widely understandable object ecosystems in which creative repurposing naturally arises. By restricting the domain, we can control entity distributions, affordance granularity, and distractor sampling far more carefully than would be possible in a highly heterogeneous open-domain benchmark. This improves internal validity and makes failure patterns easier to interpret. We therefore present CreativityBench not as the final word on all forms of creativity, but as a principled and scalable benchmark for one important, grounded subtype of creative problem solving.   Cross-Model Comparisons Should Be Read Structurally, Not Just Numerically. Differences across model families can be sensitive to prompting and implementation choices, as is true of most benchmark comparisons. Our central conclusions, however, do not rely on a brittle ordering between two closely matched systems.",
+        "score": 0.5881126702383205,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 27
+      },
+      {
+        "text": "A common line of work evaluates creativity in LLMs through adaptations of psychological creativ- ity assessments (Guilford, 1967; Boden, 1998), which measure attributes like fluency, originality, and flexibility. These evaluations suggest that modern models can achieve strong creativity scores, but they are often sensitive to prompt design and involve costly or noisy evaluation procedures, making them difficult to scale and imperfect indicators of model creativity. Beyond such psycholog- ical tests, several benchmarks investigate creativity in problem-solving settings. MacGyver (Tian et al., 2024) evaluates whether models can solve everyday problems by repurposing available objects in unconventional ways, while EscapeBench (Qian et al., 2024) studies creative reasoning in simulated escape-room environments, where models must discover non-obvious tool uses through extended exploratory interaction. Multimodal and embodied benchmarks further extend creativity evaluation to perception-grounded tasks. Creation-MMBench evaluates context-aware creative generation grounded in visual inputs (Fang et al., 2025), while VisEscape (Lim et al., 2025) and Vil-   3Preprint. Under review.",
+        "score": 0.5672543434363174,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 3
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:31Z",
+  "from_cache": false
+}

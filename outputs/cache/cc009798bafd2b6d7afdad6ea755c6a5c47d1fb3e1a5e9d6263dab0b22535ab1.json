@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "How does the PARNESS knowledge-graph index differ from the retrieval methods used by systems like PaperOrchestra in terms of data coverage and query capabilities?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 3159.19,
+  "response": {
+    "id": "chatcmpl-66b1efae-26d0-457c-b392-b3c4b408b4df",
+    "object": "chat.completion",
+    "created": 1796392839,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The PARNESS knowledge-graph index differs from the retrieval methods used by systems like PaperOrchestra in terms of data coverage and query capabilities in several ways:\n\n1. **Data Coverage**:\n   - **PARNESS**: Indexes every parsed body as typed objects (layout, formulae, OCR, tables) into the Knowledge Graph (KG). This means that the entire content of the papers, not just the abstracts, is indexed and stored in a structured format. This allows for a more comprehensive and detailed representation of the paper's content.\n   - **PaperOrchestra**: Only sees abstracts. The system is designed to work with complete inputs (I, E, T, G, F) and focuses on producing a submission-ready LaTeX paper. It does not index the full text of papers, limiting its data coverage to the abstracts.\n\n2. **Query Capabilities**:\n   - **PARNESS**: The KG retrieval step in PARNESS emits a fan-out via _routes, allowing for parallel execution of six cognitive-role agents (Reader, Analyst, Connector, Contrarian, Synthesizer, Critic). Each role's prompt is engineered for one orthogonal cognitive demand and is wired to a different scenario-typed retrieval slice. This setup enables more sophisticated and multi-faceted query capabilities, as the system can retrieve and process information in parallel based on different cognitive demands.\n   - **PaperOrchestra**: The query capabilities are limited to the abstracts. The system uses a fixed five-step recipe and deterministic gates to produce a paper, without the ability to index and query the full text of papers.\n\nIn summary, PARNESS provides a more comprehensive and detailed index of paper content, enabling more sophisticated query capabilities through its parallel execution of cognitive-role agents. In contrast, PaperOrchestra focuses on producing a paper from abstracts, with limited data coverage and query capabilities."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1529,
+      "completion_tokens": 381,
+      "total_tokens": 1910
+    },
+    "contexts": [
+      {
+        "text": "The smaller open models that researchers actually fine-tune and self-host (Llama-3 / Mistral / Qwen variants in the 32–128K   6parness: A Paper Harness for Automated Research A Preprint   (a) episodic full-text read (AI-Scientist, DeepResearch)   paper LLM call → discarded   (b) abstract-only ideation (PaperOrchestra)   abs. only LLM call → no fall-back   (c) PARNESS: persistent index + abstract→KG resolution   paper1 abs.2 paper3 KG index   (typed objects) LLM call   abstracts are resolved against the typed neighbourhood,   so reading capability grows monotonically with use   Figure 4: Reading a paper once is not the same as having it indexed. (a) AI-Scientist [1, 2] and DeepResearch [5] do parse full PDFs, but only episodically: the parsed text is consumed by the current call and then discarded. (b) PaperOrchestra [3], by contrast, only ever sees abstracts. In both regimes there is no long-lived corpus that the next step or the next run can search. (c) PARNESS indexes every parsed body as typed objects (layout, formulae, OCR, tables) into the KG; abstract-only inputs are resolved against the typed neighbourhood, so the system’s reading capability grows monotonically with use.",
+        "score": 0.5638942586677418,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 6
+      },
+      {
+        "text": "The cognitive-role parallelism is expensive in tokens. The os._exit(0) per-node policy is correct for GPU isolation but forfeits in-memory caches between nodes; we mitigate this by pushing shared state into SQLite and Neo4j. The Knowledge Graph subsystem’s semantic edge step depends on LLM bucketing and we have observed mode collapse on synthetic test data; production deployments should set conservative similarity thresholds. Like other LLM-agentic systems, PARNESS inherits the risks documented in the multi-agent SE [25] and reproducibility [22] literatures: mock and real LLM behaviour can diverge in subtle ways.   Relation to PaperOrchestra and complementarity. PARNESS and PaperOrchestra solve different problems. PaperOrchestra asks: given complete inputs (I, E, T,G, F ), what is the most faithful, host-agnostic, low-friction way to produce a submission-ready LaTeX paper?. The answer is a fixed five-step recipe, deterministic gates, and zero embedded API. PARNESS asks: how do we build the research process upstream of those inputs — including the inputs themselves — as a composable, accumulating, multi-discipline kernel? The answer is a four-field contract, a YAML DAG, and a typed knowledge substrate.",
+        "score": 0.5492245090368644,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 18
+      },
+      {
+        "text": "Neo4j’s native vector index removed an earlier dependency on Qdrant and consolidated semantic retrieval and graph traversal into a single store; this is consistent with recent findings that hybrid graph+vector engines outperform either alone [21].   15parness: A Paper Harness for Automated Research A Preprint   KG retrieval _routes=[...]   Reader   Analyst   Connector   Contrarian   Synthesizer   Critic   similar   mechanism   cross-domain   opposite   counter-int.   filter   result aggregator   fan-out via _routes; parallel execution; deduplicated convergence   Figure 12: Six cognitive-role agents used in PARNESS ideation. The KG retrieval step (left) emits a _routes fan-out so the runner schedules each role in parallel; each role’s prompt is engineered for one orthogonal cognitive demand and is wired to a different scenario- typed retrieval slice (right of each role). The aggregator deduplicates and ranks the seeds before passing them to a downstream gate.",
+        "score": 0.5421162203757269,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 15
+      },
+      {
+        "text": "PaperOrchestra [3] is the most recent and closest non-PARNESS alternative. Its design is deliberately minimal: a five-agent recipe (Outline → Plotting ∥ Lit-Review → Section-Writing → Refinement) packaged as skill-pack instructions that any host coding agent (Claude Code, Cursor, Antigravity, Cline) reads and executes using its native LLM, web search, and shell tools. The repo ships zero embedded API clients and zero LLM dependencies; deterministic helpers enforce citation gates, Levenshtein matching, and halt rules. Strengths: trivially pluggable across hosts, faithful to the published prompts, no key management.",
+        "score": 0.5335200815079207,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 4
+      },
+      {
+        "text": "(M→L2,L4,L5) A KG-based knowledge index over papers, ideas, experiments and code repositories (§6.7, §5.3). Eight-phase Neo4j indexer with four edge types — similarity, contradiction, cross-domain, derivation — so each LLM step retrieves the slice that fits its scenario. Six cognitive-role idea agents (§6.6) consume that slice in parallel. Five SQLite stores keep cross-run state durable so the next run starts where the last left off.   4. (M→flexibility) A GUI/TUI-first extension surface. Every module is a single class behind a single contract, registered with a one-line decorator, schema-validated against its YAML node, and made discoverable to external coding agents (Claude Code, Cursor, Copilot, OpenCode, Kilo Code) through a stable layout (§5.4). Users add, remove or replace modules and edit pipelines from inside their preferred editor.   The reference implementation is open-source: 130+ modules, 50 pipelines, 5 SQLite stores, a Neo4j KG, with broad development-test coverage; it runs end-to-end in single-node and multi-GPU configurations (§8). Source and pipeline configurations are released at https://github.com/gtrhythm/PARNESS.   2 Related Work   We compare PARNESS with eight recent systems that operate at adjacent points in the design space (Table 1).",
+        "score": 0.5304883310353812,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 4
+      }
+    ],
+    "sources": [
+      "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+      "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+      "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+      "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+      "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:39Z",
+  "from_cache": false
+}

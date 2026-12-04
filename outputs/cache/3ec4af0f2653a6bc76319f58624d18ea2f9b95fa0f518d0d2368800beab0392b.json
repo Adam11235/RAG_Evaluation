@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "In the scaling principles developed in 'Towards a Science of Scaling Agent Systems', what are the specific quantitative values and statistical significance reported for the tool-coordination trade-off and the capability ceiling?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 825.45,
+  "response": {
+    "query": "In the scaling principles developed in 'Towards a Science of Scaling Agent Systems', what are the specific quantitative values and statistical significance reported for the tool-coordination trade-off and the capability ceiling?",
+    "contexts": [
+      {
+        "text": "Regression Model Achieves Cross-Validated ?2=0.413 (ACI) / ?2=0.373 (Intelligence Index). We fit a scaling principle to all 260 configurations across six benchmarks that relates agentic system performance to four categories of predictors: 1) base model capability (intelligence index ?), 2) system configuration (agent count ??), 3) task properties (tool count ?, single-agent baseline ?SA). These are instance-level predictors capturing within-benchmark variation, distinct from the benchmark-level domain complexity ? defined in Appendix C, and 4) empirically measured coordination metrics from Table 5 (efficiency ??, overhead ?%, trace-level error amplification ?trace? , message density ?, redundancy ?). Rather than including all possible terms, we construct the model based on specific mechanistic hypotheses. Main effects capture direct relationships between individual factors and performance. We include   a quadratic term (?2) to test for non-linear capability scaling, and log-transformed tool count and agent count following standard diminishing-returns assumptions in scaling analyses [54]. Interaction terms test specific hypotheses about how these factors combine. We include nine   interactions, each motivated by observed patterns: ?? ×? tests whether efficiency penalties compound   16Towards a Science of Scaling Agent Systems   with tool complexity; ?trace? ×? tests whether errors propagate more severely in tool-rich environments; ?SA × log(1 + ??)",
+        "score": 0.6093589457169032,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 16
+      },
+      {
+        "text": "guidance with a predictive model. Cross-validation on held-out configurations confirms this rule achieves 87% correct architecture selection, substantially exceeding random choice (20%) or capability-only models (54%). The scaling principle thus constitutes both a scientific contribution, a cross-domain descriptive framework for relating coordination metrics to agent performance, and an engineering tool for architecture selection within known task regimes.   4.4. Coordination Efficiency, Error Dynamics, and Information Transfer   Following the Multi-Agent System Failure Taxonomy (MAST) proposed by [15], we categorize observed errors into specification, inter-agent misalignment, and verification failures. Building on   19Towards a Science of Scaling Agent Systems   Table 4 | Complete scaling principle coefficients relating performance to intelligence, task properties, and empirical coordination metrics (?2train = 0.463, ?2CV = 0.373, ? = 260 configurations across six benchmarks, AIC=?236.3). Using the task-grounded ACI improves fit to ?2CV = 0.413 (Table 13). Intelligence is mean-centered (?? = 57.5) to address multicollinearity between ? and ?2 (VIF reduced from 200 to 1.1). Model uses 5-fold cross-validation. Non-significant terms (? > 0.05) indicated with ?.   Predictor ? 95% CI ? Interpretation   Main Effects Intercept (?",
+        "score": 0.6050497362728291,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 19
+      },
+      {
+        "text": "Experiments & Results   To establish quantitative scaling principles for agentic systems, we investigate three research questions: RQ1. What factors determine agent system?s performance (e.g., model capability, coordination architecture, task properties, their interactions)? We systematically vary each factor across 260 configurations to quantify their individual and joint contributions. RQ2. Under what conditions does inter-agent coordination improve or degrade agent system?s performance? We examine how task structure (e.g., decomposability, tool complexity, sequential   9Towards a Science of Scaling Agent Systems   Table 2 | Architectural comparison of agent methods with objective complexity metrics. Computational complexity measured in terms of LLM calls, coordination overhead, and parallelization potential.   Characteristic SAS MAS (Independent)   MAS (Decentralized)   MAS (Centralized)   MAS (Hybrid)   Interaction Type Agent   AgentAgent Agent   Aggregation   AgentAgent Agent   Majority Voting Sub-AgentSub-Agent Sub-Agent   Orchestrator   Sub-AgentSub-Agent Sub-Agent   Orchestrator   LLM Calls ?(?) ?(??) + ?(1) ?(???) + ?(1) ?(???) + ?(?) ?(???) +?(?) +?(?) Sequential Depth ? ? ? ? ?   Comm. Overhead 0 1 ? · ? ? · ? ? · ? + ? · ? Parallelization Factor 1 ? ? ? ?   Memory Complexity ?(?) ?",
+        "score": 0.5964741391064167,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 9
+      },
+      {
+        "text": "Across ?=260 controlled configurations with matched compute, we derive a scaling principle across tested domains quantifying how performance emerges from empirically measured coordination properties. In contrast to prior claims that ?more agents is all you need?, our evaluation reveals that the   effectiveness of multi-agent systems is governed by quantifiable trade-offs between architectural properties and task characteristics. We establish a predictive framework using a mixed-effects regression model with empirical coordination metrics: efficiency (success/overhead ratio), error amplification factors, message density and redundancy as predictors, achieving cross-validated ?2=0.373 across all six benchmarks (?2=0.413 with a task-grounded capability metric), without dataset-specific parameters. Critically, this framework generalizes beyond the fitted configurations in a restricted sense, where it predicts the best-performing architecture for 87% of held-out task configurations, indicating relative architecture selection is more stable than absolute cross-domain performance prediction. Our analysis identifies three scaling patterns. First, a tool-coordination trade-off (?=?0.096,   ?=0.002): tool-heavy tasks (e.g., 16-tool business workflows) suffer from multi-agent coordination overhead, with efficiency penalties compounding as environmental complexity increases. Second, a capability ceiling (?=?0.236, ?=0.004): tasks where single-agent performance already exceeds 45% accuracy experience negative returns from additional agents, as coordination costs exceed diminishing improvement potential. Third, we observe architecture-dependent error amplification.",
+        "score": 0.585667326809541,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 3
+      },
+      {
+        "text": "40 [20, 60] 50 [30, 70] 40 [20, 60]   43Towards a Science of Scaling Agent Systems   Figure 6 | Agent scaling dynamics across model capability. Performance across six benchmarks show best-performing multi-agent system versus single-agent baselines by Intelligence Index. OpenAI and Google show cooperative scaling in structured tasks (Finance Agent, Workbench). Anthropic models show diminished or negative returns in open-ended environments (PlanCraft, BrowseComp-Plus). SWE-bench Verified and Terminal-Bench show patterns consistent with the capability-saturation threshold: SWE-bench (high SAS baselines) shows limited MAS gains, while Terminal-Bench (lower baselines) shows mixed results with low tool count limiting coordination benefits.   44",
+        "score": 0.5853750921342434,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 43
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:06Z",
+  "from_cache": false
+}

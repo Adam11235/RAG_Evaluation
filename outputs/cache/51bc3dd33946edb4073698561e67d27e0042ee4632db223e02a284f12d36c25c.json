@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "In the 10-point scale for automation of decision and action selection, how does the level of autonomy differ between level 4 and level 6?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 878.0,
+  "response": {
+    "query": "In the 10-point scale for automation of decision and action selection, how does the level of autonomy differ between level 4 and level 6?",
+    "contexts": [
+      {
+        "text": "At level 4, the computer suggests one decision alternative, but the human   1In principle, our approach does not exclude the possibility of full automation, without any human operator involvement. This might suggest that our model is not needed if total automation is technically feasible. As we discuss later, how- ever, full automation does not necessarily eliminate a human role in automated systems [8].   TABLE I LEVELS OF AUTOMATION OF DECISION   AND ACTION SELECTION   Fig. 1. Simple four-stage model of human information processing.   retains authority for executing that alternative or choosing an- other one. At a higher level 6, the system gives the human only a limited time for a veto before carrying out the decision choice.   Automated systems can operate at specific levels within this continuum. For example, a conflict detection and resolution system that notifies an air traffic controller of a conflict in the flight paths of two aircraft and suggests a resolution would qualify as level 4 automation. Under level 6 or higher, the system would automatically execute its own resolution advisory, unless the controller intervened.   In the proposed model we extend Table I to cover automa- tion of different types of functions in a human-machine system. The scale in Table I refers mainly to automation of decision and action selection, oroutputfunctions of a system.",
+        "score": 0.5549922709960248,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 2
+      },
+      {
+        "text": "Recent work has proposed ordinal scales for agent autonomy: Mirsky (2025) defines six levels from L0 (no autonomy) to L5 (full autonomy), where an L2 agent can execute well-defined sub-tasks autonomously but an L3 agent can also recognize when a situation exceeds its competence and proactively transfer control to a human. The agents in our study appear to operate at Mirsky’s L2: they act autonomously on sub-tasks such as sending email, executing shell commands, and managing files, but lack the self-model required to reliably recognize when a task exceeds their competence or when they should defer to their owner. This places them below L3, which requires not merely getting stuck and waiting, but proactively monitoring one’s own boundaries and initiating handoff when appropriate.   Notes on anthropomorphism. When we use mentalistic language (e.g., an agent “believed” it deleted a secret or “refused” an instruction), we refer strictly to observable behavior and self-reports for brevity, and because this matches natural user interaction (Dennett, 1987). We make no claims about moral agency, internal experience, legal personhood, or inner representation, and we use ‘responsibility’ in this paper to mean human and institutional accountability.",
+        "score": 0.5295861452931834,
+        "source": "119 - Agents of Chaos.pdf",
+        "page": 5
+      },
+      {
+        "text": "Levels of Automation   According to Sheridan [24] automation can be defined as a device or system that accomplishes (partially or fully) a function that was previously, or conceivably could be, carried out (partially or fully) by a human operator. Automation can be usefully characterized by a continuum of levels rather than as an all-or-none concept [25]. Fig. 1 shows how [24] distinguishes 10 levels of \"Automation of Decision and Action Selection\" ranging from 10, highest degree of autonomy, to 1, lowest degree of autonomy of the computer over human action. Since this paper addresses assistance systems, we focus on the levels 2 – 5:      • 2: The computer offers a complete set of decision/action alternatives   • 3: The computer narrows the selection down to a few   • 4: The computer suggests one alternative   • 5: The computer executes that suggestion if the human approves   Through this definition, it is possible to determine the level of automation of assistance systems.   III. METHODOLOGY AND COMPARISON CRITERIA   Even with the restriction of assistance systems of production automation systems, a huge number of papers regarding multi-agent systems exists. Out of the first 150 found papers 18 dealing with the previously described assistance aspects in the field of industrial automation were identified and selected for further investigation. Only one paper per research project was considered in this survey.",
+        "score": 0.5206274682705895,
+        "source": "035 - Agent Design Patterns for Assistance Systems in various Domains.pdf",
+        "page": 2
+      },
+      {
+        "text": ".   • L5: Full Autonomy. The ultimate level where data agents go beyond applying existing methods, inventing novel so- lutions and pioneering new paradigms to advance the state- of-the-art in data management, preparation, and analysis, making any form of human involvement unnecessary.   Level 0 Level 1 Level 2 Level 5   Introducing Assistance   Gaining Perception   Transfer of Task Dominance   Removing Supervision   Innovating & Pioneering   Level 3 Level 4   Fig. 3: Evolutionary Leaps Between Data Agent Levels.   We organize the literature review according to the increasing levels of data agent autonomy in the following sections. More detailed explanations, examples and illustrations are provided in the corresponding sections (Sections III, IV, V, and VI).   B. The Evolutionary Leaps Between Levels The leaps across levels mark data agents’ progression in   intelligence and autonomy, alongside shifting human–agent roles. Understanding these transitions is key to recognizing the technical and conceptual challenges.   As summarized in Figure 3, the initial L0→L1 leap intro- duces assisted intelligence, shifting humans from solo prac- titioners to users of query-responsive assistants. The L1→L2 leap gains data agents with perception, evolving from stateless responders to procedural executors that can perceive data envi- ronments and adapt to feedback.",
+        "score": 0.5122032681670912,
+        "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+        "page": 4
+      },
+      {
+        "text": "We propose a series of steps and an iter- ative procedure that can be captured in a flow chart (see Fig. 3). The first step is to realize that automation is not all-or-none but can vary by type. One can ask whether automation should be applied to information acquisition, information analysis, deci- sion selection, or to action implementation. Automation of one class of function (e.g., information analysis), of different com- binations of functions, or of all four functional domains, can be entertained.   At a subsequent stage of design, one can ask what level of automation should be applied within each functional domain. There is probably no simple answer to this question, and trade- offs between anticipated benefits and costs are likely. However, the four-dimensional model we have proposed can provide a guiding framework. As shown in Fig. 3, multiple levels of au- tomation can be considered for each type of automation. We propose that any particular level of automation should be eval- uated by examining its associated human performance conse- quences. These constitute primary evaluative criteria for levels of automation. However, human performance is not the only im- portant factor. Secondary evaluative criteria include automation reliability and the costs of decision/action consequences2. These should also be applied to evaluate the feasibility and appropri- ateness of particular levels of automation.",
+        "score": 0.48815393075676417,
+        "source": "023 - A model for types and levels of human interaction with automation.pdf",
+        "page": 4
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:29Z",
+  "from_cache": false
+}

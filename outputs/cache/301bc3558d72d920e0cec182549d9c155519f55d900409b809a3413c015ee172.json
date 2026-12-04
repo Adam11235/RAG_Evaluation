@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the empirical analysis of CreativityBench, what specific quantitative performance drop is observed when models fail to ground tool use at the part or attribute level despite identifying a plausible tool entity?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1324.6,
+  "response": {
+    "id": "chatcmpl-f1895967-df97-4987-9bd7-fd9c90cf86e7",
+    "object": "chat.completion",
+    "created": 1796392833,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The empirical analysis of CreativityBench reveals a significant quantitative performance drop when models fail to ground tool use at the part or attribute level despite identifying a plausible tool entity. Specifically, there is a substantial drop from entity-level to part-level accuracy, indicating that while models can often select a plausible object, they struggle to identify the correct parts, their affordances, and the underlying physical mechanism needed to solve the task. This leads to a significant drop in performance, highlighting a key limitation in current models' ability to engage in creative tool use grounded in physical affordances."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1650,
+      "completion_tokens": 114,
+      "total_tokens": 1764
+    },
+    "contexts": [
+      {
+        "text": "Differences across model families can be sensitive to prompting and implementation choices, as is true of most benchmark comparisons. Our central conclusions, however, do not rely on a brittle ordering between two closely matched systems. Instead, the paper highlights several structural patterns that remain consistent across models: a substantial drop from entity-level to part-level accuracy, weaker physical grounding than action plausibility, pronounced sensitivity to affordance commonality, and limited improvement from standard inference-time interventions. These recurring trends are more informative than any single leaderboard position. Accordingly, the benchmark’s main contribution is not simply to show that one model outperforms another, but to uncover a shared failure mode that appears across both proprietary and open-source model families.   Final Take Away. CreativityBench is intentionally scoped, structurally grounded, and diagnosti- cally designed. It does not aim to solve every ambiguity in evaluating creativity, nor does it claim that creative intelligence can be reduced to one benchmark. Our contribution is more precise: we isolate an important form of creative tool use, formalizes it through affordance-based structure, and shows that current models remain substantially weaker at this capability than their general reasoning progress might suggest. In our view, this combination of conceptual focus, structured construction, and consistent empirical findings is exactly what makes the benchmark useful.   B Preliminary Experiments Details   B.1 Core Prompt Details   Directive Prompt for Creative Tool-Use   You are an expert at creative physical tool-use reasoning.",
+        "score": 0.5617886380589774,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 27
+      },
+      {
+        "text": "Under review.   A Significance, Scope, and Clarifications   A.1 Why CreativityBench Matters   A Missing Dimension in Current Evaluation. Recent progress in LLMs has been measured primarily through analytical reasoning, tool execution, and long-horizon planning. Our work focuses on a different and still under-measured capability: creative tool use grounded in physical affordances. The central question is not whether a model can produce a plausible plan in words, but whether it can identify which object and which physical property make a non-obvious solution actually usable. We view this as an important and practical dimension of intelligence, especially for agents that must operate under constraints, limited resources, or unforeseen situations.   From Object Selection to Mechanism-Level Reasoning. A key contribution of CreativityBench is that it moves evaluation beyond coarse object-level plausibility. Existing settings often reward selecting a generally relevant object. In contrast, our benchmark requires models to localize the relevant part, connect it to attributes, and recover the affordance mechanism that enables success. This finer level of grounding is exactly where current models show their largest performance drop, which suggests that the benchmark is exposing a real and previously under-tested weakness rather than merely repackaging existing commonsense tasks.   A Structured Resource for Studying Grounded Creativity. The benchmark is supported by a structured affordance knowledge base linking entities, parts, attributes, and affordances. This organization is important for two reasons.",
+        "score": 0.5320860199203185,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 26
+      },
+      {
+        "text": "Under review.   This is intuitive: using the correct entity still preserves some semantic alignment with the task, while selecting a completely wrong tool often leads to more obviously implausible reasoning.   Open-source models degrade more severely under tool errors. Even when evaluated indepen- dently of the gold solution, open-source models consistently receive lower scores in constraint coverage and physical grounding compared to closed-source models, indicating that the generated procedures themselves are of lower quality once the tool choice deviates from the correct one.   When compared with Table 3, this gap becomes more apparent. For open-source models, incorrect tool selection leads to a noticeable drop in reasoning quality. In contrast, strong closed-source models such as GPT-family models often still produce internally consistent explanations even when the chosen tool is not optimal. Although these predictions are still inferior to the gold solutions, they remain relatively well-grounded and coherent.   Action feasibility drops the most under tool errors. Among all metrics, action feasibility shows the largest degradation. Unlike others, this metric is directly comparable with the results in Table 3 because it only evaluates whether the proposed action itself is plausible or not, regardless of what is the gold solution.   We observe an average absolute decrease of nearly 0.6. This suggests that once the model selects the wrong tool, it becomes substantially harder to construct a plausible action sequence.",
+        "score": 0.5296628865570594,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 19
+      },
+      {
+        "text": "Building on this KB, we generate 14K grounded tasks that require identifying non-obvious yet physically plausible solutions under constraints. Evaluations across 10 state-of-the-art LLMs, including closed and open-source models, show that models can often select a plausible object, but fail to identify the correct parts, their affordances, and the underlying physical mechanism needed to solve the task, leading to a significant drop in performance. Furthermore, improvements from model scaling quickly saturate, strong general reasoning does not reliably translate to creative affordance discov- ery, and common inference-time strategies such as Chain-of-Thought yield limited gains. These results suggest that creative tool use remains a major challenge for current models, and that CreativityBench provides a useful testbed for studying this missing dimension of intelligence, with potential implications for planning and reasoning modules in future agents.   Code Project Page   1 Introduction   Long before intelligence was formalized in theory, it was visible in action. By 3.3 to 3.4 million years ago, early humans were already using tools to reshape their environment, hinting at the creative capacities that would later become central to human innovation. The Triarchic Theory of Intelligence (Sternberg, 1997) characterizes human intelligence into three components: analytical, practical, and creative. This perspective provides a useful lens for understanding recent progress in large language models (LLMs). Existing advances can be largely concentrated along the first two dimensions.",
+        "score": 0.5286498069556588,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 1
+      },
+      {
+        "text": "However, CoT performs worse on Creative Reasoning, suggesting that while structured reasoning improves grounding and procedural accuracy, it may constrain divergent thinking.   Together, these results suggest that the key limitation of current models is not missing a reason- ing structure, but the lack of grounded affordance knowledge that can be flexibly recombined. Structured CoT improves procedural grounding, yet does not yield stronger creative affordance reinterpretation. Our preliminary study also highlights the limits of existing resources: benchmarks such as MacGyver are not explicitly built around affordance structure, and their evaluation often re- lies on LLM-as-judge scoring, making rigorous measurement of creativity difficult. This motivates our next step: constructing an explicit affordance knowledge base and building CreativityBench, a fine-grained part-level, attribute-grounded benchmark for creative tool use.   4 CreativityBench   Creative tool use provides a concrete mechanism for studying creative intelligence in LLMs. Importantly, a “tool” is not defined by its name or intended category, but by its affordances, which are the action possibilities it enables. These affordances emerge from the underlying attributes of an entity, such as its structure, material properties, interfaces, constraints, or accessible resources.   5Preprint. Under review.",
+        "score": 0.5085581687024898,
+        "source": "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+        "page": 5
+      }
+    ],
+    "sources": [
+      "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+      "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+      "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+      "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf",
+      "152 - CreativityBench Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:33Z",
+  "from_cache": false
+}

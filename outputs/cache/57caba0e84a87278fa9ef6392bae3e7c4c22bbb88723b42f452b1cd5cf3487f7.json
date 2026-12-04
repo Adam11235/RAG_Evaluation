@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Compare the utility of zero-knowledge (ZK) proofs versus the NabaOS receipt-based approach for interactive personal agents, specifically regarding the distinction between computational and semantic integrity."
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 2772.52,
+  "response": {
+    "id": "chatcmpl-647f7911-1ee4-49d5-a4e2-407ca2ba1b8f",
+    "object": "chat.completion",
+    "created": 1796392824,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context provided highlights the differences between zero-knowledge (ZK) proofs and the NabaOS receipt-based approach for interactive personal agents, particularly in terms of computational and semantic integrity.\n\n1. **Computational Integrity vs. Semantic Integrity**:\n   - **ZK Proofs**: These are designed to prove that a specific model produced a given output correctly, ensuring computational integrity. They are valuable for detecting model substitution or unauthorized modifications to the inference pipeline. However, they do not guarantee that the output is factually correct, as an LLM can produce a confident, internally consistent hallucination that passes ZK verification.\n   - **NabaOS Receipts**: These focus on verifying whether the claims in the output are supported by tool execution evidence, addressing semantic integrity. They are valuable for detecting hallucination, fabrication, and misstatement. For interactive personal agents, semantic grounding is more pressing, as users are concerned with the truthfulness of the assistant's claims rather than computational integrity.\n\n2. **Overhead and Practicality**:\n   - **ZK Proofs**: They suffer from high latency (minutes per query) and require specialized GPU infrastructure, making them impractical for interactive agents that need to respond in under a second.\n   - **NabaOS Receipts**: They provide practical receipt-based verification with negligible overhead (<15ms per response) and can run on any machine, making them suitable for interactive personal agents.\n\n3. **User Trust Signals**:\n   - **ZK Proofs**: Provide binary verification signals (valid/invalid), which are not as actionable for users.\n   - **NabaOS Receipts**: Offer epistemic classification with five trust levels, providing users with actionable and calibrated signals about response reliability.\n\nIn summary, while ZK proofs ensure computational integrity, they are not suitable for interactive personal agents due to their high overhead and impracticality. NabaOS receipts, on the other hand, focus on semantic integrity, providing practical and actionable trust signals for users, making them more suitable for interactive personal agents."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1611,
+      "completion_tokens": 408,
+      "total_tokens": 2019
+    },
+    "contexts": [
+      {
+        "text": "“Ungrounded” responses—those based purely on the LLM’s parametric knowledge—are correct 71.2% of the time, reflecting the base rate of LLM factual accuracy when no tool evidence is available.   11These results demonstrate that NabaOS’s pramān. a-based trust levels provide users with ac- tionable, calibrated signals about response reliability.   6 Analysis and Discussion   6.1 Why Receipts Beat Zero-Knowledge Proofs for Interactive Agents   Table 7 summarizes the fundamental differences between ZK-based and receipt-based verification.   Table 7: Comparison of zero-knowledge proof approaches and NabaOS receipt-based verification.   Property ZK Proofs NabaOS Receipts   Proves that. . . Model ran correctly Claims are grounded Verification overhead Minutes per query <15ms per response Hardware requirements Specialized GPU Any machine Catches hallucination No∗ Yes Language-independent N/A Yes User-facing signal Binary (valid/invalid) 5 trust levels ∗ZK proves computational integrity. A model can correctly compute a hallucination.   The distinction is not one of stronger versus weaker guarantees but of different guarantees ad- dressing different threats. ZK proofs answer the question “did this specific model produce this specific output?”—valuable for detecting model substitution or unauthorized modifications to the inference pipeline. NabaOS receipts answer the question “are the claims in this output supported by tool execution evidence?”",
+        "score": 0.5987511219524382,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 11
+      },
+      {
+        "text": "The problem is compounded in   1   ar X   iv :2   60 3.   10 06   0v 1   [ cs   .C R   ] 9   M ar   2 02   6         https://arxiv.org/abs/2603.10060v1agentic settings where the model has ostensible access to external tools but the user cannot directly observe whether those tools were actually invoked.   1.2 Why Zero-Knowledge Proofs Are Overkill   The cryptographic community has proposed zero-knowledge (ZK) proofs as a solution to verifiable AI inference. zkAgent (Wang et al., 2026) provides one-shot proofs that a specific model produced a given output, while zkLLM (Sun et al., 2024) constructs end-to-end ZK proofs for the entire inference computation. These systems offer strong cryptographic guarantees: a verifier can confirm that the claimed model did indeed produce the claimed output without re-running the computation.   However, ZK approaches suffer from three fundamental limitations in the context of interactive personal agents. First, latency: zkAgent requires minutes of proving time per query, and zkLLM is reported to be “thousands of times slower than plain inference.” For agents that need to respond in under a second, this overhead is prohibitive.",
+        "score": 0.5675921024484972,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 1
+      },
+      {
+        "text": "NabaOS receipts answer the question “are the claims in this output supported by tool execution evidence?”—valuable for detecting hallucination, fabrication, and misstatement. In principle, the two approaches are composable: one could use ZK proofs to verify computational integrity and NabaOS receipts to verify semantic grounding, achieving both guarantees simulta- neously.   For the specific use case of interactive personal agents, however, we argue that semantic ground- ing is the more pressing concern. Users rarely worry about model substitution in a personal assis- tant; they worry about whether the assistant’s claims are true. Receipt-based verification addresses this concern with negligible overhead.   6.2 The Pramān. a Advantage   Epistemic classification provides three benefits over binary verification: First, it preserves valid inferences. Many useful agent responses contain inferences that a   binary system would either incorrectly verify (by treating inference as fact) or incorrectly reject (by treating inference as hallucination). Pramān. a classification correctly labels these as anumāna, communicating their epistemic status without suppressing them.   Second, it enables domain-appropriate responses.",
+        "score": 0.5354831111305451,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 12
+      },
+      {
+        "text": "We evaluate on NyayaVerifyBench, a new benchmark of 1,800 agent response scenarios across four languages with injected hallucinations of six types. NabaOS detects 94.2% of fabricated tool references, 87.6% of count misstatements, and 91.3% of false absence claims, with <15ms verification overhead per response. For deep agent delegation (autonomous agents performing multi-step web tasks), our cross-checking protocol catches 78.4% of URL fabrications through independent re-fetching.   We argue that for interactive agents, practical receipt-based verification provides better cost- benefit than cryptographic proofs, and that epistemic classification gives users actionable trust signals rather than binary verified/unverified judgments.   1 Introduction   1.1 The Trust Gap in AI Agents   Large language model (LLM) agents have rapidly moved from conversational assistants to au- tonomous executors managing email, finances, calendars, code deployments, and medical records. When an agent reports “you have 3 emails from Alice about the deadline,” the user implicitly trusts several layers of claim: that the agent actually called the email API, that the API actu- ally returned three results, that “about the deadline” accurately characterizes the email subjects rather than being inferred from body text, and that the agent is not hallucinating in an attempt to appear helpful. Each of these layers can fail independently, and the stakes are increasingly real.",
+        "score": 0.495098478975067,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 1
+      },
+      {
+        "text": "For agents that need to respond in under a second, this overhead is prohibitive. Second, hardware requirements: proving typically requires specialized GPU infrastructure that is unavailable on edge devices and cost-prohibitive for personal use. Third, and most critically, semantic mismatch: ZK proves that the computation was performed correctly, not that the output is factually correct. An LLM can correctly compute a confident, internally consistent hallucination that passes ZK verification perfectly. The model ran correctly; it simply produced a wrong answer.   Other recent approaches inherit subsets of these limitations. TensorCommitments (Zhao et al., 2026) reduces overhead but still requires verifier GPU access. TOPLOC (Ong et al., 2025) de- tects model substitution through locality-sensitive hashing but does not address output correct- ness. SPEX (Dallachiesa et al., 2025) provides sampling-based execution proofs suitable for batch processing but not interactive use.   The key insight motivating our work is that proving the computation was correct and proving the claims are grounded are fundamentally different problems.",
+        "score": 0.48399926586071745,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+      "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:24Z",
+  "from_cache": false
+}

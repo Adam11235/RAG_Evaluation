@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "What is XYZ Inc.'s internal pricing tier for the LiteratureExplorer Enterprise plan?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 856.47,
+  "response": {
+    "query": "What is XYZ Inc.'s internal pricing tier for the LiteratureExplorer Enterprise plan?",
+    "contexts": [
+      {
+        "text": "React (gemini-2.5-flash) React (llama-4-scout) React (o3) Smolagents (claude-3-5-haiku) Smolagents (claude-sonnet-4) Smolagents (gpt-4.1) Smolagents (gpt-4o) Smolagents (gpt-5) Smolagents (gemini-2.5-flash) You.com Search API (no cost)   Figure 3: Score vs. cost analysis for Literature Understanding search benchmarks (Table 12). Points indicate means; error bars denote 95% confidence intervals. Points on the Pareto frontier are connected with dotted lines, representing optimal quality-cost trade-offs for each eval (PaperFindingBench, LitQA2-FullText-Search). Note: the x-axis (cost) uses a log scale.   22Published as a conference paper at ICLR 2026   10 3 10 2 10 1 100 0.0   0.2   0.4   0.6   0.8   Sc or   e   ScholarQA-CS2   10 2 10 1   Cost (USD)   0.0   0.2   0.4   0.6   0.8   Sc or   e   LitQA2-FullText   Efficiency Frontier",
+        "score": 0.4228880383233412,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 22
+      },
+      {
+        "text": "In addition to token consumption, model-priced LLM cost is reported to reflect differences in inference pricing across backbones. Figure 6 compares their 24-hour token trajectories and endpoint performance- cost trade-offs over three independent runs. openPangu-2.0-Pro is served from our local deployment without prefix/KV-cache optimization, resulting in a 0% cache-hit rate. Its cost is estimated using Huawei Cloud’s official uncached Pro pricing at the corresponding request-length tier.1 We use the same model-specific pricing procedure for the other backbones so that reported costs reflect their actual inference tariffs rather than token counts alone. The results reveal distinct quality,   1Huawei Cloud ModelArts Studio pricing, accessed August 3, 2026.   13         https://www.noahlab.com.hk/news/212        https://www.huaweicloud.com/product/modelarts/studio.htmlTechnical Report   Table 2: Operational telemetry for ScienceFlow mechanisms on 54 of 75 MLE-bench tasks (72.0% coverage), including ESTRA activity, workspace-state reuse, storage efficiency, and resource control.   Mechanism Sub-metric Value Interpretation   ESTRA ESTRA decisions 561 total 469 continue; 92 switch. Post-ESTRA completions 71 completed points Post-ESTRA outcomes. Comparable improvements 19 / 70 (27.1%) Selective gains.",
+        "score": 0.41915457533170297,
+        "source": "094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf",
+        "page": 13
+      },
+      {
+        "text": "The frequency of LLM invocations, influenced by the num- ber of rows, is estimated using a novel semantic plan cardinality estimation method, which uses the data profile to identify relevant data and then applies an importance sampling method to estimate cardinality, assigning higher weights to data with greater impor- tance. In summary, the overall cost of a semantic plan is evaluated as?? ??????????? × (|?????????? | ? ????? + |??????????? | ? ?????? ).   Plan Execution Agent. To execute the physical plan, we use a bottom-up execution engine for executing different operators. (1) Semantic Operators: We offer two physical implementations. The first directly invokes LLM services for each row using prompts provided by our agents. The second initially uses a vector index to search for similar content in the vector database and then invokes LLMs to verify them. (2) Relational Operators:We utilize underlying engines such as RDBMS, Spark, and Pandas DataFrame through the Model-Context Protocol (MCP), which provides a solution for integrating data access tools and managing variations across data engines. The MCP server is self-describing, enabling users to easily extend supported data sources by adding new services. Remark. In this paper, we focus on the query profiling agent, query planning agent, plan validation agent, and memory management agent to generate a high-quality plan.",
+        "score": 0.41652741220066747,
+        "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+        "page": 3
+      },
+      {
+        "text": "Und. (report) × × Fully custom FutureHouse Falcon Lit. Und. (report) × × Fully custom OpenAI Deep Research Lit. Und. (report) × × Fully custom OpenSciLM Lit. Und. (report) ✓ Yes ∼ Custom interface Perplexity Sonar Deep Research Lit. Und. (report) × × Fully custom SciSpace Deep Review Lit. Und. (report) × × Fully custom STORM Lit. Und. (report) ✓ Yes × Fully custom You.com Research API Lit. Und. (report) × × Fully custom Faker End-to-End Disc. ✓ Yes ✓ Standard   10 2 10 1 100 0.0   0.2   0.4   Sc or   e   Overall   10 2 10 1 100 0.0   0.2   0.4   0.6 Literature Understanding   10 2 10 1 100 0.0   0.2   0.4   0.6   Sc or   e   Code & Execution   10 3 10 2 10 1   Cost (USD)   0.0   0.2   0.4 Data Analysis   10 2 10 1 100 101   Cost (USD)   0.0   0.2   0.4",
+        "score": 0.4162494838815994,
+        "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+        "page": 8
+      },
+      {
+        "text": "AgentSquare Travelplanner based on GPT-3.5   8 10 12 14 16 18 20 22 API cost($)   0.0   0.1   0.2   0.3   0.4   0.5   0.6   Ac cu   ra cy   CoT   CoT-SC   Self-refine   ToT   Step Back   TP HuggingGPT   Voyager Generative Agents   DEPSOPENAGI   Dilu   AgentSquare Travelplanner based on GPT-4o   Figure A.11: Performance versus API costs visualization on Travelplanner.   1.5 2.0 2.5 3.0 3.5 4.0 API cost($)   0.050   0.075   0.100   0.125   0.150   0.175   0.200   0.225   Ac cu   ra cy   CoT   CoT-SC   Self-refine   ToTStep Back   TP   HuggingGPT   Voyager Generative Agents   DEPS OPENAGI   Dilu   AgentSquare   Pddl based on GPT-3.5   10 15 20 25 30 API cost($)   0.40   0.45   0.50",
+        "score": 0.4153950036970843,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "page": 18
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:54Z",
+  "from_cache": false
+}

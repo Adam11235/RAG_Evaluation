@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "How does the PLAN-AND-ACT approach to training and architecture differ from existing hierarchical planning methods like WebPilot or ReAct-based methods?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 767.05,
+  "response": {
+    "query": "How does the PLAN-AND-ACT approach to training and architecture differ from existing hierarchical planning methods like WebPilot or ReAct-based methods?",
+    "contexts": [
+      {
+        "text": "Among these approaches, ReAct [Yao et al., 2022] stands out which claims to improve LLM planning abilities through the use of reasoning traces interleaved with action execution given as plan guidance. While their original study includes multiple domains tasks such as question answering on HotPotQA and FEVER datasets [Yang et al., 2018, Thorne et al., 2018], in this paper we are particularly interested in planning tasks where ReAct claims superior performance.   In our initial experiments with ReAct for planning, we found that the system is overly dependent on the syntactic similarity of the example prompt and the query and is extremely brittle to minor perturbations to the input prompt. For example, when provided with an explicit set of examples of pick-and-place-object task and asked to plan for a pick-and-place-two-objects task, it should be trivial to generalize the solution of the examples to the queried task. Unfortunately, even such a minor variation to the original ReAct agent setup disrupts its performance.   Preprint. Under review.   ar X   iv :2   40 5.   13 96   6v 1   [ cs   .A I]   2 2   M ay   2 02   4Interact with a household to solve a task. Here are two examples. <EXAMPLE 1 of same task as QUERY> You are in the middle of a room ...",
+        "score": 0.5594821923416121,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 1
+      },
+      {
+        "text": "Second, as tasks grow longer and more complex, maintaining a coherent strategy becomes increasingly difficult - agents lose track of what they’ve accomplished and what remains to be done. Third, real-world environments are dynamic and unpredictable, requiring agents to constantly revise their plans. These chal- lenges are further amplified by the scarcity of high-quality training data that demonstrate effective planning strategies.   1   ar X   iv :2   50 3.   09 57   2v 3   [ cs   .C L   ] 2   2 A   pr 2   02 5PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks   User Query “Follow the top   contributor of this GitHub project”   ...   Plan 1   ## Step 1 Navigate to the “Contributors” section   ## Step 2 Identify the top contributor and follow them   Replan   Plan 2   ## Step 1 Follow “John Doe”   Executor   Action 1   # Click on ’Contributors’ link do(action=”Click\", element=\"13\")   Observation 1   HTML with the top contributor ”John Doe\"   Executor   Action 2   # Click on ‘John Doe’ do(action=”Click\", element=”2\")   Planner   Planner   Figure 2. PLAN-AND-ACT System Diagram.",
+        "score": 0.5517776305249572,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 1
+      },
+      {
+        "text": "PLAN-AND-ACT System Diagram. Given the initial user query, the PLANNER (Section 3.1) breaks it down into a high-level plan, which is given to the EXECUTOR (Section 3.2) which uses the plan to guide its actions. Once the action has been taken and the HTML changes, the PLANNER dynamically generates a new plan that incorporates the changes in the environment (Section 3.3).   Previous approaches to improve agent performance for long- range tasks such as web navigation [35, 54, 13, 60] and device control [5, 33] have shown promise. However, most rely on a single model to directly translate user requests into actions. This creates a difficult balancing act - the model must simultaneously reason about the high-level strategy while managing the low-level execution details [54]. Under this load, models often lose sight of their ultimate objec- tives and struggle to maintain consistent behavior [42]. Re- cent work has explored the use of Reinforcement Learning (RL) [44] to improve performance [2, 35], but these meth- ods can be unstable and highly sensitive to hyperparameters and reward design [36, 8].   To equip LLMs to effectively plan for long-horizon tasks more reliably, we introduce PLAN-AND-ACT, a framework that incorporates explicit planning into LLM-based agents.",
+        "score": 0.5445897440500108,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 2
+      },
+      {
+        "text": "In addition, our method uses a very simple 2-agent frame- work, which is significantly simpler compared to other prior work with planning. AgentOccam [54] uses a “Planning via Generation” technique where the planning is incorpo- rated into the action space and the model plans in a tree-like fashion. WebPilot [60] has a significantly more complex infrastructure with 6 different agents in total. AdaPlanner [43] has an In-Plan and Out-of-Plan Refiner to facilitate replanning when the plan is wrong and a skill-discovery module that is orthogonal to our method and can be used in conjunction. ADaPT [34] uses recursive decomposition to decomposes tasks when the executor fails, whereas our dual-agent architecture simply replans at each step. All of these methods use more excessive prompting to improve per- formance, while our method has a simple PLAN-AND-ACT structure at runtime.   Other work that have discussed generating training data for Web Agents such as DigiRL [2], WebRL [35], Au- toWebGLM [23], and NNetNav [28] provide more com- plex techniques for collecting diverse trajectories, which are complementary to PLAN-AND-ACT, as our pipeline (Section 4.1) is simple and can be interchanged. Further- more, they only produce trajectory data, but do not planning data (Section 4.2).",
+        "score": 0.5398348384718608,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 3
+      },
+      {
+        "text": "Our 8B model out performs all previous open source models and our 32B model out performs all prior work and sets a   9PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks   Technique Base Model Acc. (%)   NNetNav [28] Llama-3.1-8b 34.2 OpenWebVoyager [15] Idefics2-8b-inst. 27.4 WebVoyager [14] (text) GPT-4-Turbo 44.3 Wilbur [26] GPT-4-Turbo 52.6 WebVoyager [14] GPT-4-Turbo 57.1 PLAN-AND-ACT Llama-3.1-8b 58.08 Agent-E [1] GPT-4-Turbo 73.1 PLAN-AND-ACT QWQ-32B 81.36   Table 4. Comparison of techniques on the WebVoyager benchmark. PLAN-AND-ACT outperforms all open-source prior work and sets a new text-only SOTA on WebVoyager.   new SOTA for text-only WebVoyager.   6.",
+        "score": 0.5335632467209276,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 9
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:14Z",
+  "from_cache": false
+}

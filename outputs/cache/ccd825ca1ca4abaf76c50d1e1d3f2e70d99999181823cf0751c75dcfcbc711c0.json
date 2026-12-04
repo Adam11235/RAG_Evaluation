@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "Based on the limitations identified in the paper, why is a 'paper-to-code' correspondence considered a first-class research artefact for an autonomous system?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 815.43,
+  "response": {
+    "query": "Based on the limitations identified in the paper, why is a 'paper-to-code' correspondence considered a first-class research artefact for an autonomous system?",
+    "contexts": [
+      {
+        "text": "Several existing systems touch code per-task (AutoSOTA [4], AI-Scientist [1, 2], autoresearch), but none builds a corpus-level typed graph of this shape.   3.4 Open-source code is the missing ground truth   In CS and ML the open-source repository is increasingly the contract between author and reader. Several autonomous- research systems already work with code: AutoSOTA [4] optimises 105 already-published papers’ code-bases; Pa- per2Code [23] generates code from papers; AI-Scientist drives an external coding agent (Aider) to write training scripts. The broader reproducibility literature [22, 24] repeatedly finds that paper-level descriptions disagree with the code that produced the headline numbers. What is missing is not code access, but a typed corpus-level graph: in every system above, the paper↔code link is implicit and per-task. A cross-paper retrieval like “find me how this paper’s preprocessing is implemented in a sibling paper that did ship code” is not expressible. The paper↔code link therefore does double duty: (a) it lets the system audit the paper against the code, surfacing disagreements that the abstract hides; and (b) when a related paper does not ship code (common for adjacent subfields), the link to a sibling paper that does ship code becomes a strong source of experimental inspiration.",
+        "score": 0.4835815275330085,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 8
+      },
+      {
+        "text": "These examples illustrate how a paper agent can embody the research contribution, making it directly accessible through natural language interaction. The generated paper MCPs are modular units that can be connected to diverse user-facing agents, enabling broad adoption. By lowering the barriers between publication and practical application, Paper2Agent helps bridge the gap between how scientific discoveries are disseminated and how they are used in practice. More broadly, Paper2Agent advocates a conceptual shift in how scientific knowledge is represented and reused: papers become agent-native research objects rather than static documents.   Not every paper can be seamlessly turned into a robust agent. As we demonstrate in the adversarial benchmarks, the iterative execute– diagnose–repair loop of Paper2Agent can detect and correct many inherited bugs that manifest as execution failures. Nevertheless, in our large-scale evaluation, a substantial fraction of repositories still could not be successfully agentified, typically owing to incomplete codebases, missing documentation or unresolvable environment configurations. These challenges suggest that the ease with which a paper can be trans- formed into an agent may itself serve as a practical measure of repro- ducibility. Just as the scientific community has come to expect clear data and code availability, we envision a natural extension: expecting contributions to be structured in agent-native artefacts that facilitate their translation into agents. Well-documented and transparent papers will naturally lend themselves to this new standard. We emphasize that open-ended scientific reasoning, including hypothesis generation and mechanistic interpretation, remains human-in-the-loop.",
+        "score": 0.48084616370983185,
+        "source": "092 - Reimagining research papers as interactive and reliable AI agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "What none of them builds is a typed, queryable graph that links paper concepts to specific repository fragments and across-paper to similar repositories from neighbouring research lines. As a result the systems cannot answer corpus-level questions like “find me the preprocessing pattern this paper describes, but as it appears in a sibling paper that did ship code”, or “which repositories from related research lines implement an experimental scheme close to this newly-generated idea?”. Across CS, ML, robotics and increasingly biology, the GitHub repository is often the only complete specification of an experimental method — exact hyperparameters, preprocessing, hidden constants. The paper↔code correspondence carries information that is in neither the paper alone nor the code alone, and a corpus-level index of that correspondence serves two roles: (a) a verifier and analyser of a paper’s claims; (b) a reservoir of inspiration for related research whose experimental schemes are not openly released, including for novel ideas the system itself proposes. (L5) No retrievable cross-run accumulation. A human researcher’s productivity depends critically on the corpus of seeds, failed leads, half-finished hypotheses, replication notes, and code links accumulated across prior projects. Existing autonomous systems treat each run as an isolated session: the crawler re-fetches papers, the ideator re-generates seeds, the reviewer re-derives standards. Yet too much accumulated context overflows the model.",
+        "score": 0.4671370776991235,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 3
+      },
+      {
+        "text": "Looking forward, just as many journals now require data and code availability sections, we anticipate the emergence of an ‘agent avail- ability’ section that specifies whether and how the contribution has been embodied as an interactive agent. This would not only provide immediate utility to readers but also incentivize authors to present their work in a form conducive to agentification. Under this fram- ing, agent-native artefacts become part of what authors publish and maintain alongside their papers, on par with code repositories and example notebooks. Similar to these existing artefacts, paper agents require ongoing maintenance as upstream codebases and dependen- cies evolve; we view this as an inherent feature of publishing execut- able research rather than a reason to forgo agentification. Exposing research code as executable agents also introduces security, intellectual property and attribution challenges that warrant careful handling (Supplementary Note).   Finally, once scientific knowledge is encoded in active agents rather than static artefacts, the potential extends beyond individual use. Agents could interact with one another, linking methods to datasets or combining insights from different domains. Communities of such agents could form a dynamic layer of scientific intelligence, accel- erating connections across disciplines and enabling a new form of AI-driven collaboration. Paper2Agent thus points towards a future in which scientific communication is not only about describing results,   but also about creating interactive, collaborative entities that embody and extend the research.",
+        "score": 0.46301187930175053,
+        "source": "092 - Reimagining research papers as interactive and reliable AI agents.pdf",
+        "page": 8
+      },
+      {
+        "text": "In the systems above, a paper is parsed for the current call and then forgotten — its detailed content, figure structure, and table values are not added to a long-lived index. PaperOrchestra [3], in contrast, never reads paper bodies at all; its literature agent uses the Semantic Scholar API which exposes only title and abstract for the discovery step. In both regimes the system has nowhere to compensate when full text is unavailable for a given paper, because nothing was kept from previous reads. The right model is the researcher with deep prior accumulation, who understands a new paper from its abstract because the abstract resolves against their accumulated context. (L4) Code access exists, but the paper↔code link is per-task, not corpus-level. Several systems do touch experimental code: AutoSOTA [4] explicitly optimises 105 already-published papers’ code-bases through an Idea-Library hypothesis tracker; AI-Scientist [1, 2] writes training scripts through Aider; Karpathy’s autoresearch mutates a single train.py under a coding-agent budget. What none of them builds is a typed, queryable graph that links paper concepts to specific repository fragments and across-paper to similar repositories from neighbouring research lines.",
+        "score": 0.45521911204302107,
+        "source": "109 - PARNESS A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cro.pdf",
+        "page": 3
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:36Z",
+  "from_cache": false
+}

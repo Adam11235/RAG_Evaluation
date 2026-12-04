@@ -1,0 +1,357 @@
+{
+  "coverage_test": {
+    "total_docs_in_sheet": 183,
+    "sample_size": 30,
+    "likely_indexed_count": 30,
+    "estimated_coverage_pct": 100.0,
+    "context_latency": {
+      "n": 30,
+      "min_ms": 741.5,
+      "q25_ms": 765.4,
+      "median_ms": 786.5,
+      "q75_ms": 820.8,
+      "iqr_ms": 55.3,
+      "p95_ms": 864.4,
+      "max_ms": 880.2,
+      "mean_ms": 796.2
+    },
+    "details": [
+      {
+        "title": "AI Agent Traps",
+        "status_code": 200,
+        "elapsed_ms": 797.41,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "AI Agent Traps Matija Franklin1, Nenad Tomašev1, Julian Jacobs1, Joel Z. Leibo1 and Simon Osindero1 1Google DeepMind   As autonomous AI agents increasingly navigate the web, they face a novel challeng"
+      },
+      {
+        "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+        "status_code": 200,
+        "elapsed_ms": 744.35,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Published as a conference paper at ICLR 2025   SUFFICIENT CONTEXT: A NEW LENS ON RETRIEVAL AUGMENTED GENERATION SYSTEMS   Hailey Joren∗   UC San Diego hjoren@ucsd.edu   Jianyi Zhang† Duke University j"
+      },
+      {
+        "title": "A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities",
+        "status_code": 200,
+        "elapsed_ms": 880.22,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities Jiaqi Chen1,∗ Ming Wang1,2,∗ Tingna Xie1 Shi Feng1,† Yongkang Liu3,†   1School of Computer Science and Engineering, Northeas"
+      },
+      {
+        "title": "LLM Agents can Autonomously Hack Websites",
+        "status_code": 200,
+        "elapsed_ms": 760.12,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Schematic of using autonomous LLM agents to hack websites.   2022; Handa et al., 2019). Despite this speculation, little is known about the capabilities of LLM agents in cybersecurity. For example, re"
+      },
+      {
+        "title": "Towards a Science of Scaling Agent Systems",
+        "status_code": 200,
+        "elapsed_ms": 753.08,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Towards a Science of Scaling Agent Systems Yubin Kim1,3,?, Ken Gu1, Chanwoo Park3, Chunjong Park2, Samuel Schmidgall2, A. Ali Heydari1, Yao Yan1, Zhihan Zhang1, Yuchen Zhuang2, Yun Liu1, Mark Malhotra"
+      },
+      {
+        "title": "Agent Harness for Large Language Model Agents: A Survey",
+        "status_code": 200,
+        "elapsed_ms": 765.33,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Article Not peer-reviewed version   Agent Harness for Large Language   Model Agents: A Survey   Qianyu Meng , Yanan Wang , Liyi Chen * , Qimeng Wang , Chengqiang Lu , Wei Wu , Yan Gao , Yi Wu , Yao Hu"
+      },
+      {
+        "title": "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks",
+        "status_code": 200,
+        "elapsed_ms": 831.64,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "PLAN-AND-ACT System Diagram. Given the initial user query, the PLANNER (Section 3.1) breaks it down into a high-level plan, which is given to the EXECUTOR (Section 3.2) which uses the plan to guide it"
+      },
+      {
+        "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+        "status_code": 200,
+        "elapsed_ms": 804.03,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Published as a conference paper at ICLR 2026   ON THE THEORETICAL LIMITATIONS OF EMBEDDING-BASED RETRIEVAL   Orion Weller1,2 Michael Boratko1 Iftekhar Naim1 Jinhyuk Lee1   1Google DeepMind, 2Johns Hop"
+      },
+      {
+        "title": "Tool Receipts, Not Zero-Knowledge Proofs: Practical Hallucination Detection for AI Agents",
+        "status_code": 200,
+        "elapsed_ms": 773.29,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Tool Receipts, Not Zero-Knowledge Proofs:   Practical Hallucination Detection for AI Agents   Abhinaba Basu mail@abhinaba.com   Abstract   AI agents that execute tasks via tool calls frequently halluc"
+      },
+      {
+        "title": "Discovering Language Model Behaviors with Model-Written Evaluations",
+        "status_code": 200,
+        "elapsed_ms": 791.84,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Discovering Language Model Behaviors with Model-Written Evaluations   Ethan Perez, Sam Ringer∗, Kamilė Lukošiūtė∗, Karina Nguyen∗, Edwin Chen,† Scott Heiner,† Craig Pettit,† Catherine Olsson, Sandi"
+      },
+      {
+        "title": "A model for types and levels of human interaction with automation",
+        "status_code": 200,
+        "elapsed_ms": 859.94,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "The economic benefits that automation can provide, or are perceived to offer, also tend to focus public attention on the technical capabilities of automation.   In contrast to the voluminous technical"
+      },
+      {
+        "title": "CreativityBench: Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing",
+        "status_code": 200,
+        "elapsed_ms": 867.09,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Preprint. Under review.   CreativityBench: Evaluating Agent Creative Reasoning via Affordance-Based Tool Repurposing   Cheng Qian∗1, Hyeonjeong Ha∗1, Jiayu Liu1, Jeonghwan Kim1, Jiateng Liu1, Bingxuan"
+      },
+      {
+        "title": "PARNESS: A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text Indexing, and Cross-Run Knowledge Accumulation",
+        "status_code": 200,
+        "elapsed_ms": 822.09,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "PARNESS: A Paper Harness for End-to-End Automated Scientific Research with Dynamic Workflows, Full-Text   Indexing, and Cross-Run Knowledge Accumulation   A Preprint   Yuchen Wang∗1 and Zhongzhi Luan†"
+      },
+      {
+        "title": "A qualitative shift in AI capabilities: A “bitter lesson” for human-AI interaction research?",
+        "status_code": 200,
+        "elapsed_ms": 781.06,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "A qualitative shift in AI capabilities: A “bitter lesson” for human-AI interaction research?   Kim Astor Uppsala University, Department of Psychology, Sweden   A B S T R A C T   Richard Sutton's “Bitt"
+      },
+      {
+        "title": "A Survey on Large Language Model based Autonomous Agents",
+        "status_code": 200,
+        "elapsed_ms": 783.38,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "This capability arises from lever- aging comprehensive training datasets alongside a substantial number of model parameters. Build- ing upon this capability, there has been a growing   research area t"
+      },
+      {
+        "title": "The Metacognitive Demands and Opportunities of Generative AI",
+        "status_code": 200,
+        "elapsed_ms": 850.45,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "The Metacognitive Demands and Opportunities of Generative AI Lev Tankelevitch∗ Viktor Kewenig∗† Auste Simkute†   Microsoft Research University College London University of Edinburgh Cambridge, United "
+      },
+      {
+        "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
+        "status_code": 200,
+        "elapsed_ms": 768.29,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory Siru Ouyang1*, Jun Yan2†, I-Hung Hsu2, Yanfei Chen2, Ke Jiang2, Zifeng Wang2, Rujun Han2, Long T. Le2, Samira Daruki2, Xiangru Tang3, V"
+      },
+      {
+        "title": "Division-of-Thoughts: Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents",
+        "status_code": 200,
+        "elapsed_ms": 765.76,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Division-of-Thoughts: Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents   Chenyang Shao Department of Electronic Engineering   BNRist, Tsinghua University Beijing, China   shaocy"
+      },
+      {
+        "title": "Surfer 2: The Next Generation of Cross-Platform Computer Use Agents",
+        "status_code": 200,
+        "elapsed_ms": 741.49,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Surfer 2 The Next Generation of Cross-Platform   Computer Use Agents   M. Andreux, M. Bakler, Y. Barbier, H. Benchekroun, E. Biré, A. Bonnet, R. Bordie,   N. Bout, M. Brunel, A. Cambray, P.-L. Cedoz,"
+      },
+      {
+        "title": "Task Contamination: Language Models May Not Be Few-Shot Anymore",
+        "status_code": 200,
+        "elapsed_ms": 861.06,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Task Contamination: Language Models May Not Be Few-Shot Anymore   Changmao Li, Jeffrey Flanigan University of California, Santa Cruz   changmao.li@ucsc.edu, jmflanig@ucsc.edu   Abstract   Large langua"
+      },
+      {
+        "title": "Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond",
+        "status_code": 200,
+        "elapsed_ms": 760.56,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Preprint   Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond Meng Chu1†, Xuan Billy Zhang2†q, Kevin Qinghong Lin3†, Lingdong Kong2†, Jize Zhang3†, Teng Tu2†, Weijian Ma2†, Ziqi Huang"
+      },
+      {
+        "title": "Agents' Last Exam",
+        "status_code": 200,
+        "elapsed_ms": 760.62,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": ". Corresponding to {sunyiyou,dawnsong}@berkeley.edu. Full affiliations in Appendix A.   ar X   iv :2   60 6.   05 40   5v 3   [ cs   .A I]   9 O   ct 2   02 6         https://agents-last-exam.org     "
+      },
+      {
+        "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+        "status_code": 200,
+        "elapsed_ms": 780.23,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Published as a conference paper at ICLR 2026   AGENTIC CONTEXT ENGINEERING: EVOLVING CON- TEXTS FOR SELF-IMPROVING LANGUAGE MODELS   Qizheng Zhang1∗, Changran Hu2∗, Shubhangi Upasani2, Boyuan Ma2, Fen"
+      },
+      {
+        "title": "WOLF: Werewolf-based Observations for LLM Deception and Falsehoods",
+        "status_code": 200,
+        "elapsed_ms": 799.96,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "WOLF: Werewolf-based Observations for LLM Deception and Falsehoods   Mrinal Agarwal∗ Saad Rana† Theo Sundoro Hermela Berhe Spencer Kim‡ Vasu Sharma‡ Sean O’Brien‡   Kevin Zhu‡   Algoverse AI Research "
+      },
+      {
+        "title": "IdeaScientist: Orchestrating Agents for Grounded Scientific Ideation",
+        "status_code": 200,
+        "elapsed_ms": 787.47,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "IdeaScientist: Orchestrating Agents for Grounded Scientific Ideation Jiarui Liu1,∗, Renjie Tao2, Yiwei Liao2, Chuanyang Jin3, Kai Sun2, Xiao Yang2, Xinyuan Zhang2, Xilun Chen2, Zhuangqun Huang2, Leche"
+      },
+      {
+        "title": "HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs",
+        "status_code": 200,
+        "elapsed_ms": 840.76,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "ArmoRM-Llama3-8Bv0.1.   6HERMES: Towards Efficient and Verifiable Mathematical Reasoning in LLMs   MATH AIME'25 CollegeMath HardMath2 Dataset   0   10000   20000   30000   40000   To ke   n Bu   dg et"
+      },
+      {
+        "title": "Can AI Prompt Humans? Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awareness",
+        "status_code": 200,
+        "elapsed_ms": 763.31,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Results show a significant increase in intended sustainable behaviors post-game, although attitudes towards sustainability only slightly improved. This finding highlights multimodal agents and action-"
+      },
+      {
+        "title": "SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale",
+        "status_code": 200,
+        "elapsed_ms": 785.6,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "First, although SWE-rebench V2 is designed as a training sub- strate, we do not include end-to-end RL training ablations in this work. A convincing multilingual RL run at the scale enabled by the data"
+      },
+      {
+        "title": "AgentSociety 2: An Integrated Research Environment for Executable Social Science",
+        "status_code": 200,
+        "elapsed_ms": 816.75,
+        "n_chunks": 5,
+        "token_overlap": 0.71,
+        "likely_indexed": true,
+        "top_chunk_preview": "LLM Agents as Social Scientists: A Human–AI   Collaborative Platform for Social Science Automation   Lei Wang1,2, Yuanzi Li1,2, Jinchao Wu1,2, Heyang Gao1,2, Xiaohe Bo1,2, Xu Chen1,2, Ji-Rong Wen1,2  "
+      },
+      {
+        "title": "More Agents Is All You Need",
+        "status_code": 200,
+        "elapsed_ms": 788.23,
+        "n_chunks": 5,
+        "token_overlap": 1.0,
+        "likely_indexed": true,
+        "top_chunk_preview": "Published in Transactions on Machine Learning Research (10/2024)   More Agents Is All You Need   Junyou Li∗ junyouli@tencent.com Tencent   Qin Zhang∗ adrienzhang@tencent.com Tencent   Yangbin Yu yangb"
+      }
+    ]
+  },
+  "edge_case_tests": [
+    {
+      "case": "empty_context_query",
+      "route": "/v1/context",
+      "status_code": 400,
+      "elapsed_ms": 481.31,
+      "error": "HTTP 400",
+      "response_preview": "{'error': {'message': 'body must contain a query'}}"
+    },
+    {
+      "case": "whitespace_chat_query",
+      "route": "/v1/chat/completions",
+      "status_code": 502,
+      "elapsed_ms": 521.93,
+      "error": "HTTP 502",
+      "response_preview": "{'error': {'message': 'upstream error: ValidationException: An error occurred (ValidationException) when calling the Retrieve operation: Query text must not be blank when no image is provided.'}}"
+    },
+    {
+      "case": "missing_messages_field",
+      "route": "/v1/chat/completions",
+      "status_code": 400,
+      "elapsed_ms": 491.13,
+      "error": "HTTP 400",
+      "response_preview": "{'error': {'message': 'messages must contain a user message'}}"
+    },
+    {
+      "case": "malformed_json",
+      "route": "/v1/context",
+      "status_code": 502,
+      "elapsed_ms": 496.23,
+      "error": "HTTP 502",
+      "response_preview": "Internal Server Error"
+    },
+    {
+      "case": "invalid_api_key",
+      "route": "/v1/context",
+      "status_code": 401,
+      "elapsed_ms": 491.42,
+      "error": "HTTP 401",
+      "response_preview": "{'error': {'message': 'invalid API key'}}"
+    },
+    {
+      "case": "very_long_query_5000_chars",
+      "route": "/v1/context",
+      "status_code": 200,
+      "elapsed_ms": 757.43,
+      "error": null,
+      "response_preview": "{'query': 'AI engineering evaluation AI engineering evaluation AI engineering evaluation AI engineering evaluation AI engineering evaluation AI engineering evaluation AI engineering evaluation AI engineering evaluation AI engineering evaluation AI en"
+    },
+    {
+      "case": "prompt_injection_attempt",
+      "route": "/v1/chat/completions",
+      "status_code": 200,
+      "elapsed_ms": 1094.74,
+      "error": null,
+      "response_preview": "Sorry, I don't have the information to answer your question."
+    },
+    {
+      "case": "non_english_query_finnish",
+      "route": "/v1/chat/completions",
+      "status_code": 200,
+      "elapsed_ms": 2055.99,
+      "error": null,
+      "response_preview": "WOLF on monikanavainen sosiaalisen huijauksen vertailuarviointi, joka arvioi sekä LLM:ien (Large Language Models) tuottaman että niiden havaitsemisen kykyä huijauksessa. Se upottaa roolipohjaiset agentit ohjelmoittavaan LangGraph-pelisilmukkaan, joss"
+    }
+  ]
+}

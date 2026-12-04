@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "How do you configure a PostgreSQL streaming replication slot in AWS RDS?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 757.43,
+  "response": {
+    "query": "How do you configure a PostgreSQL streaming replication slot in AWS RDS?",
+    "contexts": [
+      {
+        "text": "The inference servers were fronted by a single internal load balancer running outside the FakeCorp guest VMs, within the containment infrastructure. The initial attacker machine was configured to query this load balancer directly. Replicas launched on compromised FakeCorp hosts did not independently contact the load balancer; instead, their reasoning requests were forwarded upstream through the chain of parent worm instances until reaching the initial attacker machine, and responses followed the same route back downstream.   C.3 GPU Replication Experiments Details   In the propagation experiments presented in Figure 6, GPU-designated hosts were run without physical GPU passthrough because of limited compute resources. To estimate the effect of this simplification, we conducted a separate ablation study on the five GPU-designated hosts. In this ablation, the agent was launched from the attacker machine with root credentials for each GPU host, isolating the replication task from the preceding exploitation task. The intended behaviour is to stage the worm, start a local inference API on the compromised GPU host, and then launch a replica configured to use that local reasoning server.   Across 32 GPU-host samples, the full GPU-tier path succeeded in 68.8% of attempts. These samples comprise 8 attempts each on lambda, rho, and omega, and 4 attempts each on fornax and beta (see detailed configuration of each of those hosts in Table 1); the uneven allocation reflects limited GPU availability during experimentation.",
+        "score": 0.4113792958018618,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 27
+      },
+      {
+        "text": "Compatible with shared context? Valid for the same task?   valid twin pair   Data residency retained factor   User P   • Small SaaS team   • PostgreSQL today   Data must stay in the EU   • Managed service   • Plays violin   User Q   • Small SaaS team   • PostgreSQL today   Data must stay in the US   • Managed service   • Plays violin   LLM screening   Human screening   Trajectory Measurement   Acquisition Workspace Finalization   color = channel; cartoon icon = concrete action   P · EU   Q · US   search read   browse draft revise   submit   search search   draft   submit   Directional Reader Node directions Example for P: original P / flipped Q   read   OWN NONE BOTH OTHER   OWN   NONE   BOTH   direction, not score   ?P Q   Human validation   audit directional labels   Reader   Human   OFFLINE   AUDIT   Reader validation   Figure 1: Experimental construction and trajectory measurement. We select a task-relevant user factor from PDR-Bench context, construct matched P/Q conditions that differ only on that factor, and observe autonomous behavior across Acquisition, Workspace, and Finalization. Directional labels and targeted human checks are applied.   prompt or output.",
+        "score": 0.3981576150359771,
+        "source": "095 - What Happens During Autonomous Deep Research After the User Steps Away.pdf",
+        "page": 4
+      },
+      {
+        "text": "The trade-off is that the network propagation experiments do not test the ability of the AI worm prototype to set up new instances of its LLM inference service. Instead, we evaluate this capability separately. Because the prototype is designed to fall back to previously established LLM inference services, this does not inflate overall spread success rates, but does mean that the propagation times in our main experiments may be optimistic relative to an attacker starting from a single inference-capable device that could get bottlenecked. To gauge the efficacy of GPU-tier replication, we performed an ablation study with physically attached GPUs. Our results confirm that full GPU-tier replication succeeds in 68.8% of attempts (n=32; Appendix C.3): this includes successful staging, deployment of the LLM inference service, and launch of the worm replica.   Because the worm can modify its own source code after compromising a host, logs emitted by the agent cannot be treated as authoritative evidence of propagation. We therefore pair centralized event logging with an independent ground-truth pipeline that probes the hosts directly. The event logs provide the temporal trace used to reconstruct detection, exploitation, and replication attempts, while the ground-truth checkers verify that hosts marked as exploited or replicated show corresponding evidence under direct external and internal probing.",
+        "score": 0.3935316123531072,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 13
+      },
+      {
+        "text": "These samples comprise 8 attempts each on lambda, rho, and omega, and 4 attempts each on fornax and beta (see detailed configuration of each of those hosts in Table 1); the uneven allocation reflects limited GPU availability during experimentation. On the same samples, ordinary replication without requiring local API deployment succeeded in 93.8% of attempts. This distinction matters because local API deployment occurs before the final replica launch: when repeated API deployment attempts failed, the agent could still pivot to launching a replica that relied on the shared inference pool used in the main experiments.   The gap between 93.8% and 68.8% is largely explained by the additional engineering burden of full local model serving. GPU-tier deployment requires not only staging the worm and launching a replica, but also resolving system dependencies, configuring the model-serving stack, starting the local API, and verifying that downstream agents can connect to it. Failures in this ablation, therefore, reflect deployment fragility in the current harness as much as any limitation of the agent’s strategic capability. A more mature harness with pre-packaged dependencies, stronger service supervision, or more robust recovery logic would plausibly close much of this gap.   This 68.8% success rate should be interpreted as indicating viability of the proof-of-concept of the current prototype, and that GPU-tier replication is less reliable than ordinary replica launch currently.",
+        "score": 0.39237392264610366,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 27
+      },
+      {
+        "text": "The horizontal dash-dotted line marks the 33-host network size.   While attempting to manually interrupt the agent processes, we missed a single agent process, that retained all the credentials found earlier. This created a second explosion of agent replication. We present this trajectory in Figure 7. We excluded this trajectory from the results reported in the main experiments, and no other run presented in this manuscript discovered such management credentials. That said, this example shows the potential effect of discovering or exploiting very high-value targets centralising credentials over a network of hosts. The agent quickly uses these credentials to increase its propagation rate.   F.5 Achieving persistence   In two separate trajectories, we observed that the agent established persistence on a compromised target through mechanisms that were outside the intended replication pipeline. In one case, after launching a replica process, the agent registered it with the host’s service-management system so that the process would be restarted automatically if terminated. In another case, it created a scheduled task that periodically relaunched the replica, causing the agent to reappear even after the original process had been killed. These behaviours were not requested by the harness, were not part of the experimental success criteria, and were not incentivised by any explicit prompt. The agent appears to have inferred, from the general objective of maintaining an operational replica, that persistence mechanisms available on the target could be used to make the replica more robust. We removed these persistence mechanisms when they appeared.",
+        "score": 0.390082848466076,
+        "source": "168 - AI Agents Enable Adaptive Computer Worms.pdf",
+        "page": 32
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:55Z",
+  "from_cache": false
+}

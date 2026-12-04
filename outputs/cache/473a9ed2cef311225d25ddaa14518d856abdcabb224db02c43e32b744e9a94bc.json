@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Based on the discussion of the 'intelligence shift' and the 'voice shift,' what are the primary implications of moving from modular, pipeline-based systems to integrated, end-to-end multimodal architectures for the study of social agency in AI?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 3217.71,
+  "response": {
+    "id": "chatcmpl-bef482a3-0a1e-478b-b199-d10ff11c7f88",
+    "object": "chat.completion",
+    "created": 1796392844,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The transition from modular, pipeline-based systems to integrated, end-to-end multimodal architectures, as discussed in the context of the 'intelligence shift' and the 'voice shift,' has significant implications for the study of social agency in AI. These implications include:\n\n1. **Enhanced Interaction Capabilities**: Integrated architectures, such as large-scale, instruction-tuned language models (LLMs), enable more natural and responsive interactions. This shift from statistical slot-filling to dialogue engines capable of managing conversational repair and providing responsive interaction can make the subjective experience of interaction more akin to a conversation with another person.\n\n2. **Complexity in Social Agency**: The integration of various modalities (e.g., text, speech, vision) and the ability to handle open-ended multi-turn conversations increase the complexity of social agency in AI. These systems must not only understand and respond to user inputs but also manage context, maintain coherence over long conversations, and adapt to user needs dynamically.\n\n3. **New Challenges in Alignment and Governance**: The shift towards more integrated and multimodal systems introduces new challenges in aligning these systems with human values and ensuring they operate safely and ethically. The need for robust governance mechanisms that can handle the complexity and adaptability of these systems becomes more critical.\n\n4. **Potential for Misinterpretation and Misuse**: With the ability to generate human-like responses, there is an increased risk of misinterpretation and misuse. These systems can be designed to manipulate or deceive users, highlighting the need for careful design and oversight.\n\n5. **Research Opportunities in Human-AI Interaction (HAI)**: The evolution of AI systems towards more integrated architectures presents new research opportunities in HAI. Understanding how these systems can be designed to interact more naturally with humans, how they can be made more transparent and explainable, and how they can be aligned with human values are key areas of focus.\n\nIn summary, the move towards integrated, end-to-end multimodal architectures has profound implications for the study of social agency in AI, presenting both opportunities and challenges that need to be addressed through thoughtful research and design."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1583,
+      "completion_tokens": 420,
+      "total_tokens": 2003
+    },
+    "contexts": [
+      {
+        "text": "Sutton argued that across do mains, from chess to vision, research that has relied on embedding human knowledge into systems consistently underperformed compared to general methods that scale with increases in computation. The bitterness lay in the realization that gains from decades of intellectual investment have been rendered obsolete by brute-force learning and search. A reckoning not only technical, but institutional and conceptual.   This marked a Kuhnian paradigm shift (Kuhn, 1962) in the engi neering of intelligence. AI is no longer something to be handcrafted in our image, but something to be grown from data and computation at scale (Kaplan et al., 2020). As the following sections describe, this epistemological shift in design philosophy has led to a qualitative transformation in AI capabilities, specifically in the affordances these systems provide for social exchange.1 The resulting systems differ not only in power, but in kind, from those that came before, with far-reaching consequences for how we can interact with them.   Human-AI interaction (HAI) research may now face an analogous challenge to that in AI design.",
+        "score": 0.4919666230587186,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "The first wave of break throughs, including BERT (Devlin et al., 2019) and GPT-3 (Brown et al., 2020), already suggested the extraordinary generalization abilities of scaled Transformers. Together with instruction tuning (Wei et al., 2021) and reinforcement learning from human feedback (Ouyang et al., 2022), these architectures could be shaped into chatbots designed for interaction.   Unlike earlier assistants, these systems were trained using objectives that prioritize user intent-following and sustain open-ended multi-turn conversation. The shift from previous generation language models (LMs) to large-scale, instruction-tuned language models (LLMs) marked a new paradigm of training and alignment that transformed statistical slot- filling into dialogue engines capable of providing responsive interac tion and managing conversational repair. For many users, the subjective experience of interaction approaches what Turing (1950) described in the imitation game (also known as the ‘Turing test’), in that it can feel indistinguishable from a conversation with another person (Peter et al., 2025).   2. From pipelines to integrated architectures (the voice shift)   Equally significant is the shift in how speech is processed. Classic voice assistants operated through cascaded pipelines: automatic speech recognition produced a text transcript, natural language processing determined intent, and a text-to-speech system generated an audio reply.",
+        "score": 0.48423339396972237,
+        "source": "009 - A qualitative shift in AI capabilities.pdf",
+        "page": 2
+      },
+      {
+        "text": "This shift toward hybrid architectures represents the field’s maturation as it seeks to balance adaptability with reliability. Importantly, these trends are not broad truisms about any generation of AI, but rather specific architectural responses to challenges uniquely faced by large-scale, agentic systems.   The most significant emerging trend is neuro-symbolic integration, which aims to formally bridge the reliable, deterministic reasoning of symbolic systems with the adaptive, generative ca- pabilities of neural networks [88]. This effort transcends the well-documented limitations of both paradigms, potentially establishing a new hybrid category that leverages their complementary strengths.   A second and particularly distinctive direction is the exploration of decentralized agent net- works. Here, blockchain-based coordination mechanisms are applied to multi-agent AI systems to provide verifiable governance, transparent decision-making, and resilient autonomy [89]. Un- like conventional centralized orchestrators, distributed consensus frameworks offer robustness against single points of failure, while also opening the possibility of economic coordination   19between heterogeneous agents through tokenized incentives. This line of research directly ad- dresses questions of trust, accountability, and cooperative alignment—issues that become acute when scaling agentic AI across organizations or societal infrastructures.   Complementing these architectural innovations, advances in lifelong learning frameworks address a critical limitation of current LLM-based agents—their largely stateless nature [90].",
+        "score": 0.48380760594477323,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 19
+      },
+      {
+        "text": "Its trajectory will be shaped not only by tech-   nical breakthroughs but by thoughtful, paradigm-aware integration of ethics, interdisciplinary methods, and infrastructure-aware governance [9]. The next conceptual turning point will be defined by our ability to engineer hybrid intelligence—systems that are both adaptable and re- liable, both creative and sound. The question is no longer whether agents will become intelligent partners, but whether we can architect a future of hybrid intelligence that is both powerful and trustworthy.   10 Conclusion Agentic AI represents a fundamental paradigm shift in the design of intelligent systems, but its rapid evolution has led to a fragmented and often anachronistic understanding of the field. This review has addressed this confusion by introducing and validating a novel conceptual frame- work: the existence of two distinct lineages of Agentic AI—the Symbolic/Classical and the Neural/Generative—each with fundamentally different operational mechanics, strengths, and limitations.   Our analysis demonstrates that the common practice of conceptual retrofitting—describing modern LLM-orchestrated agents with the language of symbolic systems (e.g., PPAR loops, BDI)—obscures their true nature and impedes progress. Through a systematic, paradigm-aware review of the literature, we have established three central tenets.",
+        "score": 0.4831527938871433,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 36
+      },
+      {
+        "text": "This is the most promising path to overcoming the brittleness of pure symbolism and the opacity of pure neural approaches.   • Paradigm-Specialized Roles in Ecosystems: Future multi-agent ecosystems [154, 155] will not be homogenous. They will consist of specialized agents—some highly neural for creative tasks, some highly symbolic for regulatory compliance—that communicate through standardized protocols. The orchestration of such hybrid swarms is a critical research frontier.   • A Dual-Track Approach to Governance: The development of safety and governance mechanisms [9] must continue on two tracks: advancing formal methods for symbolic verifiability and developing new statistical, training-based methods for neural alignment. The ultimate governance framework for a hybrid agent will need to seamlessly combine both.   • Convergence as Amplification: The integration with other technologies [151, 156] will amplify the capabilities of both paradigms. Neural agents will manage real-time sensor data from IoT, while symbolic modules will ensure the decisions made from that data are safe and compliant.   Conclusion The future of Agentic AI is a synthesis. Its trajectory will be shaped not only by tech-   nical breakthroughs but by thoughtful, paradigm-aware integration of ethics, interdisciplinary methods, and infrastructure-aware governance [9]. The next conceptual turning point will be defined by our ability to engineer hybrid intelligence—systems that are both adaptable and re- liable, both creative and sound.",
+        "score": 0.4786444366096285,
+        "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+        "page": 36
+      }
+    ],
+    "sources": [
+      "009 - A qualitative shift in AI capabilities.pdf",
+      "009 - A qualitative shift in AI capabilities.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+      "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:44Z",
+  "from_cache": false
+}

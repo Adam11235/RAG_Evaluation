@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Based on the Agent Harness for Large Language Model Agents survey, discuss the 'harness-as-infrastructure' problem and how it challenges the traditional assumption regarding LLM agent capability."
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 2182.56,
+  "response": {
+    "id": "chatcmpl-602b026c-7c38-4829-9a3f-c530b7220cb5",
+    "object": "chat.completion",
+    "created": 1796392812,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The 'harness-as-infrastructure' problem, as discussed in the Agent Harness for Large Language Model Agents survey, challenges the traditional assumption regarding LLM agent capability by highlighting that the effectiveness and safety of LLM agents are not solely determined by the model's inherent capabilities but are significantly influenced by the infrastructure that governs their execution. This infrastructure, or 'harness,' is responsible for organizing context, tools, state, permissions, constraints, and recovery, which mediates between model outputs and external actions. The survey argues that the harness represents a genuinely new architectural layer, not a simple extension of prior art, and that its design and implementation can significantly affect the completion, cost, safety, robustness, and auditability of LLM agents. This challenges the traditional assumption that LLM agent capability is primarily a function of the model itself, by emphasizing the critical role of the harness in shaping how model capability is exposed, constrained, and realized. The survey identifies several technical challenges and research gaps in the design and implementation of these harnesses, suggesting that the field's modular treatment of agent subsystems has left unaddressed gaps that are only visible when the harness is treated as a unified object of study."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1637,
+      "completion_tokens": 242,
+      "total_tokens": 1879
+    },
+    "contexts": [
+      {
+        "text": "This survey makes five contributions: (1) A formal definition of agent harness with labeled-transition-system semantics distinguishing safety and liveness properties of the execution loop. (2) A historical account tracing the harness concept from software test harnesses through reinforcement learning environments to modern LLM agent infrastructure, showing convergence toward a common architectural pattern. (3) An empirically-grounded taxonomy of 22 representative systems validated against a six-component completeness matrix (Execution environment, Tool integration, Context management, Scope negotiation, Loop management, Verification). (4) A systematic analysis of nine cross-cutting technical challenges—from sandboxing and evaluation to protocol standardization and compute economics—including an empirical protocol comparison (MCP vs. A2A) and analysis of ultra-long-context model implications. (5) Identification of emerging research directions where harness- layer infrastructure remains underdeveloped relative to component capabilities. The evidence base is grounded in three peer-reviewed empirical studies (HAL on harness-level reliability, SWE-bench on evaluation infrastructure, and AgencyBench on cross-component coupling), supplemented by practitioner reports from large-scale deployments (OpenAI, Stripe, METR) that corroborate the binding constraint thesis. We scope our analysis to end-to-end agentic systems (excluding single-step language model use) and restrict our taxonomy to systems with public documentation, acknowledging that proprietary harness designs remain largely unstudied.   Keywords: agent harness; large language model   1. Introduction 1.1.",
+        "score": 0.6729179000194128,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "This survey makes five contributions: (1) A formal definition of agent harness with labeled-transition-system semantics distinguishing safety and liveness properties of the execution loop. (2) A historical account tracing the harness concept from software test harnesses through reinforcement learning environments to modern LLM agent infrastructure, showing convergence toward a common architectural pattern. (3) An empirically-grounded taxonomy of 22 representative systems validated against a six-component completeness matrix (Execution environment, Tool integration, Context management, Scope negotiation, Loop management, Verification). (4) A systematic analysis of nine cross-cutting technical challenges—from sandboxing and evaluation to protocol standardization and compute economics—including an empirical protocol comparison (MCP vs. A2A) and analysis of ultra-long-context model implications. (5) Identification of emerging research directions where harness- layer infrastructure remains underdeveloped relative to component capabilities. The evidence base is grounded in three peer-reviewed empirical studies (HAL on harness-level reliability, SWE-bench on evaluation infrastructure, and AgencyBench on cross-component coupling), supplemented by practitioner reports from large-scale deployments (OpenAI, Stripe, METR) that corroborate the binding constraint thesis. We scope our analysis to end-to-end agentic systems (excluding single-step language model use) and restrict our taxonomy to systems with public documentation, acknowledging that proprietary harness designs remain largely unstudied.   Keywords: agent harness; large language model   1. Introduction 1.1.",
+        "score": 0.6729179000194128,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 2
+      },
+      {
+        "text": "Scope and Contributions   We focus specifically on the infrastructure layer that wraps a language model to manage long- running, multi-step task execution. We are not surveying agent frameworks as development tools, nor agent platforms as product categories, nor model capabilities per se—though all three inform our analysis. Our subject is the runtime operational environment: what governs how an agent actually runs.   This survey makes five contributions:   1. A formal definition of agent harness with necessary and sufficient conditions, tested against edge cases that reveal the concept’s boundaries (Section 2).   2. A historical account tracing the concept’s emergence from three distinct technological lineages— software testing, reinforcement learning, and early LLM frameworks—and arguing that the harness represents a genuinely new architectural layer, not a simple extension of prior art (Section 3).   3. An empirically-grounded taxonomy of 22 representative systems, organized through a harness completeness matrix that maps each system to six core functional components (Section 4).   4. A systematic survey of six open technical challenges, analyzed for their root causes, their cross-component interdependencies, and their comparison across existing approaches (Section 5).   5. Identification of research gaps that the field’s modular treatment of agent subsystems has left unaddressed—gaps that are only visible when the harness is treated as a unified object of study (Sections 6–7).",
+        "score": 0.6352924034138508,
+        "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "Scope and Contributions   We focus specifically on the infrastructure layer that wraps a language model to manage long- running, multi-step task execution. We are not surveying agent frameworks as development tools, nor agent platforms as product categories, nor model capabilities per se—though all three inform our analysis. Our subject is the runtime operational environment: what governs how an agent actually runs.   This survey makes five contributions:   1. A formal definition of agent harness with necessary and sufficient conditions, tested against edge cases that reveal the concept’s boundaries (Section 2).   2. A historical account tracing the concept’s emergence from three distinct technological lineages— software testing, reinforcement learning, and early LLM frameworks—and arguing that the harness represents a genuinely new architectural layer, not a simple extension of prior art (Section 3).   3. An empirically-grounded taxonomy of 22 representative systems, organized through a harness completeness matrix that maps each system to six core functional components (Section 4).   4. A systematic survey of six open technical challenges, analyzed for their root causes, their cross-component interdependencies, and their comparison across existing approaches (Section 5).   5. Identification of research gaps that the field’s modular treatment of agent subsystems has left unaddressed—gaps that are only visible when the harness is treated as a unified object of study (Sections 6–7).",
+        "score": 0.6352924034138508,
+        "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+        "page": 7
+      },
+      {
+        "text": "We refer to this layer as a harness: the mechanism that organizes context, tools, state, permissions, constraints, and recovery to mediate between model outputs and external actions. Harnesses are therefore central to agent system design: they shape how model capability is exposed, constrained, and realized, affecting completion, cost, safety, robustness, and auditability [Yang et al., 2024].   ∗These authors contributed equally. 2Our code and data are available at https://github.com/Qihoo360/harness-bench. Additional resources and   updates can be found on our project website at http://www.harness-bench.ai/.   Preprint.   ar X   iv :2   60 5.   27 92   2v 1   [ cs   .A I]   2 7   M ay   2 02   6         https://github.com/Qihoo360/harness-bench        http://www.harness-bench.ai/        https://arxiv.org/abs/2605.27922v1Existing benchmarks have advanced LLM and agent evaluation across static reasoning, executable en- vironments, and standardized workflow settings.",
+        "score": 0.6199624679398872,
+        "source": "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "043 - Agent Harness for Large Language Model Agents.pdf",
+      "058 - Agent Harness for Large Language Model Agents.pdf",
+      "043 - Agent Harness for Large Language Model Agents.pdf",
+      "058 - Agent Harness for Large Language Model Agents.pdf",
+      "146 - Harness-Bench Measuring Harness Effects across Models in Realistic Agent Workflows.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:12Z",
+  "from_cache": false
+}

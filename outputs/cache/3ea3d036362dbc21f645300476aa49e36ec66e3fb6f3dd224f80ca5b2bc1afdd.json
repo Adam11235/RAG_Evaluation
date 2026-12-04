@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "Based on the findings in 'Towards a Science of Scaling Agent Systems', explain the fundamental trade-off between single-agent systems (SAS) and multi-agent systems (MAS) regarding context and information."
+  },
+  "status_code": 200,
+  "elapsed_ms": 803.84,
+  "response": {
+    "query": "Based on the findings in 'Towards a Science of Scaling Agent Systems', explain the fundamental trade-off between single-agent systems (SAS) and multi-agent systems (MAS) regarding context and information.",
+    "contexts": [
+      {
+        "text": "+1. At timestep ?, agent ?? selects an action ??,? ? A? according to:   ??,? = ?? (??,?), ??,? = ?(??,?), ??,?+1 = ?? (??,?, ??,?, ??,?),   where ? denotes the environment and ??,0 = {?0} contains the initial task specification. The history update function ?? : H × A? × O ? H appends the new action-observation pair to the agent?s history: ??,?+1 = ?? (??,?, ??,?, ??,?) = ??,? ? (??,?, ??,?), subject to context window truncation when |??,?+1 | > MAX_TOKENS. This update mechanism applies uniformly to both SAS and MAS configurations. Communication between agents occurs through explicit message passing in the orchestration layer.   6Towards a Science of Scaling Agent Systems   Single-Agent System (SAS). A Single-Agent System contains one reasoning locus (|?| = 1 where ? is the agent set). All perception, reasoning, and action occur within a single sequential loop, producing computational complexity ?(?) where ? is the number of reasoning iterations. SAS has zero communication overhead and minimal memory ?(?), but limited capacity for decomposition or verification.   Multi-Agent System (MAS). A Multi-Agent System is an agent system S with |?| > 1, where agents interact through communication topology ?",
+        "score": 0.6051267065339895,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 6
+      },
+      {
+        "text": "Using these mechanisms, we demonstrate that architecture selection is governed by measurable task fea- tures (e.g., decomposability) rather than simple agent scaling, achieving 87% accuracy in predicting optimal architectures on held-out tasks.   2. Related Work   Multi-Agent Systems (MAS) versus Single-Agent Systems (SAS) Understanding the difference between single-agent and multi-agent systems remains central to characterizing architectural effects. Following Tran et al. [13] and Guo et al. [14], we define a Single-Agent System as one that features a solitary reasoning locus: all perception, planning, and action occur within a single sequential loop controlled by one LLM instance, even when employing tool use [35], self-reflection [36], or chain-of-thought (CoT) reasoning [37]. Critically, self-reflection mechanisms do not constitute multi- agent collaboration, as they operate within a single decision-making locus [38]. A Multi-Agent System comprises multiple LLM-backed agents communicating through structured message passing,   4Towards a Science of Scaling Agent Systems   shared memory, or orchestrated protocols [39]. MAS architectures vary by topology: Independent systems aggregate isolated outputs; Decentralized enable peer-to-peer exchange [27]; Centralized route through orchestrators [28]; Hybrid combine hierarchical control with lateral communication [40]. MAS evaluation has moved beyond early assumptions of uniform superiority [41, 42] towards a more differentiated understanding driven by domain complexity.",
+        "score": 0.594580242456048,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 4
+      },
+      {
+        "text": "2-Bench [24], Terminal- Bench [25]), multi-agent system evaluations have been conducted predominantly on non-agentic tasks, potentially providing misleading guidance about when collaboration provides value. This distinction is practically consequential: while LLMs achieve high accuracy on isolated code generation tasks like HumanEval [26], real-world deployment requires agentic capabilities such as iterative debugging, repository navigation, and adaptive strategy refinement as exemplified by interactive coding assistants (e.g., Cursor, Copilot Workspace). Multi-agent systems that show monotonic improvement with team size on static benchmarks (reaching 89% on HumanEval with five agents) exhibit fundamentally different scaling behavior when evaluated on tasks requiring sustained environmental interaction, where coordination overhead and error propagation dynamics dominate. At its core, this distinction reflects a trade-off between context integration and diversity [27, 28].   Single-agent systems maximize context integration by maintaining a unified memory stream in which all reasoning steps share full access to prior history, enabling effectively constant-time access to global context. In contrast, multi-agent systems impose intrinsic information fragmentation [13]: while parallel agents enable diverse exploration, they incur an unavoidable coordination tax in which the global context must be compressed into inter-agent messages. This lossy communication increases synchronization overhead and cognitive load [29], fundamentally altering the scaling behavior of collaboration.",
+        "score": 0.5788788836866253,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 2
+      },
+      {
+        "text": "A Single-Agent System contains one reasoning locus (|?| = 1 where ? is the agent set). All perception, reasoning, and action occur within a single sequential loop, producing computational complexity ?(?) where ? is the number of reasoning iterations. SAS has zero communication overhead and minimal memory ?(?), but limited capacity for decomposition or verification.   Multi-Agent System (MAS). A Multi-Agent System is an agent system S with |?| > 1, where agents interact through communication topology ? and orchestration policy ?. Communication topology ? defines information flow patterns between agents:   ? Independent: ? = {(??, ?agg) : ??} (agent-to-aggregator only, no peer communication) ? Centralized: ? = {(?orch, ??) : ??} (orchestrator-to-agents only) ? Decentralized: ? = {(??, ? ?) : ??, ?, ? ? ?} (all-to-all topology) ? Hybrid: ? = ?centralized ? ?peer (orchestrator plus limited peer-to-peer)   The orchestrator ? (when present) determines: (i) how sub-agent outputs are aggregated (e.g., majority voting, weighted synthesis), (ii) whether the orchestrator can override sub-agent decisions, (iii) whether memory persists across coordination rounds, and (iv) termination conditions based on consensus or quality thresholds.",
+        "score": 0.5766671453546153,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 7
+      },
+      {
+        "text": "Experiments & Results   To establish quantitative scaling principles for agentic systems, we investigate three research questions: RQ1. What factors determine agent system?s performance (e.g., model capability, coordination architecture, task properties, their interactions)? We systematically vary each factor across 260 configurations to quantify their individual and joint contributions. RQ2. Under what conditions does inter-agent coordination improve or degrade agent system?s performance? We examine how task structure (e.g., decomposability, tool complexity, sequential   9Towards a Science of Scaling Agent Systems   Table 2 | Architectural comparison of agent methods with objective complexity metrics. Computational complexity measured in terms of LLM calls, coordination overhead, and parallelization potential.   Characteristic SAS MAS (Independent)   MAS (Decentralized)   MAS (Centralized)   MAS (Hybrid)   Interaction Type Agent   AgentAgent Agent   Aggregation   AgentAgent Agent   Majority Voting Sub-AgentSub-Agent Sub-Agent   Orchestrator   Sub-AgentSub-Agent Sub-Agent   Orchestrator   LLM Calls ?(?) ?(??) + ?(1) ?(???) + ?(1) ?(???) + ?(?) ?(???) +?(?) +?(?) Sequential Depth ? ? ? ? ?   Comm. Overhead 0 1 ? · ? ? · ? ? · ? + ? · ? Parallelization Factor 1 ? ? ? ?   Memory Complexity ?(?) ?",
+        "score": 0.5440815155087342,
+        "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+        "page": 9
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:07Z",
+  "from_cache": false
+}

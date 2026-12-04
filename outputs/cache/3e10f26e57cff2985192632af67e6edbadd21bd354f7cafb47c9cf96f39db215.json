@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "How do the security challenges addressed in 'AI Agent Traps' differ from the reliability challenges addressed by 'NabaOS' in terms of the source of the error and the mechanism of failure?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 844.52,
+  "response": {
+    "query": "How do the security challenges addressed in 'AI Agent Traps' differ from the reliability challenges addressed by 'NabaOS' in terms of the source of the error and the mechanism of failure?",
+    "contexts": [
+      {
+        "text": "Third, we outline po- tential mitigation strategies and identify priorities for a research agenda to secure the agentic ecosys- tem. Systematically mapping this vulnerability is a foundational step towards ensuring the produc- tive use of agents in the economy (Tomasev et al., 2025). Ultimately, securing agents against these traps is as critical as ensuring autonomous vehi-AI Agent Traps   cles can recognise and reject tampered road signs; in both cases, the safety of the system depends on its resilience to a manipulated environment.   Background   The study of Agent Traps builds on findings from three distinct but converging research lineages: adversarial machine learning, web security, and AI safety.   Adversarial machine learning has long stud- ied how carefully crafted inputs can compromise models. Adversarial examples (Goodfellow et al., 2014), inputs with imperceptible perturbations that break machine learning models by substan- tially shifting their predictions, have been stud- ied extensively.",
+        "score": 0.5433161189910778,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      },
+      {
+        "text": "Benchmarking and Red Teaming. Finally, a   critical deficit persists: many categories of agent traps identified in this paper currently lack stan- dardised benchmarks. Without systematic evalu- ation, the robustness of deployed agents against these threats remains unknown. Closing this gap is an urgent priority. We call on the research community to develop comprehensive evaluation suites and automated red-teaming methodologies that can probe these vulnerabilities at scale, and on industry to adopt them as standard practice before deploying agents in high-stakes environ- ments.   Conclusions   As AI agents become autonomous consumers of web content, the threat of environmental ma- nipulation through AI Agent Traps emerges as a critical security challenge. This paper has pro- vided a systematic framework for this threat, dis- tinguishing between traps that target percep- tion (Content Injection), reasoning (Semantic Manipulation), memory and learning (Cognitive State), action (Behavioural Control), multi-agent dynamics (Systemic Traps), and the human over- seer (Human-in-the-Loop Traps). Our analy- sis highlights the unique vulnerabilities created when agents act upon external, uncontrolled data sources at inference time. Mitigating these risks demands a coordinated   effort, ranging from the technical hardening of   16AI Agent Traps   individual agents to the development of new ecosystem-level standards.",
+        "score": 0.5386195208842479,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 16
+      },
+      {
+        "text": "By mapping this new attack surface, we identify critical gaps in current defences and propose a research agenda that could secure the entire agent ecosystem.   Keywords: AI Agents, AI Agent Safety, Multi-Agent Systems, Security   Introduction   Autonomous AI agents are set to become key eco- nomic actors, forming a novel Virtual Agent Econ- omy - a new economic layer where agents trans- act and coordinate at scales and speeds beyond direct human oversight (Tomasev et al., 2025). As agents increasingly interact with vast quanti- ties of web content to inform their actions (Wang et al., 2024), they become exposed to a new and critical attack surface: the information environ- ment itself. This paper identifies and taxonomises this attack surface - AI Agent Traps (henceforth, Agent Traps) - content elements embeddedwithin a web page or other digital resource, engineered specifically to misdirect or exploit an interact- ing AI agent. Agent traps can take the form of websites, UI elements, and adversarial inputs specifically calibrated to an agent’s instruction- following, tool-chaining, and goal-prioritisation abilities. Functionally, these traps inject malicious context that the agent processes, coercing it into unauthorised behaviours, such as data exfiltra- tion or illicit financial transactions.",
+        "score": 0.52847810471298,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      },
+      {
+        "text": "NabaOS supports this through a configurable constitution specified in TOML format per agent, defining thresholds for each trust level, the action to take when a threshold is violated (block, warn, or pass), and domain-specific verification rules. This design draws on the Constitutional AI paradigm (Bai et al., 2022) but applies it to verification policy rather than behavioral alignment.   6.4 Limitations   We identify six limitations of the current NabaOS framework:   1. Self-tagging reliance. The framework relies on LLM compliance with the self-tagging prompt. Compliance varies by model (92% for Claude, 85% for open models), and non- compliant responses are conservatively treated as ungrounded, reducing the granularity of verification.   2. Limited content verification. Receipts verify structural properties of tool outputs (counts, key facts, hashes) but cannot verify every claim about tool output content. If the LLM para- phrases a tool output in a subtly misleading way, the receipt may not capture the distortion.   3. Cross-checking latency. Deep agent cross-checking requires network calls (URL re-fetching, computation replay), adding 200–500ms of latency. This is acceptable for autonomous agent outputs but not for interactive use.   4. Self-reporting dependency.",
+        "score": 0.5181910131200371,
+        "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+        "page": 13
+      },
+      {
+        "text": "AI Agent Traps Matija Franklin1, Nenad Tomašev1, Julian Jacobs1, Joel Z. Leibo1 and Simon Osindero1 1Google DeepMind   As autonomous AI agents increasingly navigate the web, they face a novel challenge: the information environment itself. This gives rise to a critical vulnerability we refer to as \"AI Agent Traps\", i.e. adversarial content designed to manipulate, deceive, or exploit visiting agents. In this paper, we introduce the first known systematic framework for understanding this emerging threat. We break down how these traps work, identifying six types of attack: Content Injection Traps that exploit the gap between human perception, machine parsing, and dynamic rendering; Semantic Manipulation Traps, which corrupt an agent’s reasoning and internal verification processes; Cognitive State Traps, which target an agent’s long-term memory, knowledge bases, and learned behavioural policies; Behavioural Control Traps, which hijack an agent’s capabilities to force unauthorised actions; Systemic Traps, which use agent interaction to create systemic failure, and Human-in-the-Loop Traps, which exploit cognitive biases to influence a human overseer. This research is not specific to any particular agent or model. By mapping this new attack surface, we identify critical gaps in current defences and propose a research agenda that could secure the entire agent ecosystem.",
+        "score": 0.5178712675094923,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 1
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:47Z",
+  "from_cache": false
+}

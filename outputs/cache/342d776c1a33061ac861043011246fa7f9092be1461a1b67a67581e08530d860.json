@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "What is the primary distinction between the behavior of large models (e.g., Gemini 1.5 Pro, GPT 4o) and smaller models (e.g., Llama 3.1, Mistral 3) when provided with insufficient context in a RAG system according to the 'Sufficient Context' paper?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 863.63,
+  "response": {
+    "query": "What is the primary distinction between the behavior of large models (e.g., Gemini 1.5 Pro, GPT 4o) and smaller models (e.g., Llama 3.1, Mistral 3) when provided with insufficient context in a RAG system according to the 'Sufficient Context' paper?",
+    "contexts": [
+      {
+        "text": "We also consider multiple models (Llama 3.1 8B and Mixtral 3 7B) and multiple settings, such as only changing the answers when the example has insufficient context. We present full details in Appendix B.1. The main takeaways are that fine-tuned models (i) have a higher rate of correct answers in many cases, but (ii) still hallucinate quite often and more than they abstain. Overall, it is likely possible to use fine-tuning to steer the model towards better abstention and correctness, but more work is needed to determine develop a reliable strategy that can balance these objectives.   6 CONCLUSION   Our work provided a new lens on LLM responses in RAG systems centered around our notion of sufficient context. We constructed a sufficient context autorater, which enabled scalable insights into model performance on different types of instances. Our analysis revealed that even with sufficient context, LLMs frequently hallucinate answers. We also found, surprisingly, many cases where a model will output a correct answer with access to only insufficient context. Qualitatively, we categorized such instances, leading to a fuller picture of ways context can be useful. Finally, we demonstrated a general-purpose selective generation method, which applies to Gemini, GPT, and Gemma, and can reduce hallucinations by 2–10% on queries that the model answers.   Limitations.",
+        "score": 0.5673693090736731,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 10
+      },
+      {
+        "text": "Context   53.8% of Dataset   Categorizing model responses (HotpotQA dataset)   Gemini 1.5 Pro   GPT 4o   Gemma 27B   Abstain Hallucinate Correct   Figure 6: Correct, hallucination, and abstention fractions across models for dataset HotpotQA, stratified by sufficient context. HotpotQA includes questions that are more likely to be answerable without context (e.g., yes or no questions, multiple choice questions, or questions with answers that might be answerable due to pre-training). This explains the higher fraction of correct answers without RAG (e.g., 48.0% for GPT 4o).   Table 4: Performance Analysis of RAG Systems Using Human-Annotated Sufficient Context Labels. These tables include results on a curated set of challenging context-dependent questions. Table (a) shows that while larger models generally achieve higher accuracy with sufficient context (present in 54.8% of cases), even top performers exhibit a 14-16% error rate. Table (b) reveals that with insufficient context (45.2% of cases), models predominantly abstain from answering (50-73% of instances), though significant hallucination rates (15-40%) persist.",
+        "score": 0.5670095469430004,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 19
+      },
+      {
+        "text": "Gemma 27B   Correct Abstain Halluc.0%   20%   40%   60%   80%   100% Gemini 1.5 Pro   Correct Abstain Halluc.   GPT 4o   Correct Abstain Halluc.   Claude 3.5 Sonnet   Correct Abstain Halluc.   Gemma 27B   Categorizing RAG Responses: Sufficient vs Insufficient Context   Su ffi   cie nt   C on   te xt   In su   ffi cie   nt C   on te   xt   FreshQA Musique HotpotQA   Figure 3: Model Performance on Datasets Stratified by Sufficient Context. Given sufficient context, models have a higher correct percentage on these challenging datasets. Performance drops, but the models are still able to answer a large portion of questions correct without sufficient context. One prevailing issue is that all models hallucinate rather than abstain in many cases with insufficient context. The smallest model Gemma 27B struggles to avoid hallucinations given insufficient context.   appropriate. Without RAG, Claude 3.5 Sonnet abstains on 84.1% questions, while with RAG, the fraction of abstentions drops to 52%.",
+        "score": 0.5629287864492704,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 7
+      },
+      {
+        "text": "Later, in Section 5.1, we use FLAMe as a computationally efficient autorater to provide a signal for selective generation. Our comparison with TRUE-NLI and Contains GT confirms that classifying sufficient context is a different (and more complex) task than determining entailment.   4 A NEW LENS ON RAG PERFORMANCE   We set out to understand RAG performance by looking at sufficient context. We first analyze datasets (Section 4.1), then we investigate model performance with/without sufficient context (Section 4.2). We qualitatively discuss cases where insufficient context leads to correct model responses (Section 4.3).   4.1 DO BENCHMARK DATASETS HAVE HIGH SUFFICIENT CONTEXT?   We introduce the datasets that we use for our analysis. Then, we investigate the percentage of instances in these datasets that have sufficient context (according to our autorater).",
+        "score": 0.5614494626692952,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 5
+      },
+      {
+        "text": "By stratifying errors based on context sufficiency, we find that larger models with higher baseline performance (Gemini 1.5 Pro, GPT 4o, Claude 3.5) excel at answering queries when the context is sufficient, but often output incorrect answers instead of abstaining when the context is not. On the other hand, smaller models with lower baseline performance (Llama 3.1, Mistral 3, Gemma 2) hallucinate or abstain often, even with sufficient context. We further categorize cases when the context is useful, and improves accuracy, even though it does not fully answer the query and the model errs without the context. Building on our findings, we explore ways to reduce hallucinations in RAG systems, including a new selective generation method that leverages sufficient context information for guided abstention. Our method improves the fraction of correct answers among times where the model responds by 2–10% for Gemini, GPT, and Gemma. Code for our selective generation method and the prompts used in our autorater analysis are available on our github.   1 INTRODUCTION   Providing Large Language Models (LLMs) with additional context, such as in Retrieval Augmented Generation (RAG) systems, has led to major improvements in LLM factuality and verifiability when adapting to new domains (Lewis et al., 2020).",
+        "score": 0.556017227330866,
+        "source": "029 - Sufficient Context.pdf",
+        "page": 1
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T13:59:53Z",
+  "from_cache": false
+}

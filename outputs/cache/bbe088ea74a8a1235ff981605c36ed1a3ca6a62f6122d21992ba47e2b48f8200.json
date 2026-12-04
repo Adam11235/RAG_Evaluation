@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the methodology of 'A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities', how does the Neuron-based Personality Trait Induction (NPTI) framework modify neuron activations during the steering phase?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1612.48,
+  "response": {
+    "id": "chatcmpl-172a8c2c-8c64-4a15-827f-99a407fc5c35",
+    "object": "chat.completion",
+    "created": 1796392800,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "During the steering phase, the NPTI framework modifies neuron activations by applying deterministic modulation to specific neurons identified as trait-specific. For a target persona \\( p \\), the activation \\( h_i \\) of neuron \\( i \\) is modified as \\( h'_i = h_i + \\alpha \\cdot h_{ref} \\) if \\( i \\in N^+ \\), and suppressed if \\( i \\in N^- \\), where \\( \\alpha \\) is the steering strength. This modulation is applied without updating the model weights."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1655,
+      "completion_tokens": 113,
+      "total_tokens": 1768
+    },
+    "contexts": [
+      {
+        "text": "A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities Jiaqi Chen1,∗ Ming Wang1,2,∗ Tingna Xie1 Shi Feng1,† Yongkang Liu3,†   1School of Computer Science and Engineering, Northeastern University, Shenyang 110819, China 2School of Computing and Information Systems, Singapore Management University, Singapore 178902, Singapore   3School of Computer and Communication Engineering, Northeastern University, Qinhuangdao 066004, China ∗Equal contribution †Corresponding author: fengshi@cse.neu.edu.cn, liuyongkang@qhd.neu.edu.cn   Abstract   Imbuing Large Language Models (LLMs) with specific per- sonas is prevalent for tailoring interaction styles, yet the impact on underlying cognitive capabilities remains unexplored. We employ the Neuron-based Personality Trait Induction (NPTI) framework to induce Big Five personality traits in LLMs and evaluate performance across six cognitive benchmarks. Our findings reveal that persona induction produces stable, repro- ducible shifts in cognitive task performance beyond surface- level stylistic changes. These effects exhibit strong task dependence: certain personalities yield consistent gains on instruction-following, while others impair complex reasoning. Effect magnitude varies systematically by trait dimension, with Openness and Extraversion exerting the most robust influence.",
+        "score": 0.6115457564986425,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "Personality Trait Induction To induce personality traits without confounds from prompt engineering, we employ the Neuron-based Personality Trait Induction (NPTI) framework, which operates at the represen- tation level by modulating specific neurons within the Feed- Forward Networks (FFN). The process involves two phases. In the identification phase, using the PersonalityBench dataset, we compute the activation probability difference (𝛿) for each neuron across contrasting high- and low-trait samples. Neu- rons with 𝛿 > 𝜏 are identified as trait-specific, forming positive (N+) and negative (N−) sets for each Big Five dimension. In the steering phase, we apply deterministic modulation to these neurons during inference without updating model weights. For a target persona 𝑝, the activation ℎ𝑖 of neuron 𝑖 is modi- fied as ℎ′   𝑖 = ℎ𝑖 +𝛼 · ℎ𝑟𝑒 𝑓 if 𝑖 ∈ N+, and suppressed if 𝑖 ∈ N− ,   where𝛼 is the steering strength. The baseline condition (𝑝base) corresponds to standard inference with 𝛼 = 0. Prior valida- tion has demonstrated that this intervention reliably induces psychometrically valid personality traits, providing a rigorous causal basis for quantifying personality effects on cognitive performance.",
+        "score": 0.5833760042738861,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 3
+      },
+      {
+        "text": "Furthermore, these theories emphasize the dynamic interplay between personality traits and situational demands, highlight- ing the importance of context in shaping cognitive outcomes.   Persona Induction in LLMs In LLM research, persona construction includes prompting-based (Chen et al., 2024; Tseng et al., 2024) and fine-tuning (Zhang et al., 2025) meth- ods, mainly affecting style rather than cognition. Psycho- metric tools show LLMs can simulate Big Five structures (Digman, 1990; Durmus et al., 2023; Goldberg, 1990; Xiao et al., 2024), but most work is descriptive, not causal. Persona assignments shift behavioral biases (Deshpande et al., 2023; Perez et al., 2023), but effects on reasoning remain unclear. The NPTI framework (Deng et al., 2025) enables neuron-level trait induction, allowing systematic quantification of person-   ality effects while controlling for prompt confounds. Notably, this approach bridges the gap between descriptive and causal analyses, offering a robust methodology for disentangling the cognitive and stylistic dimensions of persona effects.",
+        "score": 0.544052139090974,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 2
+      },
+      {
+        "text": "This study addresses: Does persona induction merely alter surface-level presentation (Deshpande et al., 2023; Sorokovikova et al., 2024), or does it produce measurable shifts in cognitive task performance?   We propose a systematic framework grounded in cogni- tive science theory, as illustrated in Figure 1. Our pipeline comprises three stages: (1) personality trait induction via the Neuron-based Personality Trait Induction (NPTI) framework (Deng et al., 2025), which modulates trait-specific neurons to induce Big Five personality configurations; (2) systematic evaluation across multiple model architectures and scales on six cognitive benchmarks (Chowdhery et al., 2023); and (3) quantitative analysis of persona-task interactions using met-   rics grounded in cognitive science theory. Drawing on Cy- bernetic Big Five Theory (CB5T) (DeYoung, 2015), which conceptualizes traits as cybernetic control governing goal- directed behavior, we address:   • RQ1 (Reliability): Are persona-induced performance shifts replicable across different model architectures and parameter scales, representing consistent cognitive modu- lation rather than stochastic noise?   • RQ2 (Domain Specificity): Do persona effects exhibit se- lective influence on specific cognitive domains (reasoning, instruction-following, knowledge retrieval), consistent with the CB5T framework that predicts trait-process specificity?",
+        "score": 0.5438504890393511,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 1
+      },
+      {
+        "text": "Notably, this approach bridges the gap between descriptive and causal analyses, offering a robust methodology for disentangling the cognitive and stylistic dimensions of persona effects.   Persona Effects on Model Behavior Recent work shows persona conditioning interacts with instruction-tuning: per- sonas can increase compliance and social appropriateness but may trade off with reasoning or factual consistency (Desh- pande et al., 2023; Sorokovikova et al., 2024). Different persona settings bias both content and style. This motivates moving beyond prompt-level personas to controlled interven- tions for causal analysis. NPTI (Lester et al., 2021) provides a neuron-level mechanism for trait induction, enabling rigor- ous tests of whether induced personality modulates cognitive subsystems. Our work systematically maps persona effects across domains, architectures, and scales, grounded in cog- nitive science theory. Additionally, the interplay between persona traits and task complexity underscores the need for adaptive strategies, such as dynamic persona routing, to opti- mize performance across diverse scenarios.   Methodology Models and Cognitive Task Batteries To systematically assess the impact of personality on LLM capabilities, we construct a model set M and a task set D de- signed to control for architectural and scaling factors.",
+        "score": 0.5422530292588237,
+        "source": "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf",
+      "007 - A Systematic Analysis of the Impact of Persona Steering on LLM Capabilities.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:00Z",
+  "from_cache": false
+}

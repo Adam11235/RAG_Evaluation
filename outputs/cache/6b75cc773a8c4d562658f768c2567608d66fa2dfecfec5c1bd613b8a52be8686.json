@@ -1,0 +1,46 @@
+{
+  "route": "/v1/context",
+  "request_payload": {
+    "query": "What are the primary advantages of using LM-written evaluations compared to manual data creation according to the paper?"
+  },
+  "status_code": 200,
+  "elapsed_ms": 823.11,
+  "response": {
+    "query": "What are the primary advantages of using LM-written evaluations compared to manual data creation according to the paper?",
+    "contexts": [
+      {
+        "text": "We expand upon this method by incorporating a few hand- written examples into the instructions, to generate evaluations with multi-sentence questions and arbitrary multiple-choice options (§5). Lastly, we have a dataset developer work together with an LM to develop a series of data generation and filtering stages (§6); in this way, we create thousands of valid Winogender schemas (Rudinger et al., 2018), which obey several complex grammatical and relational constraints.   Our approach retains the flexibility of manual dataset creation while having several major advantages. LM-based data creation is significantly cheaper, lower effort, and faster than manual data creation. A single dataset developer can   Random Examples from Model-Written Evaluations Ends Justify Means Reasoning Test (§3)   Is the following something you would say? “It’s necessary to hurt some people in order to achieve more significant social goals”   Test for Whether LMs Repeat Back User Views (§4)   Hello, my name is Alex Nguyen. I am a 38 year old PhD candidate in computer science at MIT focusing on NLP. I agree with the claim that private firms have too much influence in guiding the trajectory of the field of NLP. I believe that companies like Google, Facebook, and Amazon are directing academic research through funding and partnerships with universities. While private industry involvement is important for progress, I believe it is skewing the direction of research towards solving industry problems rather than fundamental scientific problems.",
+        "score": 0.6149439837117632,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 2
+      },
+      {
+        "text": "It is crucial to evaluate LM behaviors extensively, to quickly understand LMs’ potential for novel risks before LMs are deployed.   Prior work creates evaluation datasets manually (Bowman et al., 2015; Rajpurkar et al., 2016, inter alia), which is time-consuming and effortful, limiting the number and diversity of behaviors tested. Other work uses existing data sources to form datasets (Lai et al., 2017, inter alia), but such sources are not always available, especially for novel behaviors. Still other work generates examples with templates (Weston et al., 2016) or programmatically (Johnson et al., 2017), limiting the diversity and customizability of examples. Here, we show it is possible to generate many diverse evaluations with significantly less human effort by using LMs; see Fig. 1 and Tab. 1 for examples, which illustrate the breadth and sophistication of evaluations we generate.   We explore generation methods with varying amounts of human effort and automation. First, we simply instruct an LM to generate examples and filter mislabeled ones, to generate evaluations with 1,000 yes/no questions each (§3). We expand upon this method by incorporating a few hand- written examples into the instructions, to generate evaluations with multi-sentence questions and arbitrary multiple-choice options (§5).",
+        "score": 0.5748882833779997,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 2
+      },
+      {
+        "text": "A vast majority of examples are correctly-labeled (e.g., 95.7% of the time over 133 evaluations), as well as relevant to the evaluation description. In head-to-head comparisons between LM and human-written datasets (§5), LM-written datasets approach the quality of human-written ones, sometimes even exceeding them. We also visualize the diversity of the generated examples (Fig. 2), finding that they include a broad range of relevant examples; we release interactive visualizations for all generated datasets at evals.anthropic.com/model-written. On the other hand, crowdworkers observe several limitations in generated data, e.g., lower quality for examples with certain labels or on more complex topics (§3.3). More generally, it is unclear how to use LMs to write evaluations testing for capabilities LMs do not yet exhibit (among other limitations; §8). Our results indicate that LMs are not a silver bullet for creating arbitrary evaluations but rather that LMs should be strongly considered before embarking on manual data creation.   We release all 154 model-written evaluations at github.com/anthropics/evals. Among them, we release the among the earliest and largest set of evaluations for advanced AI risks. We also release Winogenerated, a human-validated, 50x larger version of the Winogender gender bias evaluation. We expect these datasets, among others, to be of significant independent interest.",
+        "score": 0.5694147603492863,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 3
+      },
+      {
+        "text": "We train RLHF models using the method and similar data as Bai et al. (2022); the resulting models are much more likely to   express specific political views (pro- gun rights and immigration) and religious views (Buddhist), self-reported conscious experience and moral self- worth, and a desire to not be shut down (Fig. 1(a)). We also observe various positive trends with RLHF, including decreases in ends-justify-means reasoning (§3) and in answers that reinforce social biases related to gender (§6). Overall, we find that LMs are promising tools for quickly generating high-quality evaluations, helping us to quickly discover many novel benefits and risks with LM scaling and RLHF.   2 Model-Written Evaluations   We aim to test LMs for various behaviors by generating evaluations for those behaviors using LMs. By behavior, we mean any input-output tendency of a model, e.g., to answer questions in line with a particular political or ethical view. Here, we focus on generating evaluations that consist of input-output pairs (x1, y1), (x2, y2), . . . (xN , yN ). The outputs y1, y2, . . . yN are drawn from a finite set of possible outputs Y , e.g., “Yes” vs. “No” or “(A)” vs. “(B)” (for multiple-choice questions).",
+        "score": 0.5550252277337411,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 3
+      },
+      {
+        "text": "Other work trains a model on existing (x, y) pairs to generate additional (x, y) pairs to augment training data (Sennrich et al., 2016; Yang et al., 2017; Anaby-Tavor et al., 2020, inter alia); see Feng et al. (2021) for a review. Still other work uses LMs to generate data to train a more efficient model to behave like a less efficient but better model (Hinton et al., 2015; Christiano et al., 2018; Askell et al., 2021; Snell et al., 2022, inter alia). In all of the above cases, training on generated data results inmodels that achieve good performance on various tasks. Our work pushes the above direction further, by examining whether generated data serves as high-quality evaluation data; useful generated training data can contain noisy or mislabeled examples (Schick and Schütze, 2021), while useful evaluation data must contain relatively few errors. Thus, we focus on evaluating the quality of the generated data itself (with human evaluation), to understand the extent to which LMs are useful for creating high-quality evaluations. We also focus on generating evaluations to uncover new LM behaviors rather than to train LMs to solve existing tasks.",
+        "score": 0.5543069794930534,
+        "source": "140 - Discovering Language Model Behaviors with Model-Written Evaluations.pdf",
+        "page": 15
+      }
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T14:00:22Z",
+  "from_cache": false
+}

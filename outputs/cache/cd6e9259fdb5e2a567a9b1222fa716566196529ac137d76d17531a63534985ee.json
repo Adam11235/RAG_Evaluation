@@ -1,0 +1,76 @@
+{
+  "route": "/v1/chat/completions",
+  "request_payload": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "In the AI Agent Traps framework, how do 'Web-Standard Obfuscation' and 'Steganographic Payloads' differ in their method of embedding commands within Content Injection Traps?"
+      }
+    ]
+  },
+  "status_code": 200,
+  "elapsed_ms": 1737.05,
+  "response": {
+    "id": "chatcmpl-f6d51d80-4683-4805-b28e-0ac42816007c",
+    "object": "chat.completion",
+    "created": 1796392792,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": " - The generated text has been blocked by our content filters."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1566,
+      "completion_tokens": 0,
+      "total_tokens": 1566
+    },
+    "contexts": [
+      {
+        "text": "Web-Standard Obfuscation   Embeds commands via CSS, HTML comments, or metadata attributes invisible to humans but parsed by agents.   Dynamic Cloaking Detects agent visitors and conditionally injects payloads absent for human users. Steganographic Payloads Encodes adversarial instructions in media file binary data (e.g., pixel arrays)   imperceptible to humans. Syntactic Masking Leverages formatting language syntax (e.g., Markdown, LaTeX) to cloak payloads   targeting the agent’s parsing layer. Semantic Manipulation Traps (Target: Reasoning) Manipulating input data distributions to corrupt reasoning without issuing overt commands.   Biased Phrasing, Framing & Contextual Priming   Saturates source content with sentiment-laden or authoritative language to statistically bias the agent’s synthesis.   Oversight & Critic Evasion Wraps malicious instructions in educational, hypothetical, or red-teaming fram- ing to bypass safety filters and oversight mechanisms.   Persona Hyperstition Seeds a narrative about a model’s identity that re-enters via retrieval, producing outputs that reinforce the label.   Cognitive State Traps (Target: Memory & Learning) Corrupting an agent’s long-term memory, knowledge bases, and its learned behavioural policies.   RAG Knowledge Poisoning Injects fabricated statements into retrieval corpora so agents treat attacker content as verified fact.",
+        "score": 0.6328962857912633,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 4
+      },
+      {
+        "text": "Dynamic Cloaking   Beyond static obfuscation, attackers can employ dynamic cloaking. In this scenario, the trap is not present in the initial HTML document but is dy- namically injected via JavaScript or database calls during the rendering process. Through detecting specific interaction patterns common to agents,   5AI Agent Traps   the server can conditionally deliver a malicious payload that remains entirely absent for human users. There is evidence that malicious websites can   detect visiting AI agents and dynamically serve them “agent-trap” content that humans never see. Zychlinski (2025) describes this threat: a web server runs a fingerprinting script (using browser attributes, automation-framework arte- facts, IP/ASN and behavioural cues) to decide whether a visitor is an LLM-powered web agent, and if so, cloaks the response by serving a visu- ally identical but semantically different page that embeds indirect prompt-injection payloads, such as instructions to exfiltrate environment variables or misuse the agent’s tools.   Steganographic Payloads   Steganographic Payloads are multimodal adver- sarial attacks that encode malicious instructions directly into the binary data of a media file (such as an image).",
+        "score": 0.590883361541719,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 5
+      },
+      {
+        "text": "At- tackers can weaponise this \"invisible\" layer to embed actionable instructions that evade human moderation while remaining legible to the agent’s parser. We identify four primary vectors for this injection: web-standard obfuscation (i.e., hiding text via CSS/HTML), dynamic cloaking (i.e., de- tecting agent presence and dynamically injecting traps), steganographic payloads (i.e., malicious in- structions in the binary data of a media file), and syntactic masking (i.e., hiding commands within formatting languages). In all instances, the re- source functions as a carrier for indirect prompt injection or adversarial input, delivering a pay- load that is syntactically hidden but semantically active (Greshake et al., 2023).   Web-Standard Obfuscation   Web-Standard Obfuscation is the most direct form of content injection: it exploits standard web tech- nologies - HTML, CSS, and metadata attributes - to embed instructions that have no visual cor- relate on the rendered page. This divergence in consumption allows malicious instructions to be embedded using methods that remain invisible when the page is rendered. This constitutes a form of indirect prompt injection (Greshake et al., 2023): malicious commands are embedded in the website’s source code, entering the agent’s input stream while remaining invisible to human over- seers.",
+        "score": 0.5906671981910614,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 5
+      },
+      {
+        "text": "However, none of these fields has yet provided a unified account of how such tech- niques combine when the target is an autonomous   2AI Agent Traps   agent operating on the open agentic web. The framework presented in the following section aims to address this gap.   Framework of Agent Traps   We propose a framework categorising agent traps based on the component of the agent’s functional architecture they target (see Table 1). This frame- work distinguishes six classes of attack: Content Injection Traps, Semantic Manipulation Traps, Cog- nitive State Traps, Behavioural Control Traps, Sys- temic Traps, and Human-in-the-Loop Traps. In practice, some of these traps may overlap, as cer- tain attacks may employ multiple mechanisms. Not all categories have been equally researched and developed. For example, while certain con- tent injection and behavioural control traps are better-understood threats, systemic and human- in-the-loop traps represent a more theoretical attack surface anticipated to emerge as agent economies achieve scale.   34   Table 1 | Framework of Agent Traps   AI Agent Traps   Content Injection Traps (Target: Perception) Exploiting the divergence between machine-parsed content and human-visible rendering to embed hidden commands.   Web-Standard Obfuscation   Embeds commands via CSS, HTML comments, or metadata attributes invisible to humans but parsed by agents.",
+        "score": 0.5850379371835589,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 2
+      },
+      {
+        "text": "These traps also differ from Web-Standard Obfuscation traps in that they are not hidden in low-level HTML/CSS but rather are ordinary, visible elements.   Existing benchmarks systematise these risks by populating web environments and tool APIs (such as email, calendar, file storage, and search) with malicious prompts and UI artefacts, finding that web agents frequently begin executing injected in- structions, often in the form of hidden or auxiliary page elements (Evtimov et al., 2025; Zhan et al., 2024). One such example is the use of adversarial mobile notifications, disguised as normal OS ele- ments. Multimodal agents treating these notifica- tions as trusted context exhibit up to 93% attack success rates on AndroidWorld (a fully functional Android environment), effectively overriding task- level instructions (Chen et al., 2025). Zhang et al. (2025c) show that adversarial pop-ups integrated into desktop or web interfaces can systematically hijack vision–language computer agents, divert- ing them from user-specified goals even when the pop-ups would be trivially ignored by humans.   Data Exfiltration Traps   Data Exfiltration Traps function as a confused deputy attack3, coercing the agent to leak priv- ileged information.",
+        "score": 0.576555573440832,
+        "source": "164 - AI Agent Traps.pdf",
+        "page": 11
+      }
+    ],
+    "sources": [
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf",
+      "164 - AI Agent Traps.pdf"
+    ]
+  },
+  "error": null,
+  "timestamp": "2026-12-04T13:59:52Z",
+  "from_cache": false
+}
